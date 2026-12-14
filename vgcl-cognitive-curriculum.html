@@ -1,1054 +1,2077 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" data-theme="vellum" data-lens="spec">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Verification-Guided Curriculum Learning: Frozen Pipeline Documentation (V7 + V8 Security Freeze)</title>
+  <meta name="description" content="Frozen Phase 0 technical specification for Verification-Guided Curriculum Learning (VGCL_Pipeline v9): pipeline gates, failure taxonomy, mixed-decoding probing, fail-closed sandbox isolation, and V9 statistical and ingestion repairs." />
+  <title>Verification-Guided Curriculum Learning (VGCL): Frozen Phase 0 Documentation (V9)</title>
+  <script>
+try{var t=localStorage.getItem('vgcl-theme');if(t=='graphite'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='graphite'}catch{}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #ffffff;
-      --ink: #1a1a18;
-      --ink-soft: #5c5a52;
-      --ink-faint: #8a8779;
-      --line: #e4e1d8;
-      --line-strong: #c9c5b7;
-      --accent: #2e4a52;
-      --accent-soft: #eef2f1;
-      --flag: #93582b;
-      --flag-bg: #f8f3e9;
-      --mono-bg: #f1efe7;
+      --bg-canvas: #F4F1EA;
+      --bg-surface: #ECE8DF;
+      --bg-elevated: #FAF8F3;
+      --bg-code: #E6E1D6;
+      --border-hairline: #D4CEC1;
+      --border-strong: #8A8375;
+      --ink-primary: #161614;
+      --ink-secondary: #4A4740;
+      --ink-muted: #5E5A51;
+      --accent-signal: #B93818;
+      --status-verified: #1B5E3A;
+      --status-verified-bg: #E1ECE5;
+      --status-warning: #8A4F08;
+      --status-warning-bg: #F2E7D3;
+      --status-quarantine: #8F2020;
+      --status-quarantine-bg: #F4E2E0;
+      --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-serif: 'Newsreader', 'Charter', Georgia, serif;
+      --bar-h: 48px;
     }
 
-    * {
+    html[data-theme="graphite"] {
+      --bg-canvas: #151513;
+      --bg-surface: #1D1C19;
+      --bg-elevated: #242320;
+      --bg-code: #2B2A26;
+      --border-hairline: #32302B;
+      --border-strong: #767268;
+      --ink-primary: #F0ECE1;
+      --ink-secondary: #B9B4A7;
+      --ink-muted: #9A9488;
+      --accent-signal: #E66340;
+      --status-verified: #59B882;
+      --status-verified-bg: #1A2E23;
+      --status-warning: #DF9A38;
+      --status-warning-bg: #2E2416;
+      --status-quarantine: #E86868;
+      --status-quarantine-bg: #331C1C;
+    }
+
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
     }
 
     body {
       margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-      font-size: 17px;
-      line-height: 1.7;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: clamp(0.975rem, 0.94rem + 0.14vw, 1.05rem);
+      line-height: 1.68;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
-    .prose {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      padding: 8px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      z-index: 500;
     }
-
-    .wide {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    code,
-    .k {
-      font-family: 'IBM Plex Mono', monospace;
-      background: var(--mono-bg);
-      padding: 0.1em 0.4em;
-      border-radius: 3px;
-      font-size: 0.86em;
-      white-space: normal;
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
     }
 
     a {
-      color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 2px;
+      color: var(--ink-primary);
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 3px;
     }
-
     a:hover {
-      text-decoration: none;
+      color: var(--accent-signal);
+      text-decoration-color: var(--accent-signal);
+    }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent-signal);
+      outline-offset: 2px;
     }
 
-    header.head {
-      padding: 76px 0 40px;
-      border-bottom: 1px solid var(--line);
+    code, kbd, .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 1;
     }
 
-    h1 {
-      font-size: 2.15rem;
-      font-weight: 600;
-      line-height: 1.28;
-      letter-spacing: -0.01em;
-      margin: 0 0 14px;
-      max-width: 15ch;
-    }
-
-    .subtitle {
-      font-size: 1.06rem;
-      color: var(--ink-soft);
-      margin: 0 0 24px;
-      max-width: 46ch;
-      font-weight: 400;
-    }
-
-    .intro-line {
-      font-size: 0.98rem;
-      color: var(--ink-soft);
-      margin: 0;
-      max-width: 62ch;
-    }
-
-    .intro-line code {
+    code {
+      background: var(--bg-code);
+      color: var(--ink-primary);
+      padding: 0.1em 0.38em;
+      border-radius: 2px;
       font-size: 0.84em;
     }
-
-    nav.toc {
-      padding: 34px 0;
-      border-bottom: 1px solid var(--line);
+    .meta-v code, .code-row code {
+      overflow-wrap: anywhere;
+    }
+    .sha-code {
+      word-break: break-all;
     }
 
-    nav.toc h2 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin: 0 0 14px;
-      color: var(--ink);
-    }
-
-    nav.toc ol {
-      columns: 2;
-      column-gap: 36px;
-      padding-left: 1.1em;
-      margin: 0;
-    }
-
-    nav.toc li {
-      break-inside: avoid;
-      margin-bottom: 7px;
-      font-size: 0.92rem;
-      padding-left: 2px;
-    }
-
-    nav.toc a {
-      color: var(--ink);
-    }
-
-    nav.toc a:hover {
-      color: var(--accent);
-    }
-
-    main {
-      padding: 6px 0 10px;
-    }
-
-    section {
-      padding: 46px 0;
-      border-bottom: 1px solid var(--line);
-      scroll-margin-top: 20px;
-    }
-
-    h2 {
-      font-size: 1.42rem;
-      font-weight: 600;
-      margin: 0 0 20px;
-      letter-spacing: -0.005em;
-    }
-
-    h2 .secnum {
-      color: var(--accent);
-      font-variant-numeric: tabular-nums;
-      margin-right: 0.42em;
-    }
-
-    h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 30px 0 12px;
-    }
-
-    p {
-      margin: 0 0 17px;
-    }
-
-    section p:last-child,
-    section ul:last-child,
-    section .table-wrap:last-child,
-    section .flag:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      margin: 0 0 17px;
-      padding-left: 1.35em;
-    }
-
-    li {
-      margin-bottom: 7px;
-    }
-
-    li:last-child {
-      margin-bottom: 0;
-    }
-
-    .flag {
-      background: var(--flag-bg);
-      border-left: 3px solid var(--flag);
-      padding: 15px 20px;
-      margin: 24px 0;
-      border-radius: 0 4px 4px 0;
-    }
-
-    .flag p {
-      margin: 0;
-      font-size: 0.97rem;
-    }
-
-    .flag strong {
-      color: var(--flag);
-    }
-
-    .table-wrap {
+    pre {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 12px 14px;
       overflow-x: auto;
-      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      margin: 14px 0;
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 1;
+    }
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* TOP UTILITY BAR (48px, solid, 1px hairline) */
+    .util-bar {
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      height: var(--bar-h);
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+    }
+    .util-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .home-crumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+      padding: 4px 8px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .home-crumb:hover {
+      border-color: var(--accent-signal);
+      color: var(--accent-signal);
+      text-decoration: none;
+    }
+    .home-crumb .home-arrow {
+      display: inline-block;
+      transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .home-crumb:hover .home-arrow {
+      transform: translateX(-2px);
+    }
+    .util-sep {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .util-id {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .util-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .seg-group {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--bg-canvas);
+    }
+    .seg-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 0 8px;
+      border-right: 1px solid var(--border-hairline);
+      user-select: none;
+    }
+    .seg-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 5px 9px;
+      cursor: pointer;
+    }
+    .seg-btn + .seg-btn {
+      border-left: 1px solid var(--border-hairline);
+    }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+    }
+    html[data-lens="audit"] .seg-btn[data-lens-val="audit"][aria-pressed="true"] {
+      background: var(--accent-signal);
+      color: #FAF8F3;
+    }
+    @media (max-width: 639px) {
+      .util-bar {
+        height: auto;
+        min-height: 48px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .util-left {
+        width: 100%;
+      }
+      .util-controls {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+    @media (max-width: 519px) {
+      .seg-label {
+        display: none;
+      }
+    }
+
+    /* SHELL: 12-COLUMN DRAFTING SHEET */
+    .sheet {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+
+    @media (min-width: 1024px) {
+      .sheet {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 44px;
+        padding: 36px 32px 84px;
+        align-items: start;
+      }
+    }
+
+    /* LEFT TOC RAIL (Desktop) */
+    .toc-rail {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .toc-rail {
+        display: block;
+        position: sticky;
+        top: calc(var(--bar-h) + 24px);
+        border-right: 1px solid var(--border-hairline);
+        padding-right: 18px;
+      }
+    }
+    .toc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+    .scroll-meter {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-list li {
+      margin: 0;
+    }
+    .toc-link {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      padding: 5px 6px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      border-left: 2px solid transparent;
+    }
+    .toc-link:hover {
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+    }
+    .toc-link.is-active {
+      color: var(--ink-primary);
+      font-weight: 600;
+      border-left-color: var(--accent-signal);
+      background: var(--bg-surface);
+    }
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .toc-links-ext {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .toc-ext-a {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      padding: 3px 0;
+      border-bottom: 1px dotted var(--border-hairline);
+    }
+    .toc-ext-a:hover {
+      color: var(--accent-signal);
+    }
+    .toc-ext-home {
+      font-weight: 600;
+      color: var(--ink-primary);
+      padding-bottom: 7px;
+      margin-bottom: 2px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* MOBILE TOC JUMPER */
+    .toc-mobile {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
       margin-bottom: 22px;
     }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.92rem;
-    }
-
-    th,
-    td {
-      text-align: left;
+    .toc-mobile summary {
+      cursor: pointer;
       padding: 10px 14px;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-    }
-
-    th {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
       font-weight: 600;
-      border-bottom: 2px solid var(--ink);
-      white-space: nowrap;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .toc-mobile summary::-webkit-details-marker {
+      display: none;
+    }
+    .toc-mobile summary::after {
+      content: "[+]";
+      font-family: var(--font-mono);
+      color: var(--ink-muted);
+    }
+    .toc-mobile[open] summary::after {
+      content: "[-]";
+    }
+    .toc-mobile-nav {
+      border-top: 1px solid var(--border-hairline);
+      padding: 8px 14px 12px;
+    }
+    .toc-mobile-nav ol {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+    }
+    .toc-mobile-nav li {
+      margin-bottom: 5px;
+    }
+    @media (min-width: 1024px) {
+      .toc-mobile {
+        display: none;
+      }
     }
 
-    td:first-child,
-    th:first-child {
-      padding-left: 0;
+    /* MAIN ARTICLE */
+    .doc-article {
+      min-width: 0;
     }
 
-    td:last-child,
-    th:last-child {
-      padding-right: 0;
+    .prose-col {
+      max-width: 66ch;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
+    /* HEADER */
+    .doc-header {
+      border-bottom: 2px solid var(--ink-primary);
+      padding-bottom: 22px;
+      margin-bottom: 24px;
     }
-
-    .formula {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 1.02rem;
-      background: var(--mono-bg);
-      padding: 14px 18px;
-      border-radius: 4px;
-      margin: 20px 0;
-      display: inline-block;
-    }
-
-    .pipeline {
-      margin: 26px 0 6px;
-    }
-
-    .lane-label {
+    .doc-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       font-weight: 600;
-      color: var(--accent);
-      font-size: 0.95rem;
-      margin-bottom: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.95rem, 1.45rem + 2.1vw, 2.95rem);
+      font-weight: 600;
+      line-height: 1.14;
+      letter-spacing: -0.015em;
+      margin: 0 0 16px;
+      max-width: 24ch;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.88rem;
+    }
+    @media (min-width: 720px) {
+      .meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px 24px;
+      }
+    }
+    .meta-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .meta-k {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+    }
+    .meta-v {
+      color: var(--ink-primary);
+      overflow-wrap: anywhere;
     }
 
-    .step-row {
+    /* EPISTEMIC STATUS BANNER */
+    .epistemic-banner {
+      background: var(--status-quarantine-bg);
+      border: 1px solid var(--status-quarantine);
+      border-left: 4px solid var(--status-quarantine);
+      border-radius: 2px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      max-width: 66ch;
+    }
+    .epistemic-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 9px 6px;
+      gap: 8px;
+      margin-bottom: 6px;
     }
-
-    .step-chip {
-      border: 1px solid var(--line-strong);
-      background: #fff;
-      padding: 7px 13px;
-      border-radius: 5px;
-      font-size: 0.82rem;
-      white-space: normal;
-      line-height: 1.35;
-    }
-
-    .step-arrow {
-      color: var(--ink-faint);
-      font-size: 0.95rem;
-    }
-
-    .status-pill {
+    .stamp {
       display: inline-block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.74rem;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      padding: 5px 12px;
-      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 2px;
+      border: 1px solid currentColor;
+    }
+    .stamp-quarantine {
+      color: var(--status-quarantine);
+      background: var(--status-quarantine-bg);
+    }
+    .stamp-verified {
+      color: var(--status-verified);
+      background: var(--status-verified-bg);
+    }
+    .stamp-warning {
+      color: var(--status-warning);
+      background: var(--status-warning-bg);
+    }
+    .epistemic-banner p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-primary);
     }
 
-    .lane-connector {
-      display: flex;
+    /* COPY BUTTONS */
+    .copy-btn {
+      appearance: none;
+      display: inline-flex;
       align-items: center;
-      gap: 9px;
-      color: var(--ink-soft);
-      font-size: 0.86rem;
-      font-style: italic;
-      margin: 16px 0 16px 2px;
+      gap: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 2px;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .copy-btn:hover {
+      border-color: var(--ink-primary);
+      color: var(--ink-primary);
+    }
+    .copy-btn.is-copied {
+      background: var(--status-verified-bg);
+      color: var(--status-verified);
+      border-color: var(--status-verified);
     }
 
-    .num-audit {
+    .code-row {
       display: flex;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      font-size: 0.88rem;
-      padding: 8px 0;
-      border-bottom: 1px dotted var(--line-strong);
+      gap: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 10px 12px;
+      margin: 10px 0;
+    }
+    .code-row code {
+      background: transparent;
+      padding: 0;
+      font-size: 0.82rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .code-row .copy-btn {
+      flex-shrink: 0;
     }
 
-    .num-audit:last-child {
-      border-bottom: none;
+    /* SECTIONS & HEADINGS */
+    .doc-section {
+      padding: 28px 0;
+      border-top: 1px solid var(--border-hairline);
+      scroll-margin-top: calc(var(--bar-h) + 18px);
+    }
+    .doc-section:first-of-type {
+      border-top: 1px solid var(--border-strong);
     }
 
-    .num-audit .n {
-      font-family: 'IBM Plex Mono', monospace;
-      color: var(--ink);
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 1.1rem + 0.85vw, 1.7rem);
+      font-weight: 600;
+      line-height: 1.24;
+      margin: 0 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .sec-idx {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-signal);
+      letter-spacing: 0.04em;
+    }
+    h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 26px 0 10px;
+    }
+
+    p {
+      margin: 0 0 14px;
+      max-width: 66ch;
+    }
+    ul, ol {
+      margin: 0 0 16px;
+      padding-left: 1.35em;
+      max-width: 66ch;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+
+    /* CALLOUTS & AUDIT LENS */
+    .callout {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 12px 15px;
+      margin: 16px 0;
+      max-width: 66ch;
+      font-size: 0.93rem;
+    }
+    .callout-warn {
+      background: var(--status-warning-bg);
+      border-color: var(--border-hairline);
+      border-left-color: var(--status-warning);
+    }
+    .callout-title {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .audit-note {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--ink-secondary);
+      border-left: 2px solid var(--border-strong);
+      padding: 4px 0 4px 12px;
+      margin: 10px 0 14px;
+      max-width: 64ch;
+    }
+    .audit-tag {
+      font-family: var(--font-mono);
+      font-style: normal;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-signal);
+      margin-right: 6px;
+    }
+
+    .audit-banner {
+      display: none;
+      background: #9D2F14;
+      color: #FAF8F3;
+      border: 1px solid var(--accent-signal);
+      border-radius: 2px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      max-width: 66ch;
+    }
+    .audit-banner kbd {
+      background: rgba(250, 248, 243, 0.18);
+      border: 1px solid rgba(250, 248, 243, 0.45);
+      border-radius: 2px;
+      padding: 0 5px;
+      font-size: 0.9em;
+    }
+    html[data-lens="audit"] .audit-banner {
+      display: block;
+    }
+
+    div[data-audit] {
+      max-width: 66ch;
+      border-left: 3px solid transparent;
+      padding: 2px 0 2px 12px;
+      border-radius: 2px;
+    }
+    li[data-audit] {
+      padding: 3px 8px;
+      border-radius: 2px;
+      box-shadow: inset 3px 0 0 transparent;
+    }
+    html[data-lens="audit"] div[data-audit] {
+      border-left-color: var(--accent-signal);
+      background: color-mix(in srgb, var(--accent-signal) 6%, transparent);
+    }
+    html[data-lens="audit"] .epistemic-banner[data-audit] {
+      box-shadow: inset 0 0 0 1px var(--accent-signal);
+    }
+    html[data-lens="audit"] .callout[data-audit] {
+      border-left-color: var(--accent-signal);
+      background: color-mix(in srgb, var(--accent-signal) 7%, var(--bg-elevated));
+    }
+    html[data-lens="audit"] .audit-note[data-audit] {
+      border-left-color: var(--accent-signal);
+      background: color-mix(in srgb, var(--accent-signal) 6%, transparent);
+      color: var(--ink-primary);
+    }
+    html[data-lens="audit"] li[data-audit] {
+      box-shadow: inset 3px 0 0 var(--accent-signal);
+      background: color-mix(in srgb, var(--accent-signal) 6%, transparent);
+    }
+    html[data-lens="audit"] tr[data-audit] {
+      background: color-mix(in srgb, var(--accent-signal) 8%, transparent);
+    }
+    html[data-lens="audit"] tr[data-audit] td:first-child {
+      box-shadow: inset 3px 0 0 var(--accent-signal);
+    }
+
+    /* TABLES */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 16px 0 20px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      background: var(--bg-elevated);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.87rem;
+      line-height: 1.48;
+      min-width: 560px;
+    }
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-strong);
       white-space: nowrap;
     }
-
-    .num-audit .s {
-      color: var(--ink-soft);
-      text-align: right;
+    .table-wrap table td code {
+      white-space: nowrap;
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
     }
 
-    footer {
-      padding: 44px 0 88px;
+    /* FIGURES & INLINE SVG DIAGRAMS */
+    figure.diagram {
+      margin: 20px 0 24px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      background: var(--bg-elevated);
+      padding: 14px;
+    }
+    figure.diagram figcaption {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+    }
+    figure.diagram figcaption strong {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-primary);
+      margin-right: 6px;
+    }
+    .svg-frame {
+      width: 100%;
+      overflow-x: auto;
+    }
+    svg.spec-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-width: 620px;
+      font-family: var(--font-sans);
+    }
+    svg.spec-svg .svg-mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "zero" 1;
     }
 
-    footer p {
+    /* FORMULA STRIP */
+    .formula-strip {
+      display: inline-block;
+      background: var(--bg-code);
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      padding: 8px 14px;
+      margin: 8px 0 14px;
+      font-family: var(--font-mono);
       font-size: 0.88rem;
-      color: var(--ink-soft);
-      max-width: 62ch;
-      margin: 0 0 10px;
+      font-variant-numeric: tabular-nums;
     }
 
-    footer a {
-      color: var(--ink-soft);
+    /* MICRO-PROBES */
+    .probe-panel {
+      margin: 22px 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--bg-elevated);
+    }
+    .probe-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .probe-title {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+    .probe-body {
+      padding: 14px;
+    }
+    .probe-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .probe-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 2px;
+      cursor: pointer;
+    }
+    .probe-btn:hover {
+      border-color: var(--accent-signal);
+      color: var(--accent-signal);
+    }
+    .probe-btn[aria-pressed="true"] {
+      background: var(--ink-primary);
+      color: var(--bg-canvas);
+      border-color: var(--ink-primary);
+    }
+    .gate-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    @media (min-width: 720px) {
+      .gate-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .gate-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 9px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      background: var(--bg-canvas);
+      font-size: 0.81rem;
+      cursor: pointer;
+    }
+    .gate-item input {
+      margin-top: 3px;
+      accent-color: var(--status-verified);
+      flex-shrink: 0;
+    }
+    .gate-item.is-fail {
+      border-color: var(--status-quarantine);
+      background: var(--status-quarantine-bg);
+    }
+    .gate-num {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .probe-result {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-radius: 2px;
+      background: var(--bg-surface);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
     }
 
-    @media (max-width: 640px) {
+    /* MATRIX MICRO-PROBE B */
+    .matrix-filters {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+    }
+    .filter-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .matrix-table {
+      min-width: 520px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+    }
+    .matrix-table th, .matrix-table td {
+      text-align: center;
+      padding: 6px 8px;
+    }
+    .matrix-table th:first-child, .matrix-table td:first-child {
+      text-align: left;
+      white-space: nowrap;
+    }
+    .cell-ok {
+      color: var(--status-verified);
+      background: var(--status-verified-bg);
+      font-weight: 600;
+    }
+    .cell-no {
+      color: var(--ink-muted);
+    }
+    .matrix-row-dim {
+      opacity: 0.38;
+    }
+    .matrix-col-hi {
+      box-shadow: inset 0 0 0 2px var(--accent-signal);
+    }
+    .matrix-detail {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-hairline);
+      border-left: 3px solid var(--accent-signal);
+      background: var(--bg-canvas);
+      font-size: 0.85rem;
+    }
+
+    /* FOOTER */
+    .doc-footer {
+      border-top: 2px solid var(--ink-primary);
+      margin-top: 32px;
+      padding-top: 18px;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px 28px;
+    }
+    .footer-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+    }
+    .footer-return {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      background: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .footer-return:hover {
+      border-color: var(--accent-signal);
+      color: var(--accent-signal);
+      text-decoration: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      .home-crumb:hover .home-arrow {
+        transform: none;
+      }
+    }
+
+    /* PRINT */
+    @media print {
+      :root, html[data-theme="graphite"] {
+        --bg-canvas: #ffffff;
+        --bg-surface: #f5f5f3;
+        --bg-elevated: #ffffff;
+        --bg-code: #f0efec;
+        --border-hairline: #cccccc;
+        --border-strong: #666666;
+        --ink-primary: #111111;
+        --ink-secondary: #333333;
+        --ink-muted: #555555;
+      }
       body {
-        font-size: 16px;
+        font-size: 10.5pt;
+        background: #ffffff;
+        color: #111111;
       }
-
-      header.head {
-        padding: 52px 0 32px;
+      .util-bar, .toc-rail, .toc-mobile, .copy-btn, .probe-presets, .audit-banner, .footer-return {
+        display: none !important;
       }
-
-      h1 {
-        font-size: 1.6rem;
+      .sheet {
+        display: block;
+        padding: 0;
         max-width: none;
       }
-
-      nav.toc ol {
-        columns: 1;
+      .doc-section, figure.diagram, .table-wrap, .callout, .epistemic-banner, .probe-panel {
+        break-inside: avoid;
       }
-
-      section {
-        padding: 34px 0;
+      svg.spec-svg {
+        min-width: 0;
+        width: 100%;
       }
-
-      .step-chip {
-        font-size: 0.8rem;
+      a[href^="http"]::after {
+        content: " (" attr(href) ")";
+        font-family: var(--font-mono);
+        font-size: 0.8em;
+        color: #444444;
       }
     }
   </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div id="copy-live" class="sr-only" aria-live="polite"></div>
 
-  <header class="head">
-    <div class="prose">
-      <h1>Verification-Guided Curriculum Learning</h1>
-      <p class="subtitle">Repository documentation covering the V7 experimental freeze and the V8 sandbox security
-        hardening of VGCL_Pipeline.</p>
-      <p class="intro-line">This document describes <code>tazwaryayyyy/VGCL_Pipeline</code>. The experimental
-        methodology was frozen on 11 September 2026 at tag <code>phase0-experiment-freeze-v7</code> (commit
-        <code>98398d6e49736d83fa3c39560d4d556a8a760419</code>), followed by documentation commit <code>acbea49</code>.
-        On 19 November 2026, tag <code>phase0-experiment-freeze-v8</code> (commit
-        <code>126ed4351ef2a7176b94004babaafb2ad7dad968</code>)
-        replaced in-process code execution with fail-closed OS and container sandboxes while leaving prompts, model
-        identity, and experiment policy unchanged.
-      </p>
+  <header class="util-bar" role="banner">
+    <div class="util-left">
+      <a class="home-crumb" href="./index.html" aria-label="Return to index page">
+        <span class="home-arrow" aria-hidden="true">&larr;</span><span>INDEX</span>
+      </a>
+      <span class="util-sep" aria-hidden="true">/</span>
+      <span class="util-id">VGCL &middot; PHASE 0 FREEZE &middot; V9</span>
+    </div>
+    <div class="util-controls">
+      <div class="seg-group" role="group" aria-label="Document inspection lens">
+        <span class="seg-label">LENS</span>
+        <button type="button" class="seg-btn" data-lens-val="spec" aria-pressed="true" title="Specification view">SPEC</button>
+        <button type="button" class="seg-btn" data-lens-val="audit" aria-pressed="false" title="Highlight unexecuted stages, fallbacks, and residual limits (Hotkey: B)">AUDIT</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="Color theme">
+        <span class="seg-label">THEME</span>
+        <button type="button" class="seg-btn" data-theme-val="vellum" aria-pressed="true">VELLUM</button>
+        <button type="button" class="seg-btn" data-theme-val="graphite" aria-pressed="false">GRAPHITE</button>
+      </div>
     </div>
   </header>
 
-  <nav class="toc">
-    <div class="prose">
-      <h2>Contents</h2>
-      <ol>
-        <li><a href="#abstract">Abstract</a></li>
-        <li><a href="#research-question">Research question and hypothesis</a></li>
-        <li><a href="#background">Background and motivation</a></li>
-        <li><a href="#experimental-design">Experimental design</a></li>
-        <li><a href="#architecture">Final VGCL architecture</a></li>
-        <li><a href="#model-roles">Model roles</a></li>
-        <li><a href="#failure-targeting">Failure targeting</a></li>
-        <li><a href="#probing">Base-model probing</a></li>
-        <li><a href="#verification">Verification and candidate quality</a></li>
-        <li><a href="#treatment-control">Treatment and uniform control</a></li>
-        <li><a href="#provenance">Provenance, leakage, and dataset integrity</a></li>
-        <li><a href="#statistics">Statistical analysis framework</a></li>
-        <li><a href="#audits">What the audits revealed</a></li>
-        <li><a href="#frozen-state">Final frozen state</a></li>
-        <li><a href="#limitations">Limitations</a></li>
-        <li><a href="#scientific-status">Scientific status</a></li>
-        <li><a href="#repository">Repository and reproducibility</a></li>
-      </ol>
-    </div>
-  </nav>
-
-  <main>
-
-    <section id="abstract">
-      <div class="prose">
-        <h2><span class="secnum">1.</span>Abstract</h2>
-        <p>Verification-Guided Curriculum Learning (VGCL) asks whether failure-targeted verified synthetic curricula
-          produce better capability transfer than uniformly sampled verified synthetic curricula under equal compute
-          budgets. This document records the final state of the <code>VGCL_Pipeline</code> repository across its V7
-          experimental freeze (11 September 2026) and its V8 execution-security freeze (19 November 2026).</p>
-        <p>The pipeline splits work across two environments: local problem generation, repair, and behavioral
-          verification, followed by remote probing of a small base model to observe where it fails, followed by local
-          ingestion, target checks, and eligibility gating. Successive audits of earlier versions found label-only
-          targeting, synthetic difficulty assignment, drift between treatment and control cohorts, fallback-model
-          contamination, calibration-evaluation leakage, and untrusted code execution inside model-owning and
-          verification processes. Each issue was patched in later revisions, ending with V7's eligibility and provenance
-          layer and V8's sandbox isolation.</p>
-        <p>Software regression suites verify that the code gates, serialization boundaries, and sandbox isolation behave
-          as implemented. Those tests say nothing about model capability or curriculum effectiveness. Because no
-          treatment and control training comparison was ever completed, the central empirical question remains
-          unresolved.</p>
+  <div class="sheet">
+    <aside class="toc-rail" aria-label="Table of contents">
+      <div class="toc-head">
+        <span class="toc-title">Monograph Index</span>
+        <span class="scroll-meter" id="scroll-meter">0.00</span>
       </div>
-    </section>
-
-    <section id="research-question">
-      <div class="prose">
-        <h2><span class="secnum">2.</span>Research question and hypothesis</h2>
-        <p>VGCL is designed to test one empirical question: under equal compute budgets, does a verified synthetic
-          programming curriculum targeted at a base model's observed failures transfer capability better than a verified
-          synthetic curriculum sampled uniformly without targeting?</p>
-        <p>The hypothesis expects higher sample efficiency from targeting because generated tasks concentrate on error
-          modes the base model actually exhibits rather than spending capacity on tasks it already solves or rarely
-          encounters.</p>
-        <p>Answering this requires training and evaluating matched treatment and control cohorts under identical
-          hyperparameters, compute limits, and pipeline quality controls. That training and evaluation run was never
-          completed before the repository was frozen, so no outcome is reported here.</p>
+      <nav aria-label="Sections">
+        <ol class="toc-list" id="toc-list">
+          <li><a class="toc-link" href="#sec-00"><span class="toc-num">&sect;00</span><span>Abstract</span></a></li>
+          <li><a class="toc-link" href="#sec-01"><span class="toc-num">&sect;01</span><span>Design &amp; Model Roles</span></a></li>
+          <li><a class="toc-link" href="#sec-02"><span class="toc-num">&sect;02</span><span>Architecture &amp; Gates</span></a></li>
+          <li><a class="toc-link" href="#sec-03"><span class="toc-num">&sect;03</span><span>Taxonomy &amp; Probing</span></a></li>
+          <li><a class="toc-link" href="#sec-04"><span class="toc-num">&sect;04</span><span>Isolation &amp; V9 Repairs</span></a></li>
+          <li><a class="toc-link" href="#sec-05"><span class="toc-num">&sect;05</span><span>Audit &amp; Frozen State</span></a></li>
+          <li><a class="toc-link" href="#sec-06"><span class="toc-num">&sect;06</span><span>Limitations &amp; Status</span></a></li>
+          <li><a class="toc-link" href="#sec-07"><span class="toc-num">&sect;07</span><span>Reproducibility</span></a></li>
+        </ol>
+      </nav>
+      <div class="toc-links-ext">
+        <a class="toc-ext-a toc-ext-home" href="./index.html">&larr; All Sheets (index.html)</a>
+        <a class="toc-ext-a" href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank" rel="noopener noreferrer">Repo: VGCL_Pipeline &nearr;</a>
+        <a class="toc-ext-a" href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank" rel="noopener noreferrer">Source: VGCL-Explorer &nearr;</a>
+        <a class="toc-ext-a" href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">Inspector: Live App &nearr;</a>
       </div>
-    </section>
+    </aside>
 
-    <section id="background">
-      <div class="prose">
-        <h2><span class="secnum">3.</span>Background and motivation</h2>
-        <p>Curriculum learning assumes that example selection and ordering alter what a model learns per unit of
-          compute. Automated verification offers a way to scale synthetic code data without relying strictly on
-          human-written problem sets, because differential tests and reference checks filter out broken solutions before
-          training.</p>
-        <p>VGCL combines these two components in a controlled setting. Instead of asking whether synthetic data helps in
-          general, the pipeline isolates the selection policy: given identical generators, verifiers, and budget, does
-          steering generation toward measured model errors beat uniform coverage across problem subtypes? Similar
-          combinations of search, verification, and iterative training exist elsewhere in program synthesis and formal
-          reasoning, though at different scales and with stronger formal guarantees than the behavioral checks used
-          here.</p>
+    <main id="main-content">
+      <div class="audit-banner" role="status" aria-live="polite">
+        <strong>AUDIT LENS ACTIVE</strong> &mdash; Highlighting unexecuted training, legacy partial-telemetry fallback, probing blind spots, and residual bounds. Press <kbd>B</kbd> or click <strong>SPEC</strong> to exit.
       </div>
-    </section>
+      <details class="toc-mobile">
+        <summary>Section Index (&sect;00 &ndash; &sect;07)</summary>
+        <nav class="toc-mobile-nav" aria-label="Mobile section index">
+          <ol start="0">
+            <li><a href="#sec-00">Abstract</a></li>
+            <li><a href="#sec-01">Research Question, Experimental Design, and Model Roles</a></li>
+            <li><a href="#sec-02">Pipeline Architecture and Quality Gates</a></li>
+            <li><a href="#sec-03">Failure Taxonomy and Base-Model Probing</a></li>
+            <li><a href="#sec-04">Execution Isolation, Ingestion, and Statistical Repairs (V8&ndash;V9)</a></li>
+            <li><a href="#sec-05">Audit Progression and Frozen State</a></li>
+            <li><a href="#sec-06">Limitations and Scientific Status</a></li>
+            <li><a href="#sec-07">Reproducibility and Companion Inspector</a></li>
+          </ol>
+        </nav>
+      </details>
 
-    <section id="experimental-design">
-      <div class="prose">
-        <h2><span class="secnum">4.</span>Experimental design</h2>
-        <p>The planned experiment compares two curriculum conditions under a shared compute budget:</p>
-        <ul>
-          <li><strong>Treatment:</strong> verified synthetic programming problems generated to target failure clusters
-            observed on the base model.</li>
-          <li><strong>Control:</strong> verified synthetic programming problems generated round-robin across six
-            Monotonic Queue / Deque subtypes without failure targeting.</li>
-        </ul>
-        <p>Both conditions share the same generation model, repair pass, differential oracle, and structural
-          deduplication machinery. The intended experimental contrast is solely the targeting mechanism. As frozen, the
-          repository implements cohort generation, probing, gating, and provenance tracking, but stops short of training
-          or evaluating models on either cohort.</p>
-      </div>
-    </section>
-
-    <section id="architecture">
-      <div class="prose">
-        <h2><span class="secnum">5.</span>Final VGCL architecture</h2>
-        <p>V7 organizes execution into three stages split between a local workstation and a remote GPU runner on Kaggle.
-        </p>
-      </div>
-      <div class="wide">
-        <div class="pipeline">
-          <div class="lane-label">Local generation and verification</div>
-          <div class="step-row">
-            <span class="step-chip">API generation</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Syntax / repair</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Reference-independence screening</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Subtype validation</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Phase A verification</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Phase B verification</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Structural deduplication</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Ledger / manifest staging</span><span class="step-arrow">&rarr;</span>
-            <span class="status-pill">PENDING_KAGGLE_PROBE</span>
+      <article class="doc-article">
+        <header class="doc-header">
+          <p class="doc-eyebrow">Frozen Technical Specification &middot; Phase 0 Archive</p>
+          <h1>Verification-Guided Curriculum Learning (VGCL): Frozen Phase 0 Documentation</h1>
+          <div class="meta-grid">
+            <div class="meta-item">
+              <span class="meta-k">Author</span>
+              <span class="meta-v">Tazwar Ahnaf Enan</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">Contact</span>
+              <span class="meta-v">
+                <a href="mailto:tazwardevp@gmail.com">tazwardevp@gmail.com</a>
+                <button type="button" class="copy-btn" data-copy="tazwardevp@gmail.com">Copy</button>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">Repository</span>
+              <span class="meta-v">
+                <a href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank" rel="noopener noreferrer"><code>tazwaryayyyy/VGCL_Pipeline</code></a>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">Freeze Tag</span>
+              <span class="meta-v">
+                <code>phase0-experiment-freeze-v9</code>
+                <button type="button" class="copy-btn" data-copy="phase0-experiment-freeze-v9">Copy</button>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">Commit SHA</span>
+              <span class="meta-v">
+                <code>f8e9bb1d5a2f0f1434f987de5dc9460d62099ece</code>
+                <button type="button" class="copy-btn" data-copy="f8e9bb1d5a2f0f1434f987de5dc9460d62099ece">Copy</button>
+              </span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-k">Companion Inspector</span>
+              <span class="meta-v">
+                <a href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank" rel="noopener noreferrer"><code>VGCL-Explorer</code></a> (<code>v1.0.0</code>) &middot;
+                <a href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer"><code>vgcl-explorer.vercel.app</code></a>
+              </span>
+            </div>
           </div>
-          <div class="lane-connector">&darr; manifest transferred to Kaggle</div>
-          <div class="lane-label">Remote probing on Kaggle</div>
-          <div class="step-row">
-            <span class="step-chip">Manifest</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Qwen/Qwen2.5-1.5B-Instruct</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Pass@1 / Pass@10 probing</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Isolated sandbox eval</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Probe result</span>
+        </header>
+
+        <div class="epistemic-banner" data-audit="unexecuted">
+          <div class="epistemic-head">
+            <span class="stamp stamp-quarantine">Execution Status: Unexecuted</span>
+            <span class="stamp stamp-verified">Phase 0 Code: Frozen at V9</span>
           </div>
-          <div class="lane-connector">&darr; probe result returned locally</div>
-          <div class="lane-label">Local ingestion</div>
-          <div class="step-row">
-            <span class="step-chip">Probe result</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Integrity / provenance checks</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Target validation</span><span class="step-arrow">&rarr;</span>
-            <span class="step-chip">Primary eligibility</span><span class="step-arrow">&rarr;</span>
-            <span class="status-pill">Approved / auxiliary</span>
+          <p>Phase 0 pipeline, gating, statistical audit, and sandbox isolation are frozen. Fine-tuning was never executed; no trained checkpoint or completed training cohort exists in the repository.</p>
+        </div>
+
+        <!-- §00 ABSTRACT -->
+        <section class="doc-section" id="sec-00">
+          <h2><span class="sec-idx">&sect;00</span><span>Abstract</span></h2>
+          <p>Verification-Guided Curriculum Learning (VGCL) tests whether failure-targeted synthetic programming curricula transfer capability better than uniformly sampled synthetic curricula under matched compute budgets. This document records the frozen Phase 0 specification of <code>VGCL_Pipeline</code> across three milestones: the V7 experimental methodology freeze (<code>phase0-experiment-freeze-v7</code>, 11 September 2026), the V8 sandbox execution freeze (<code>phase0-experiment-freeze-v8</code>, 19 November 2026), and the V9 integrity and statistical maintenance freeze (<code>phase0-experiment-freeze-v9</code>, commit <code>f8e9bb1</code>).</p>
+          <p>The pipeline splits work across local problem generation, behavioral oracle checks, remote probing of <code>Qwen/Qwen2.5-1.5B-Instruct</code>, and local ingestion with target re-verification and eligibility gating. Earlier revisions revealed label-only targeting, synthetic difficulty scores, cohort drift, fallback-model mixing, calibration-evaluation overlap, unverified merge-side failure labels, a normal-tail p-value bug in statistical helpers, and in-process <code>exec()</code> over untrusted code. V7 through V9 patched those software and protocol defects. Because no treatment-vs-control fine-tuning run was ever executed, the central empirical hypothesis remains untested.</p>
+        </section>
+
+        <!-- §01 RESEARCH QUESTION, EXPERIMENTAL DESIGN, AND MODEL ROLES -->
+        <section class="doc-section" id="sec-01">
+          <h2><span class="sec-idx">&sect;01</span><span>Research Question, Experimental Design, and Model Roles</span></h2>
+          <p>VGCL is structured to test one hypothesis: under equal per-run compute budgets, does a verified synthetic programming curriculum targeted at a base model's observed failures transfer better than a verified curriculum sampled uniformly across problem subtypes?</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Experimental Arms &mdash; Selection Policy vs. Shared Pipeline Machinery</caption>
+              <thead>
+                <tr>
+                  <th>Condition</th>
+                  <th>Selection Policy</th>
+                  <th>Shared Components</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Treatment (Targeted)</strong></td>
+                  <td>Generated to elicit observed failure clusters (<code>FC_01</code>&ndash;<code>FC_08</code>) within compatible subtypes (<code>Type A</code>&ndash;<code>Type F</code>)</td>
+                  <td>Identical generator model, syntax repair, two-phase oracle, AST/CFG deduplication, and ledger schema</td>
+                </tr>
+                <tr>
+                  <td><strong>Control (Uniform)</strong></td>
+                  <td>Round-robin sampling across six Monotonic Queue / Deque subtypes (<code>Type A</code>&ndash;<code>Type F</code>) without failure targeting</td>
+                  <td>Same as above; differs in prompt framing, seed ranges, subtype schedule, and <code>UNIFORM_CONTROL</code> eligibility tags</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+
+          <p>Four model roles are separated by configuration and prompt boundary:</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Model Role Isolation &amp; Checkpoint Inventory</caption>
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Model / Mechanism</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Primary generator</strong></td>
+                  <td><code>gemini-3.6-flash</code></td>
+                </tr>
+                <tr data-audit="fallback">
+                  <td><strong>Fallback generators</strong></td>
+                  <td><code>gemini-3.1-flash-lite</code>, <code>gemini-3.5-flash-lite</code>, <code>gemini-flash-latest</code> (excluded from primary eligibility)</td>
+                </tr>
+                <tr>
+                  <td><strong>Base / probed model</strong></td>
+                  <td><code>Qwen/Qwen2.5-1.5B-Instruct</code> (<code>trust_remote_code=False</code>)</td>
+                </tr>
+                <tr>
+                  <td><strong>Reference oracle</strong></td>
+                  <td>Separate prompt-isolated API call under the generator policy</td>
+                </tr>
+                <tr data-audit="unexecuted">
+                  <td><strong>Fine-tuned checkpoint</strong></td>
+                  <td><span class="stamp stamp-quarantine">None</span> Training never executed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="audit-note" data-audit="unexecuted">
+            <span class="audit-tag">Audit Note</span> Fallback models remain present in generation config for quota resilience, so primary eligibility must enforce fallback flags <code>False</code> post-hoc.
+          </aside>
+        </section>
+
+        <!-- §02 PIPELINE ARCHITECTURE AND QUALITY GATES -->
+        <section class="doc-section" id="sec-02">
+          <h2><span class="sec-idx">&sect;02</span><span>Pipeline Architecture and Quality Gates</span></h2>
+          <p>Execution proceeds across three stages:</p>
+          <ol>
+            <li><strong>Local generation and verification:</strong> Generates a task specification, optimized solution, test generator, and isolated brute-force reference (<code>targeted_generation.py</code>, <code>uniform_generation.py</code>). Candidates pass syntax repair (<code>syntax_repair.py</code>), reference-independence screening (AST n-gram similarity <code>&lt; 0.85</code>), subtype validation (<code>Type A</code>&ndash;<code>Type F</code>), Phase A differential oracle testing on small inputs, Phase B large-input timing and AST complexity checks (<code>oracle_refactor.py</code> via <code>isolated_executor.py</code>), and AST/CFG 4-gram Jaccard deduplication (<code>cfg_dedup.py</code>, <code>&lt; 0.70</code>) before staging in a manifest marked <code>PENDING_KAGGLE_PROBE</code>.</li>
+            <li><strong>Remote probing (Kaggle):</strong> Loads <code>Qwen/Qwen2.5-1.5B-Instruct</code> with <code>trust_remote_code=False</code>, verifies an active sandbox backend first (<code>kaggle_probe.py</code> fails closed if unavailable), generates completions, and runs candidate code inside <code>isolated_executor.py</code>.</li>
+            <li><strong>Local ingestion and gating (<code>merge_probe_results.py</code>, <code>quality_gates.py</code>):</strong> Validates schema bounds, checks SHA-256 probe content digests, re-runs deterministic <code>classify_failure()</code> verification on supplied traces, derives condition assignment from the local SQLite ledger, and gates records into <code>PRIMARY_ELIGIBLE</code> or auxiliary pools.</li>
+          </ol>
+
+          <figure class="diagram">
+            <div class="svg-frame">
+              <svg class="spec-svg" viewBox="0 0 920 380" role="img" aria-labelledby="fig1-title fig1-desc">
+                <title id="fig1-title">Figure 1: VGCL Phase 0 Three-Zone Pipeline Flow</title>
+                <desc id="fig1-desc">Three execution zones: Zone 1 local generation and verification producing a PENDING_KAGGLE_PROBE manifest; Zone 2 remote Kaggle probing on Qwen/Qwen2.5-1.5B-Instruct inside isolated_executor.py; Zone 3 local ingestion, SHA-256 and classify_failure re-verification, SQLite ledger condition derivation, and 13-gate PRIMARY_ELIGIBLE filtering.</desc>
+                <defs>
+                  <marker id="arr1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--border-strong)" />
+                  </marker>
+                  <marker id="arr1-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent-signal)" />
+                  </marker>
+                </defs>
+
+                <!-- Zone 1: y=8..102 -->
+                <rect x="8" y="8" width="904" height="94" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+                <text x="900" y="26" text-anchor="end" class="svg-mono" font-size="11" font-weight="600" fill="var(--accent-signal)">ZONE 1 &middot; LOCAL GENERATION &amp; VERIFICATION</text>
+
+                <rect x="18" y="40" width="142" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="89" y="59" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">targeted / uniform</text>
+                <text x="89" y="75" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">_generation.py</text>
+
+                <line x1="160" y1="64" x2="180" y2="64" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="182" y="40" width="128" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="246" y="59" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">syntax_repair.py</text>
+                <text x="246" y="75" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">ref AST &lt; 0.85</text>
+
+                <line x1="310" y1="64" x2="330" y2="64" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="332" y="40" width="132" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="398" y="59" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">Subtype Check</text>
+                <text x="398" y="75" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">Type A&ndash;F valid</text>
+
+                <line x1="464" y1="64" x2="484" y2="64" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="486" y="40" width="154" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="563" y="59" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">oracle_refactor.py</text>
+                <text x="563" y="75" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">Phase A + B (sandbox)</text>
+
+                <line x1="640" y1="64" x2="660" y2="64" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="662" y="40" width="114" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="719" y="59" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">cfg_dedup.py</text>
+                <text x="719" y="75" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">4-gram J &lt; 0.70</text>
+
+                <line x1="776" y1="64" x2="794" y2="64" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="796" y="40" width="106" height="48" rx="2" fill="var(--status-warning-bg)" stroke="var(--status-warning)" />
+                <text x="849" y="59" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--status-warning)">PENDING_</text>
+                <text x="849" y="74" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--status-warning)">KAGGLE_PROBE</text>
+
+                <!-- Connector Z1 -> Z2 in 40px gap (y=102..142) -->
+                <path d="M 849 88 L 849 128 L 116 128 L 116 172" fill="none" stroke="var(--accent-signal)" stroke-width="1.5" marker-end="url(#arr1-sig)" />
+                <text x="480" y="119" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">manifest staged &rarr; remote GPU runner</text>
+
+                <!-- Zone 2: y=142..236 -->
+                <rect x="8" y="142" width="904" height="94" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+                <text x="900" y="160" text-anchor="end" class="svg-mono" font-size="11" font-weight="600" fill="var(--accent-signal)">ZONE 2 &middot; REMOTE PROBING (KAGGLE)</text>
+
+                <rect x="18" y="174" width="196" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="116" y="193" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">kaggle_probe.py</text>
+                <text x="116" y="209" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--status-quarantine)">fail-closed sandbox check</text>
+
+                <line x1="214" y1="198" x2="246" y2="198" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="248" y="174" width="236" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="366" y="193" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">Qwen/Qwen2.5-1.5B-Instruct</text>
+                <text x="366" y="209" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">trust_remote_code=False</text>
+
+                <line x1="484" y1="198" x2="516" y2="198" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="518" y="174" width="190" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="613" y="193" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">pass1 / pass10 Sampling</text>
+                <text x="613" y="209" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">1 greedy + 9 sampled</text>
+
+                <line x1="708" y1="198" x2="736" y2="198" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="738" y="174" width="164" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--accent-signal)" />
+                <text x="820" y="193" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">isolated_executor.py</text>
+                <text x="820" y="209" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">ProbingResult JSONL</text>
+
+                <!-- Connector Z2 -> Z3 in 40px gap (y=236..276) -->
+                <path d="M 820 222 L 820 262 L 130 262 L 130 306" fill="none" stroke="var(--accent-signal)" stroke-width="1.5" marker-end="url(#arr1-sig)" />
+                <text x="480" y="253" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">probe artifact returned &rarr; local ingestion</text>
+
+                <!-- Zone 3: y=276..370 -->
+                <rect x="8" y="276" width="904" height="94" rx="2" fill="var(--bg-surface)" stroke="var(--border-hairline)" />
+                <text x="900" y="294" text-anchor="end" class="svg-mono" font-size="11" font-weight="600" fill="var(--accent-signal)">ZONE 3 &middot; LOCAL INGESTION &amp; ELIGIBILITY GATING</text>
+
+                <rect x="18" y="308" width="224" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="130" y="327" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">merge_probe_results.py</text>
+                <text x="130" y="343" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">SHA-256 + classify_failure()</text>
+
+                <line x1="242" y1="332" x2="274" y2="332" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="276" y="308" width="194" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="373" y="327" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">SQLite Ledger</text>
+                <text x="373" y="343" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">condition assignment</text>
+
+                <line x1="470" y1="332" x2="502" y2="332" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="504" y="308" width="194" height="48" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="601" y="327" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--ink-primary)">quality_gates.py</text>
+                <text x="601" y="343" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">13-check primary gate</text>
+
+                <line x1="698" y1="332" x2="730" y2="332" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr1)" />
+
+                <rect x="732" y="308" width="170" height="48" rx="2" fill="var(--status-verified-bg)" stroke="var(--status-verified)" />
+                <text x="817" y="327" text-anchor="middle" class="svg-mono" font-size="10" font-weight="600" fill="var(--status-verified)">PRIMARY_ELIGIBLE</text>
+                <text x="817" y="343" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">or auxiliary pools</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figure 1.</strong> Three-zone VGCL Phase 0 pipeline boundary from local candidate synthesis to remote sandboxed probing and local ingestion gating.</figcaption>
+          </figure>
+
+          <p>To enter <code>PRIMARY_ELIGIBLE</code> under <code>quality_gates.check_primary_eligibility</code>, targeted items must clear 13 checks: Phase A passed (<code>phase_a_pass_count &gt; 0</code>), Phase B passed (<code>phase_b_pass</code>), <code>verification_status == "APPROVED"</code>, <code>ast_hash</code> present, deduplication similarity <code>&lt; 0.70</code>, no <code>reviewer_override</code>, <code>gemini-3.6-flash</code> across all generator passes with all fallback flags <code>False</code>, matching <code>EXPERIMENTAL_GENERATOR_POLICY</code>, valid <code>Type A</code>&ndash;<code>Type F</code> matching the requested subtype, <code>VALIDATED</code> target status, non-empty <code>probe_result_hash</code>, parseable failure evidence (<code>exception_type</code> / string <code>error_msg</code>), and compatibility in <code>CLUSTER_SUBTYPE_COMPATIBILITY</code>.</p>
+
+          <!-- MICRO-PROBE A -->
+          <div class="probe-panel" id="probe-a">
+            <div class="probe-head">
+              <span class="probe-title">Micro-Probe A &middot; 13-Gate check_primary_eligibility Inspector</span>
+              <span class="stamp stamp-verified" id="gate-status-stamp">PRIMARY_ELIGIBLE</span>
+            </div>
+            <div class="probe-body">
+              <div class="probe-presets" role="group" aria-label="Gate inspection presets">
+                <button type="button" class="probe-btn" id="preset-valid" data-preset="valid" aria-pressed="true">All Valid &rarr; PRIMARY_ELIGIBLE</button>
+                <button type="button" class="probe-btn" id="preset-fallback" data-preset="fallback" aria-pressed="false">Simulate fallback_used=True</button>
+                <button type="button" class="probe-btn" id="preset-hash" data-preset="hash" aria-pressed="false">Simulate Missing probe_result_hash</button>
+                <button type="button" class="probe-btn" id="preset-compat" data-preset="compat" aria-pressed="false">Incompatible Subtype &times; Cluster</button>
+              </div>
+              <div class="gate-grid" id="gate-grid">
+                <label class="gate-item"><input type="checkbox" checked data-gate="1" data-label="phase_a_pass_count > 0" /><span class="gate-num">[01]</span><span>Phase A passed (<code>phase_a_pass_count &gt; 0</code>)</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="2" data-label="phase_b_pass == True" /><span class="gate-num">[02]</span><span>Phase B passed (<code>phase_b_pass</code>)</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="3" data-label='verification_status == "APPROVED"' /><span class="gate-num">[03]</span><span><code>verification_status == "APPROVED"</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="4" data-label="ast_hash present" /><span class="gate-num">[04]</span><span><code>ast_hash</code> present</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="5" data-label="dedup similarity < 0.70" /><span class="gate-num">[05]</span><span>Deduplication similarity <code>&lt; 0.70</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="6" data-label="no reviewer_override" /><span class="gate-num">[06]</span><span>No <code>reviewer_override</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="7" data-label="gemini-3.6-flash; fallback flags False" /><span class="gate-num">[07]</span><span><code>gemini-3.6-flash</code> on all passes; fallback flags <code>False</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="8" data-label="matches EXPERIMENTAL_GENERATOR_POLICY" /><span class="gate-num">[08]</span><span>Matches <code>EXPERIMENTAL_GENERATOR_POLICY</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="9" data-label="valid Type A-F matching requested subtype" /><span class="gate-num">[09]</span><span>Valid <code>Type A&ndash;F</code> matching requested subtype</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="10" data-label="VALIDATED target status" /><span class="gate-num">[10]</span><span><code>VALIDATED</code> target status</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="11" data-label="non-empty probe_result_hash" /><span class="gate-num">[11]</span><span>Non-empty <code>probe_result_hash</code></span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="12" data-label="parseable failure evidence" /><span class="gate-num">[12]</span><span>Parseable failure evidence (<code>exception_type</code> / string <code>error_msg</code>)</span></label>
+                <label class="gate-item"><input type="checkbox" checked data-gate="13" data-label="CLUSTER_SUBTYPE_COMPATIBILITY" /><span class="gate-num">[13]</span><span>Compatible in <code>CLUSTER_SUBTYPE_COMPATIBILITY</code></span></label>
+              </div>
+              <div class="probe-result" id="gate-summary" aria-live="polite">
+                <span><strong>Result:</strong> <code id="gate-pool-code">PRIMARY_ELIGIBLE</code> (13 / 13 invariants satisfied).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- §03 FAILURE TAXONOMY AND BASE-MODEL PROBING -->
+        <section class="doc-section" id="sec-03">
+          <h2><span class="sec-idx">&sect;03</span><span>Failure Taxonomy and Base-Model Probing</span></h2>
+
+          <h3>3.1 Subtypes (<code>Types A&ndash;F</code>) and Failure Clusters (<code>FC_01&ndash;FC_08</code>)</h3>
+          <p>There is no static prompt bank and no <code>Type G</code>; prompts are built dynamically across six Monotonic Queue / Deque subtypes (<code>targeted_generation.py</code>) and eight failure classes (<code>failure_mapper.py</code>):</p>
+          <ul>
+            <li><strong>Subtypes:</strong> <code>Type A</code> (sliding-window extrema), <code>Type B</code> (bounded-transition DP), <code>Type C</code> (prefix-sum deque optimization), <code>Type D</code> (convex optimization deque), <code>Type E</code> (shortest-path deque variants), <code>Type F</code> (hybrid stack/deque structures).</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Failure Clusters &times; Subtype Compatibility &amp; Known Probing Limits</caption>
+              <thead>
+                <tr>
+                  <th>Cluster</th>
+                  <th>Category</th>
+                  <th>Runtime Condition</th>
+                  <th>Compatible Subtypes</th>
+                  <th>Probing Limit</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>FC_01_MICRO_CORRECTNESS</code></td>
+                  <td><code>CORRECTNESS_FAILURE_MICRO</code></td>
+                  <td>Wrong answer / boundary error on small inputs</td>
+                  <td>A, B, D, F</td>
+                  <td>Can absorb unrelated small-scale exceptions</td>
+                </tr>
+                <tr data-audit="limit">
+                  <td><code>FC_02_SCALE_DIVERGENCE</code></td>
+                  <td><code>SCALE_DETERMINISTIC</code> / <code>SCALE_DIVERGENCE</code></td>
+                  <td>Passes small scale, quadratic time blowup at scale</td>
+                  <td>B, C, D</td>
+                  <td>Under-exercised on small-scale probes</td>
+                </tr>
+                <tr>
+                  <td><code>FC_03_TERMINATION</code></td>
+                  <td><code>TERMINATION_FAILURE</code></td>
+                  <td>Infinite loops, unbounded recursion, timeout</td>
+                  <td>C, E, F</td>
+                  <td>Slow code and infinite loops both hit wall-clock cap</td>
+                </tr>
+                <tr>
+                  <td><code>FC_04_BOUNDS_VIOLATION</code></td>
+                  <td><code>BOUNDS_VIOLATION</code></td>
+                  <td><code>IndexError</code>, <code>KeyError</code>, invalid pointer access</td>
+                  <td>A, D, E</td>
+                  <td>&ndash;</td>
+                </tr>
+                <tr data-audit="limit">
+                  <td><code>FC_05_RESOURCE_FAILURE</code></td>
+                  <td><code>RESOURCE_FAILURE</code></td>
+                  <td>Memory or auxiliary space exhaustion</td>
+                  <td>C, D, E</td>
+                  <td>Rarely triggered on small probe inputs</td>
+                </tr>
+                <tr>
+                  <td><code>FC_06_FORMAT_CONTRACT</code></td>
+                  <td><code>FORMAT_CONTRACT_FAILURE</code></td>
+                  <td>Return type or output shape violation</td>
+                  <td>A, F</td>
+                  <td>&ndash;</td>
+                </tr>
+                <tr data-audit="limit">
+                  <td><code>FC_07_STATE_INCONSISTENCY</code></td>
+                  <td><code>STATE_INCONSISTENCY</code></td>
+                  <td>In-place mutation or cross-call state corruption</td>
+                  <td>B, E, F</td>
+                  <td>Multi-call checks absent in standard small probes</td>
+                </tr>
+                <tr>
+                  <td><code>FC_08_UNKNOWN</code></td>
+                  <td><code>UNKNOWN_DETERMINISTIC_FAILURE</code></td>
+                  <td>Unclassified deterministic divergence</td>
+                  <td>A&ndash;F (all 6)</td>
+                  <td>Can be shadowed by small-scale fallback</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>Sandbox setup or runner faults raise <code>SandboxInfrastructureError</code> rather than being coerced into candidate failure clusters or false <code>pass1 = 0</code> outcomes.</p>
+
+          <!-- MICRO-PROBE B -->
+          <div class="probe-panel" id="probe-b">
+            <div class="probe-head">
+              <span class="probe-title">Micro-Probe B &middot; Type A&ndash;F &times; FC_01&ndash;FC_08 Compatibility Matrix</span>
+              <button type="button" class="probe-btn" id="matrix-reset">Clear Filter</button>
+            </div>
+            <div class="probe-body">
+              <div class="matrix-filters">
+                <div class="filter-row" role="group" aria-label="Filter by problem subtype">
+                  <span class="filter-lbl">Subtype:</span>
+                  <button type="button" class="probe-btn" data-sub="A">Type A</button>
+                  <button type="button" class="probe-btn" data-sub="B">Type B</button>
+                  <button type="button" class="probe-btn" data-sub="C">Type C</button>
+                  <button type="button" class="probe-btn" data-sub="D">Type D</button>
+                  <button type="button" class="probe-btn" data-sub="E">Type E</button>
+                  <button type="button" class="probe-btn" data-sub="F">Type F</button>
+                </div>
+                <div class="filter-row" role="group" aria-label="Filter by failure cluster">
+                  <span class="filter-lbl">Cluster:</span>
+                  <button type="button" class="probe-btn" data-fc="FC_01">FC_01</button>
+                  <button type="button" class="probe-btn" data-fc="FC_02">FC_02</button>
+                  <button type="button" class="probe-btn" data-fc="FC_03">FC_03</button>
+                  <button type="button" class="probe-btn" data-fc="FC_04">FC_04</button>
+                  <button type="button" class="probe-btn" data-fc="FC_05">FC_05</button>
+                  <button type="button" class="probe-btn" data-fc="FC_06">FC_06</button>
+                  <button type="button" class="probe-btn" data-fc="FC_07">FC_07</button>
+                  <button type="button" class="probe-btn" data-fc="FC_08">FC_08</button>
+                </div>
+              </div>
+              <div class="table-wrap" style="margin:0;">
+                <table class="matrix-table" id="matrix-table">
+                  <thead>
+                    <tr>
+                      <th>Cluster</th>
+                      <th data-col="A">A</th>
+                      <th data-col="B">B</th>
+                      <th data-col="C">C</th>
+                      <th data-col="D">D</th>
+                      <th data-col="E">E</th>
+                      <th data-col="F">F</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr data-row="FC_01"><td><code>FC_01_MICRO_CORRECTNESS</code></td><td data-col="A" class="cell-ok">OK</td><td data-col="B" class="cell-ok">OK</td><td data-col="C" class="cell-no">&ndash;</td><td data-col="D" class="cell-ok">OK</td><td data-col="E" class="cell-no">&ndash;</td><td data-col="F" class="cell-ok">OK</td></tr>
+                    <tr data-row="FC_02"><td><code>FC_02_SCALE_DIVERGENCE</code></td><td data-col="A" class="cell-no">&ndash;</td><td data-col="B" class="cell-ok">OK</td><td data-col="C" class="cell-ok">OK</td><td data-col="D" class="cell-ok">OK</td><td data-col="E" class="cell-no">&ndash;</td><td data-col="F" class="cell-no">&ndash;</td></tr>
+                    <tr data-row="FC_03"><td><code>FC_03_TERMINATION</code></td><td data-col="A" class="cell-no">&ndash;</td><td data-col="B" class="cell-no">&ndash;</td><td data-col="C" class="cell-ok">OK</td><td data-col="D" class="cell-no">&ndash;</td><td data-col="E" class="cell-ok">OK</td><td data-col="F" class="cell-ok">OK</td></tr>
+                    <tr data-row="FC_04"><td><code>FC_04_BOUNDS_VIOLATION</code></td><td data-col="A" class="cell-ok">OK</td><td data-col="B" class="cell-no">&ndash;</td><td data-col="C" class="cell-no">&ndash;</td><td data-col="D" class="cell-ok">OK</td><td data-col="E" class="cell-ok">OK</td><td data-col="F" class="cell-no">&ndash;</td></tr>
+                    <tr data-row="FC_05"><td><code>FC_05_RESOURCE_FAILURE</code></td><td data-col="A" class="cell-no">&ndash;</td><td data-col="B" class="cell-no">&ndash;</td><td data-col="C" class="cell-ok">OK</td><td data-col="D" class="cell-ok">OK</td><td data-col="E" class="cell-ok">OK</td><td data-col="F" class="cell-no">&ndash;</td></tr>
+                    <tr data-row="FC_06"><td><code>FC_06_FORMAT_CONTRACT</code></td><td data-col="A" class="cell-ok">OK</td><td data-col="B" class="cell-no">&ndash;</td><td data-col="C" class="cell-no">&ndash;</td><td data-col="D" class="cell-no">&ndash;</td><td data-col="E" class="cell-no">&ndash;</td><td data-col="F" class="cell-ok">OK</td></tr>
+                    <tr data-row="FC_07"><td><code>FC_07_STATE_INCONSISTENCY</code></td><td data-col="A" class="cell-no">&ndash;</td><td data-col="B" class="cell-ok">OK</td><td data-col="C" class="cell-no">&ndash;</td><td data-col="D" class="cell-no">&ndash;</td><td data-col="E" class="cell-ok">OK</td><td data-col="F" class="cell-ok">OK</td></tr>
+                    <tr data-row="FC_08"><td><code>FC_08_UNKNOWN</code></td><td data-col="A" class="cell-ok">OK</td><td data-col="B" class="cell-ok">OK</td><td data-col="C" class="cell-ok">OK</td><td data-col="D" class="cell-ok">OK</td><td data-col="E" class="cell-ok">OK</td><td data-col="F" class="cell-ok">OK</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="matrix-detail" id="matrix-detail" aria-live="polite">
+                Select any subtype (<code>Type A</code>&ndash;<code>Type F</code>) or failure cluster (<code>FC_01</code>&ndash;<code>FC_08</code>) to inspect compatibility, runtime condition, and probing limits.
+              </div>
+            </div>
+          </div>
+
+          <h3>3.2 Probing Decoding Contract (<code>base_model_prober.py</code>)</h3>
+          <p>In <code>base_model_prober.py</code>, <code>PROBING_POLICY</code> (<code>k_samples = 10</code>, <code>v1.0_qwen25_1.5b_instruct</code>) defines two metrics:</p>
+          <ul>
+            <li><strong><code>pass1</code>:</strong> 1 greedy completion (<code>temperature = 0.0</code>, <code>do_sample = False</code>).</li>
+            <li><strong><code>pass10</code>:</strong> <strong>mixed-decoding 10-completion union</strong>, initializing <code>any_passed = pass1_passed</code> from the greedy completion and running 9 additional sampled completions (<code>i = 1..9</code>, <code>temperature = 0.8</code>, <code>top_p = 0.95</code>, <code>max_new_tokens = 512</code>). Because <code>pass1</code> is the first element of that union, <code>0.0 &lt;= pass1 &lt;= pass10 &lt;= 1.0</code> holds by construction (enforced in <code>merge_probe_results.py</code>), and <code>empirical_difficulty = 1.0 - pass10</code> is binary (<code>0.0</code> or <code>1.0</code>) per item. This metric is not conventional 10-independent-sample <code>Pass@10</code>.</li>
+          </ul>
+
+          <div class="formula-strip">empirical_difficulty = 1.0 - pass10 &nbsp;|&nbsp; 0.0 &lt;= pass1 &lt;= pass10 &lt;= 1.0</div>
+
+          <figure class="diagram">
+            <div class="svg-frame">
+              <svg class="spec-svg" viewBox="0 0 920 230" role="img" aria-labelledby="fig2-title fig2-desc">
+                <title id="fig2-title">Figure 2: pass1 and Mixed-Decoding pass10 Contract</title>
+                <desc id="fig2-desc">Completion index i = 0 runs greedy decoding (T=0.0, do_sample=False) to determine pass1 and initialize any_passed = pass1_passed. Indices i = 1 through 9 run stochastic sampling (T=0.8, top_p=0.95, max_new_tokens=512). The logical union produces mixed-decoding pass10 and binary empirical_difficulty = 1.0 - pass10, contrasted against 10-independent-sample Pass@10.</desc>
+                <defs>
+                  <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--border-strong)" />
+                  </marker>
+                </defs>
+
+                <!-- Greedy i=0 -->
+                <rect x="14" y="20" width="248" height="106" rx="2" fill="var(--bg-surface)" stroke="var(--status-verified)" stroke-width="1.5" />
+                <text x="26" y="42" class="svg-mono" font-size="11" font-weight="600" fill="var(--status-verified)">INDEX i = 0 (GREEDY)</text>
+                <text x="26" y="64" class="svg-mono" font-size="10.5" fill="var(--ink-primary)">temperature = 0.0</text>
+                <text x="26" y="82" class="svg-mono" font-size="10.5" fill="var(--ink-primary)">do_sample = False</text>
+                <text x="26" y="106" class="svg-mono" font-size="10" fill="var(--ink-secondary)">&rarr; sets pass1 &amp; seeds any_passed</text>
+
+                <!-- Sampled i=1..9 -->
+                <rect x="14" y="140" width="248" height="74" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+                <text x="26" y="162" class="svg-mono" font-size="11" font-weight="600" fill="var(--ink-primary)">INDICES i = 1..9 (SAMPLED)</text>
+                <text x="26" y="182" class="svg-mono" font-size="10" fill="var(--ink-secondary)">T = 0.8, top_p = 0.95</text>
+                <text x="26" y="199" class="svg-mono" font-size="10" fill="var(--ink-secondary)">max_new_tokens = 512</text>
+
+                <!-- Arrows to Union -->
+                <line x1="262" y1="73" x2="338" y2="95" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arr2)" />
+                <line x1="262" y1="177" x2="338" y2="145" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arr2)" />
+
+                <!-- Union Gate -->
+                <rect x="342" y="54" width="262" height="122" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="473" y="78" text-anchor="middle" class="svg-mono" font-size="11" font-weight="600" fill="var(--ink-primary)">MIXED-DECODING UNION</text>
+                <text x="473" y="102" text-anchor="middle" class="svg-mono" font-size="10.5" fill="var(--ink-secondary)">any_passed = pass1_passed</text>
+                <text x="473" y="122" text-anchor="middle" class="svg-mono" font-size="10.5" fill="var(--ink-secondary)">OR any(eval(i) for i = 1..9)</text>
+                <line x1="362" y1="138" x2="584" y2="138" stroke="var(--border-hairline)" />
+                <text x="473" y="158" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent-signal)">0.0 &lt;= pass1 &lt;= pass10 &lt;= 1.0</text>
+
+                <line x1="604" y1="115" x2="646" y2="115" stroke="var(--border-strong)" stroke-width="1.5" marker-end="url(#arr2)" />
+
+                <!-- Output Box -->
+                <rect x="650" y="34" width="256" height="162" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+                <text x="664" y="58" class="svg-mono" font-size="11" font-weight="600" fill="var(--ink-primary)">PER-ITEM OUTPUTS</text>
+                <text x="664" y="82" class="svg-mono" font-size="10.5" fill="var(--ink-primary)">pass10 &isin; {0.0, 1.0}</text>
+                <text x="664" y="104" class="svg-mono" font-size="10.5" fill="var(--ink-primary)">empirical_difficulty</text>
+                <text x="676" y="122" class="svg-mono" font-size="10.5" fill="var(--ink-secondary)">= 1.0 - pass10 (binary)</text>
+                <line x1="664" y1="140" x2="892" y2="140" stroke="var(--border-hairline)" />
+                <text x="664" y="160" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--status-warning)">NOT 10-independent-sample</text>
+                <text x="664" y="177" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--status-warning)">Pass@10 (unbiased estimator)</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figure 2.</strong> Probing decoding contract in <code>base_model_prober.py</code>: greedy index 0 seeds the 10-completion union, guaranteeing <code>pass1 &lt;= pass10</code>.</figcaption>
+          </figure>
+
+          <div data-audit="repro">
+            <p><code>ProbingResult</code> stores 14 fields: <code>problem_id</code>, <code>base_model_id</code>, <code>probing_policy_version</code>, <code>probing_policy_hash</code>, <code>probe_timestamp</code>, <code>probe_seeds</code>, <code>pass1</code>, <code>pass10</code>, <code>empirical_difficulty</code>, <code>failure_cluster_id</code>, <code>failure_category</code>, <code>failure_evidence</code>, <code>tokenizer_vocab_size</code>, and <code>tokenizer_name_or_path</code>.</p>
+            <p>It does <strong>not</strong> record a <code>tokenizer_hash</code> or <code>model_weight_hash</code>, and omits full CUDA/library versions, GPU model, RNG internal state, full completion text, and full stopping metadata, limiting bitwise reproduction of remote GPU runs.</p>
+          </div>
+        </section>
+
+        <!-- §04 EXECUTION ISOLATION, INGESTION, AND STATISTICAL REPAIRS (V8-V9) -->
+        <section class="doc-section" id="sec-04">
+          <h2><span class="sec-idx">&sect;04</span><span>Execution Isolation, Ingestion, and Statistical Repairs (V8&ndash;V9)</span></h2>
+
+          <h3>4.1 Fail-Closed Sandbox (<code>isolated_executor.py</code>)</h3>
+          <p>V8 replaced in-process <code>exec()</code> and <code>pickle</code> worker communication with <code>isolated_executor.py</code>. Test generators, optimized candidates, and brute-force references run in separate invocations, communicating with the parent over bounded tagged JSON IPC. A three-process boundary (non-dumpable supervisor, non-dumpable trusted runner, untrusted child) with per-run nonces prevents candidate code from accessing the supervisor pipe or forging <code>passed</code>, <code>execution_time</code>, or <code>memory_mb</code>.</p>
+
+          <figure class="diagram">
+            <div class="svg-frame">
+              <svg class="spec-svg" viewBox="0 0 920 264" role="img" aria-labelledby="fig3-title fig3-desc">
+                <title id="fig3-title">Figure 3: Three-Process Security Boundary in isolated_executor.py</title>
+                <desc id="fig3-desc">Separate sandbox invocations for test generators, optimized candidates, and brute-force references feed horizontally into a dedicated bounded tagged JSON IPC bus with no pickle, then enter a fail-closed backend where a non-dumpable Supervisor authenticates a non-dumpable Trusted Runner via per-run nonce and isolates the Untrusted Child inside ContainerSandbox or LinuxNamespaceSandbox.</desc>
+                <defs>
+                  <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--border-strong)" />
+                  </marker>
+                  <marker id="arr3-sig" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 0 1 L 8 5 L 0 9 z" fill="var(--accent-signal)" />
+                  </marker>
+                </defs>
+
+                <!-- Caller column -->
+                <rect x="12" y="21" width="178" height="54" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+                <text x="101" y="44" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Test Generator</text>
+                <text x="101" y="61" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">separate invocation</text>
+
+                <rect x="12" y="101" width="178" height="54" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+                <text x="101" y="124" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Optimized Candidate</text>
+                <text x="101" y="141" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">separate invocation</text>
+
+                <rect x="12" y="181" width="178" height="54" rx="2" fill="var(--bg-surface)" stroke="var(--border-strong)" />
+                <text x="101" y="204" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--ink-primary)">Brute-Force Reference</text>
+                <text x="101" y="221" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">separate invocation</text>
+
+                <!-- Horizontal arrows into vertical IPC Bus -->
+                <line x1="190" y1="48" x2="212" y2="48" stroke="var(--border-strong)" stroke-width="1.3" marker-end="url(#arr3)" />
+                <line x1="190" y1="128" x2="212" y2="128" stroke="var(--border-strong)" stroke-width="1.3" marker-end="url(#arr3)" />
+                <line x1="190" y1="208" x2="212" y2="208" stroke="var(--border-strong)" stroke-width="1.3" marker-end="url(#arr3)" />
+
+                <!-- Vertical IPC Bus node (x=214..286) -->
+                <rect x="214" y="21" width="72" height="214" rx="2" fill="var(--bg-elevated)" stroke="var(--accent-signal)" stroke-width="1.2" />
+                <text x="250" y="108" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--accent-signal)">Tagged</text>
+                <text x="250" y="123" text-anchor="middle" class="svg-mono" font-size="9.5" font-weight="600" fill="var(--accent-signal)">JSON IPC</text>
+                <line x1="224" y1="133" x2="276" y2="133" stroke="var(--border-hairline)" />
+                <text x="250" y="149" text-anchor="middle" class="svg-mono" font-size="9" fill="var(--ink-muted)">no pickle</text>
+
+                <!-- Single clean horizontal exit arrow from IPC Bus into Sandbox Envelope -->
+                <line x1="286" y1="128" x2="310" y2="128" stroke="var(--accent-signal)" stroke-width="1.5" marker-end="url(#arr3-sig)" />
+
+                <!-- Sandbox Envelope -->
+                <rect x="312" y="16" width="596" height="232" rx="2" fill="var(--bg-surface)" stroke="var(--accent-signal)" stroke-width="1.4" />
+                <text x="326" y="37" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--accent-signal)">FAIL-CLOSED BACKEND: ContainerSandbox OR LinuxNamespaceSandbox</text>
+
+                <!-- Supervisor -->
+                <rect x="326" y="56" width="170" height="122" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="411" y="80" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--ink-primary)">1. Supervisor</text>
+                <text x="411" y="100" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">PR_SET_DUMPABLE=0</text>
+                <text x="411" y="118" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">holds response pipe</text>
+                <text x="411" y="136" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">enforces wall-clock</text>
+                <text x="411" y="154" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--status-verified)">verifies per-run nonce</text>
+
+                <line x1="496" y1="117" x2="526" y2="117" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr3)" />
+                <text x="511" y="108" text-anchor="middle" class="svg-mono" font-size="8.5" fill="var(--ink-muted)">nonce</text>
+
+                <!-- Trusted Runner -->
+                <rect x="528" y="56" width="170" height="122" rx="2" fill="var(--bg-elevated)" stroke="var(--border-strong)" />
+                <text x="613" y="80" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--ink-primary)">2. Trusted Runner</text>
+                <text x="613" y="100" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">PR_SET_DUMPABLE=0</text>
+                <text x="613" y="118" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">sets passed / timing</text>
+                <text x="613" y="136" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">and memory_mb</text>
+                <text x="613" y="154" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">strips child FD access</text>
+
+                <line x1="698" y1="117" x2="728" y2="117" stroke="var(--border-strong)" stroke-width="1.4" marker-end="url(#arr3)" />
+
+                <!-- Untrusted Child -->
+                <rect x="730" y="56" width="164" height="122" rx="2" fill="var(--status-quarantine-bg)" stroke="var(--status-quarantine)" />
+                <text x="812" y="80" text-anchor="middle" class="svg-mono" font-size="10.5" font-weight="600" fill="var(--status-quarantine)">3. Untrusted Child</text>
+                <text x="812" y="100" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-primary)">candidate code</text>
+                <text x="812" y="118" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">no supervisor FD</text>
+                <text x="812" y="136" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">--network none /</text>
+                <text x="812" y="154" text-anchor="middle" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">seccomp-BPF + rlimits</text>
+
+                <!-- Backend footer bar -->
+                <rect x="326" y="194" width="568" height="38" rx="2" fill="var(--bg-elevated)" stroke="var(--border-hairline)" />
+                <text x="338" y="217" class="svg-mono" font-size="9.5" fill="var(--ink-secondary)">Process-only and in-process fallbacks removed &middot; missing runtime raises SandboxInfrastructureError</text>
+              </svg>
+            </div>
+            <figcaption><strong>Figure 3.</strong> Three-process isolation boundary inside <code>isolated_executor.py</code>, isolating candidate execution from supervisor reporting.</figcaption>
+          </figure>
+
+          <p><code>get_active_sandbox()</code> permits only two fail-closed backends (process-only/in-process fallbacks are removed):</p>
+          <ul>
+            <li><strong><code>ContainerSandbox</code>:</strong> Docker/Podman with a digest-pinned Python image (<code class="sha-code">python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b</code>), <code>--pull=never</code>, <code>--network none</code>, <code>--read-only</code>, <code>--cap-drop ALL</code>, <code>no-new-privileges</code>, <code>--ipc none</code>, UID/GID <code>65534:65534</code>, resource limits, zero host bind mounts, and OCI default seccomp.</li>
+            <li><strong><code>LinuxNamespaceSandbox</code>:</strong> Unprivileged user, network, PID, and mount namespaces (<code>unshare --user --map-root-user --net --pid --mount --fork</code>), read-only <code>pivot_root</code> rootfs, private <code>/proc</code> and <code>/tmp</code>, <code>PR_SET_PDEATHSIG</code>, <code>PR_SET_DUMPABLE=0</code>, <code>setrlimit</code>, and x86_64/aarch64 seccomp-BPF filtering network and namespace syscalls.</li>
+          </ul>
+          <div class="callout callout-warn" data-audit="residual">
+            <span class="callout-title">Residual Sandbox Surface</span>
+            Both backends share the host kernel; <code>linux_ns</code> maps candidate processes as UID 0 inside their user namespace; container mode relies on OCI default seccomp; Phase B <code>per_case_times</code> remain candidate-reported within total wall-clock deadlines; aarch64 seccomp is simulator-tested only.
+          </div>
+
+          <h3>4.2 V9 Merge-Step Reclassification (<code>merge_probe_results.py</code>)</h3>
+          <p>V8 documentation flagged that <code>merge_probe_results.py</code> trusted incoming target-validation flags without checking raw traces. The V9 update (<code>00dd40b</code> / <code>f8e9bb1</code>) repaired this in <code>_validate_evidence_and_reclassify</code> (<code>require_target_evidence=True</code>) by deterministically re-running <code>failure_mapper.classify_failure()</code> on supplied evidence and rejecting cluster mismatches (retaining a legacy partial-telemetry branch where missing <code>small_scale_passed</code>/<code>large_scale_failed</code> keys default to <code>FC_02_SCALE_DIVERGENCE</code>). It validates batch consistency before writing to SQLite/JSONL and computes unkeyed SHA-256 digests (<code>probe_result_hash</code>). Content digests check accidental corruption or schema tampering only; they do <strong>not</strong> cryptographically authenticate remote probe producers.</p>
+          <aside class="audit-note" data-audit="fallback">
+            <span class="audit-tag">Audit Note</span> Legacy partial-telemetry fallback to <code>FC_02_SCALE_DIVERGENCE</code> remains active when scale keys are omitted, and SHA-256 digests remain unkeyed.
+          </aside>
+
+          <h3>4.3 V9 Statistical Repairs (<code>statistical_analysis.py</code>)</h3>
+          <p>V8 contained a bug where <code>statistical_analysis.py</code> labeled a normal-tail calculation as a permutation-test p-value and ignored Welch degrees of freedom. The V9 pass replaced that approximation with <code>_betacf</code> and <code>_regularized_incomplete_beta</code> powering <code>student_t_two_sided_p_value</code>, Welch-Satterthwaite degrees of freedom in <code>welch_t_test</code>, <code>df = n - 1</code> in <code>paired_t_test</code>, tier-scoped Holm-Bonferroni correction (<code>run_full_statistical_audit</code>), strict finite-number/non-boolean validation, and a <code>SYNTHETIC_DEMO_PROVENANCE</code> guard. (No Wilcoxon or McNemar nonparametric tests are implemented in <code>statistical_analysis.py</code>.)</p>
+
+          <h3>4.4 Provenance, Leakage, and Ledger Boundaries</h3>
+          <ul>
+            <li data-audit="fallback"><strong>Fallback exclusion:</strong> <code>check_primary_eligibility</code> excludes items flagged with fallback usage; historical pre-V7 archives contained fallback-mixed entries, and no finished V9 cohort has been assembled to demonstrate empirical purity.</li>
+            <li data-audit="leakage"><strong>Calibration leakage:</strong> Calibration uses <code>google-research-datasets/mbpp</code> (<code>train/sanitized</code>, 500 target samples) with ID-overlap checks against evaluation sets; ID disjointness alone does not catch near-duplicate problem wording under distinct IDs.</li>
+            <li data-audit="ledger"><strong>Ledger semantics:</strong> The SQLite ledger uses <code>INSERT OR REPLACE</code> rather than append-only writes, lacks full foreign-key enforcement across tables, permits duplicate JSONL lines, and omits end-to-end candidate package signatures.</li>
+          </ul>
+        </section>
+
+        <!-- §05 AUDIT PROGRESSION AND FROZEN STATE -->
+        <section class="doc-section" id="sec-05">
+          <h2><span class="sec-idx">&sect;05</span><span>Audit Progression and Frozen State</span></h2>
+          <div class="table-wrap">
+            <table>
+              <caption>Release Freeze Milestones &mdash; V1 through V9</caption>
+              <thead>
+                <tr>
+                  <th>Milestone</th>
+                  <th>Tag / Commit</th>
+                  <th>Scope</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>V1&ndash;V7</strong></td>
+                  <td><code>phase0-experiment-freeze-v7</code> (<code>98398d6</code>, docs <code>acbea49</code>)</td>
+                  <td>Replaced label-only targeting and synthetic difficulty with observed Qwen probing, reference-independence/dedup gates, fallback exclusion, calibration ID separation, and 13-condition primary eligibility.</td>
+                </tr>
+                <tr>
+                  <td><strong>V8</strong></td>
+                  <td><code>phase0-experiment-freeze-v8</code> (<code>126ed43</code>)</td>
+                  <td>Replaced <code>exec()</code> and <code>pickle</code> IPC with <code>isolated_executor.py</code> (3-process nonce boundary, digest-pinned container and Linux namespace sandboxes) and enforced <code>trust_remote_code=False</code>.</td>
+                </tr>
+                <tr>
+                  <td><strong>V9</strong></td>
+                  <td><code>phase0-experiment-freeze-v9</code> (<code>00dd40b</code> &rarr; <code>f8e9bb1</code>)</td>
+                  <td>Hardened <code>merge_probe_results.py</code> (<code>classify_failure</code> reclassification) and <code>statistical_analysis.py</code> (incomplete-beta Student-t, Welch-Satterthwaite df); clarified mixed-decoding <code>pass10</code> and <code>ProbingResult</code> metadata; added <code>Types A&ndash;F</code> to <code>FC_01&ndash;FC_08</code> mapping, <code>requirements.txt</code>, <code>pytest.ini</code> <code>legacy/</code> exclusion, and local sandbox skip guards when <code>VGCL_REQUIRE_SANDBOX != "1"</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>At <code>phase0-experiment-freeze-v9</code> (<code>f8e9bb1</code>), <code>pytest.ini</code> (<code>testpaths = test_phase0_pipeline.py test_security_sandbox.py</code>, <code>norecursedirs = legacy .git .venv data</code>) collects <code>203</code> tests (including <code>94</code> tests in <code>test_security_sandbox.py</code>). Locally on Windows without a Linux namespace/Docker host (<code>VGCL_REQUIRE_SANDBOX</code> unset), <code>pytest -v</code> passes <code>154</code> tests and skips <code>49</code> host-dependent sandbox/seccomp tests. GitHub Actions (<code>.github/workflows/security-tests.yml</code>) runs fail-closed (<code>VGCL_REQUIRE_SANDBOX="1"</code>) across Ubuntu 22.04 (<code>Python 3.10</code>, <code>3.11</code>, <code>3.12</code> on both <code>linux_ns</code> and <code>container</code> backends) plus a <code>windows-latest</code> job verifying fail-closed rejection when container runtimes are absent.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>V9 Verification Matrix (<code>pytest.ini</code> Collection)</caption>
+              <thead>
+                <tr>
+                  <th>Environment</th>
+                  <th><code>VGCL_REQUIRE_SANDBOX</code></th>
+                  <th>Collected</th>
+                  <th>Result</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Windows local (no Linux NS / Docker)</td>
+                  <td>Unset (<code>!= "1"</code>)</td>
+                  <td><code>203</code> (<code>94</code> sandbox)</td>
+                  <td><span class="stamp stamp-warning">154 passed / 49 skipped</span></td>
+                </tr>
+                <tr>
+                  <td>GitHub Actions &middot; Ubuntu 22.04 (Python 3.10, 3.11, 3.12)</td>
+                  <td><code>"1"</code> (<code>linux_ns</code> &amp; <code>container</code>)</td>
+                  <td><code>203</code></td>
+                  <td><span class="stamp stamp-verified">Fail-closed live pass</span></td>
+                </tr>
+                <tr>
+                  <td>GitHub Actions &middot; <code>windows-latest</code></td>
+                  <td><code>"1"</code></td>
+                  <td>Sandbox policy suite</td>
+                  <td><span class="stamp stamp-verified">Fail-closed rejection verified</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- §06 LIMITATIONS AND SCIENTIFIC STATUS -->
+        <section class="doc-section" id="sec-06">
+          <h2><span class="sec-idx">&sect;06</span><span>Limitations and Scientific Status</span></h2>
+          <p>Zero empirical claims on Pass@1, Pass@10, transfer density, or difficulty-stratified gains are supported at the V9 freeze because no training or downstream evaluation run was executed.</p>
+
+          <div class="table-wrap">
+            <table>
+              <caption>Residual Limitations at V9 Freeze</caption>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>Residual Limitation at V9 Freeze</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-audit="unexecuted">
+                  <td><strong>Unexecuted training</strong></td>
+                  <td>No LoRA/fine-tuning or downstream evaluation ran; zero empirical claims on Pass@1, Pass@10, transfer density, or difficulty-stratified gains are supported.</td>
+                </tr>
+                <tr data-audit="repro">
+                  <td><strong>Probing reproducibility</strong></td>
+                  <td><code>model_weight_hash</code>, <code>tokenizer_hash</code>, full CUDA/library stack, GPU hardware, RNG state, full completions, and stopping metadata are not stored.</td>
+                </tr>
+                <tr data-audit="metric">
+                  <td><strong>Mixed-decoding <code>pass10</code></strong></td>
+                  <td><code>pass10</code> combines 1 greedy (<code>T=0.0</code>) + 9 sampled (<code>T=0.8</code>) runs (<code>pass1 &lt;= pass10</code>), not 10 independent samples.</td>
+                </tr>
+                <tr data-audit="limit">
+                  <td><strong>Cluster reachability</strong></td>
+                  <td><code>FC_02</code>, <code>FC_05</code>, and <code>FC_07</code> remain under-exercised on small-scale probes; <code>FC_03</code> groups slow solutions with infinite loops; <code>FC_01</code> can absorb small-scale errors.</td>
+                </tr>
+                <tr data-audit="auth">
+                  <td><strong>Producer authentication</strong></td>
+                  <td><code>merge_probe_results.py</code> verifies schema, <code>classify_failure()</code> consistency, and SHA-256 content digests, not cryptographic producer identity.</td>
+                </tr>
+                <tr data-audit="verify">
+                  <td><strong>Behavioral verification</strong></td>
+                  <td>Phase B lacks a large-scale reference output check and relies on AST heuristics rather than formal complexity proofs.</td>
+                </tr>
+                <tr data-audit="residual">
+                  <td><strong>Sandbox residual surface</strong></td>
+                  <td>Shared host kernel; UID 0 inside <code>linux_ns</code> user namespace; OCI default seccomp in container mode; candidate-reported <code>per_case_times</code>; aarch64 BPF simulator-only; Kaggle probing not re-run post-V8.</td>
+                </tr>
+                <tr data-audit="ledger">
+                  <td><strong>Deduplication &amp; ledger</strong></td>
+                  <td>Per-run in-memory dedup across separate treatment/control instances; no external benchmark dedup; SQLite <code>INSERT OR REPLACE</code> allows row overwrite.</td>
+                </tr>
+                <tr data-audit="balance">
+                  <td><strong>Cohort balance</strong></td>
+                  <td>No completed dataset demonstrates empirical balance on difficulty, token length, or subtype proportions between arms.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- §07 REPRODUCIBILITY AND COMPANION INSPECTOR -->
+        <section class="doc-section" id="sec-07">
+          <h2><span class="sec-idx">&sect;07</span><span>Reproducibility and Companion Inspector</span></h2>
+          <ul>
+            <li><strong>Core test installation:</strong> Install <code>requirements.txt</code> (<code>pytest</code>, <code>numpy</code>, <code>pyyaml</code>, <code>python-dotenv</code>, <code>openai</code>). Optional GPU probing and calibration extras reside in <code>requirements-probing.txt</code> (<code>torch</code>, <code>transformers</code>, <code>datasets</code>, <code>scikit-learn</code>, <code>tqdm</code>).</li>
+            <li><strong>Running tests locally:</strong> Set dummy API environment variables (<code>OPENAI_API_KEY</code>, <code>GEMINI_API_KEY</code>) because <code>targeted_generation.py</code> initializes an <code>OpenAI</code> client on import, then run <code>pytest -v</code>. Set <code>VGCL_REQUIRE_SANDBOX=1</code> on Linux/Docker hosts to enforce live sandbox execution without skipping.</li>
+            <li><strong>Interactive companion:</strong> <a href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank" rel="noopener noreferrer"><code>tazwaryayyyy/VGCL-Explorer</code></a> (<code>v1.0.0</code>, <a href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer"><code>https://vgcl-explorer.vercel.app/</code></a>) pins <code>VGCL_Pipeline</code> at <code class="sha-code">f8e9bb1d5a2f0f1434f987de5dc9460d62099ece</code> (<code>phase0-experiment-freeze-v9</code>) to inspect protocol stages, compute-budget parity (<code>8 * B_T</code> eight-target sweep vs. <code>B_U</code> uniform reference), <code>Confirmatory</code> eligibility rules, and unexecuted endpoint coverage.</li>
+          </ul>
+
+          <div class="code-row">
+            <code>pip install -r requirements.txt</code>
+            <button type="button" class="copy-btn" data-copy="pip install -r requirements.txt">Copy</button>
+          </div>
+          <div class="code-row">
+            <code>OPENAI_API_KEY=dummy GEMINI_API_KEY=dummy pytest -v</code>
+            <button type="button" class="copy-btn" data-copy="OPENAI_API_KEY=dummy GEMINI_API_KEY=dummy pytest -v">Copy</button>
+          </div>
+          <div class="code-row">
+            <code>VGCL_REQUIRE_SANDBOX=1 pytest -v</code>
+            <button type="button" class="copy-btn" data-copy="VGCL_REQUIRE_SANDBOX=1 pytest -v">Copy</button>
+          </div>
+        </section>
+      </article>
+
+      <footer class="doc-footer" role="contentinfo">
+        <div class="footer-block">
+          <a class="footer-return" href="./index.html">&larr; Return to Index</a>
+          <span><strong>Tazwar Ahnaf Enan</strong></span>
+          <span>&middot;</span>
+          <a href="mailto:tazwardevp@gmail.com">tazwardevp@gmail.com</a>
+          <button type="button" class="copy-btn" data-copy="tazwardevp@gmail.com">Copy</button>
         </div>
-      </div>
-      <div class="prose">
-        <p>Generation and candidate verification run locally one item at a time. An API call generates a task
-          specification, an optimized solution, a test generator, and a separate reference solution. The package
-          undergoes syntax repair, reference-independence screening, subtype checks, two behavioral verification phases,
-          and structural deduplication before being queued in a manifest marked <code>PENDING_KAGGLE_PROBE</code>.</p>
-        <p>Remote probing loads <code>Qwen/Qwen2.5-1.5B-Instruct</code>, samples completions under the Pass@1 and
-          Pass@10 protocol, and evaluates every generated solution alongside its test generator and reference inside a
-          centralized sandbox (<code>isolated_executor.py</code>). Probe results return to local ingestion for hash
-          verification, target validation, and primary eligibility gating into approved or auxiliary pools.</p>
-      </div>
-    </section>
-
-    <section id="model-roles">
-      <div class="prose">
-        <h2><span class="secnum">6.</span>Model roles</h2>
-        <p>Four model roles exist in the pipeline and are kept separate by configuration and prompt boundary.</p>
-      </div>
-      <div class="wide table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Role</th>
-              <th>Model / mechanism</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Generator</td>
-              <td><code>gemini-3.6-flash</code></td>
-            </tr>
-            <tr>
-              <td>Fallback generators</td>
-              <td><code>gemini-3.1-flash-lite</code>, <code>gemini-3.5-flash-lite</code>,
-                <code>gemini-flash-latest</code>
-              </td>
-            </tr>
-            <tr>
-              <td>Base / probe model</td>
-              <td><code>Qwen/Qwen2.5-1.5B-Instruct</code></td>
-            </tr>
-            <tr>
-              <td>Reference</td>
-              <td>Separate API call under the generator policy, prompt-isolated from the optimized solution</td>
-            </tr>
-            <tr>
-              <td>Trained model</td>
-              <td>None present in the frozen repository</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="prose">
-        <p>The Gemini models generate tasks, references, and test suites; Qwen only generates candidate solutions during
-          probing. No fine-tuned checkpoint from VGCL curriculum data exists in the repository.</p>
-      </div>
-    </section>
-
-    <section id="failure-targeting">
-      <div class="prose">
-        <h2><span class="secnum">7.</span>Failure targeting</h2>
-        <p>Failure targeting links generation to observed model errors by categorizing runtime failures on probes and
-          checking whether newly generated tasks trigger the requested failure category.</p>
-
-        <h3>Failure clusters</h3>
-        <p>Eight failure clusters label observed runtime outcomes during execution. They describe test behavior only and
-          make no claim about internal model circuits or latent representations.</p>
-      </div>
-      <div class="wide table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Cluster</th>
-              <th>Runtime condition</th>
-              <th>Known probing limit</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>FC_01_MICRO_CORRECTNESS</code></td>
-              <td>Incorrect output on small-scale inputs</td>
-              <td>Can absorb unrelated small-scale exceptions or errors</td>
-            </tr>
-            <tr>
-              <td><code>FC_02_SCALE_DIVERGENCE</code></td>
-              <td>Breaks down as input scale increases</td>
-              <td>Under-exercised because probing runs small-scale cases</td>
-            </tr>
-            <tr>
-              <td><code>FC_03_TERMINATION</code></td>
-              <td>Exceeds execution time limit or fails to finish cleanly</td>
-              <td>Wall-clock timeouts stop hung code, though slow algorithms still map to the same cluster as infinite
-                loops</td>
-            </tr>
-            <tr>
-              <td><code>FC_04_BOUNDS_VIOLATION</code></td>
-              <td>Violates declared input or output bounds</td>
-              <td>None noted</td>
-            </tr>
-            <tr>
-              <td><code>FC_05_RESOURCE_FAILURE</code></td>
-              <td>Exceeds memory or runtime resource limits</td>
-              <td>Large-scale resource triggers rarely reached on small probes</td>
-            </tr>
-            <tr>
-              <td><code>FC_06_FORMAT_CONTRACT</code></td>
-              <td>Violates expected return type or shape</td>
-              <td>None noted</td>
-            </tr>
-            <tr>
-              <td><code>FC_07_STATE_INCONSISTENCY</code></td>
-              <td>Produces inconsistent output across stateful calls</td>
-              <td>Multi-call state checks are absent in standard small probes</td>
-            </tr>
-            <tr>
-              <td><code>FC_08_UNKNOWN</code></td>
-              <td>Failures outside the categories above</td>
-              <td>Can be shadowed by small-scale fallback classification</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="prose">
-        <p>Sandbox initialization and infrastructure errors (<code>SandboxInfrastructureError</code>) propagate as
-          operational failures rather than being coerced into candidate failure clusters or false <code>Pass@1=0</code>
-          observations.</p>
-
-        <h3>Target validation</h3>
-        <p>Asking a generator for an <code>FC_01</code> problem only records intent. A candidate enters the validated
-          targeted pool only after Qwen runs on it, fails, and yields a failure cluster matching the request. Earlier
-          pipeline versions treated the requested label as sufficient on its own.</p>
-        <div class="flag">
-          <p><strong>Merge-step trust gap:</strong> <code>merge_probe_results.py</code> accepts the declared
-            target-validation status attached to incoming probe metadata rather than recomputing the failure
-            classification from raw execution traces during ingestion. Target authenticity improved once observed
-            probing became mandatory, though local ingestion still trusts the probe-side label assignment.</p>
+        <div class="footer-block">
+          <a href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank" rel="noopener noreferrer">VGCL_Pipeline (phase0-experiment-freeze-v9)</a>
+          <span>&middot;</span>
+          <a href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank" rel="noopener noreferrer">VGCL-Explorer</a>
+          <span>&middot;</span>
+          <a href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">vgcl-explorer.vercel.app</a>
         </div>
-      </div>
-    </section>
+      </footer>
+    </main>
+  </div>
 
-    <section id="probing">
-      <div class="prose">
-        <h2><span class="secnum">8.</span>Base-model probing</h2>
-        <p>Probing evaluates <code>Qwen/Qwen2.5-1.5B-Instruct</code> on each staged item under two sampling settings:
-        </p>
-        <ul>
-          <li><strong>Pass@1:</strong> one greedy completion.</li>
-          <li><strong>Pass@10:</strong> one greedy completion plus nine sampled completions at temperature 0.8 and top-p
-            0.95 (k = 10).</li>
-        </ul>
-        <p class="formula">difficulty = 1.0 &minus; pass@10</p>
-        <p>In the implementation, <code>pass@10</code> is binary per item: 1.0 if any of the ten attempts passes, 0.0 if
-          all ten fail. Item difficulty is therefore binary (0.0 or 1.0) rather than a continuous pass rate across ten
-          samples.</p>
-        <p>Model and tokenizer loading in <code>base_model_prober.py</code>,
-          <code>phase0_calibration/extract_trajectories.py</code>, and
-          <code>phase0_calibration/prepare_calibration_data.py</code> sets <code>trust_remote_code=False</code>, relying
-          on native Hugging Face <code>Qwen2ForCausalLM</code> support rather than executing remote repository code. In
-          <code>kaggle_probe.py</code>, execution checks <code>get_active_sandbox()</code> before downloading or loading
-          model weights and fails closed if no compliant isolation backend is available.
-        </p>
-        <p>Default execution blocks local Qwen loading through a probe guard so GPU probing runs remotely, though
-          explicit overrides exist for controlled local runs and calibration utilities load the model directly.</p>
-        <p>Several provenance fields are missing from probing logs, limiting exact bitwise reproduction of past Kaggle
-          runs:</p>
-        <ul>
-          <li>Model weight SHA-256 hash</li>
-          <li>Tokenizer hash</li>
-          <li>Full library and CUDA dependency versions</li>
-          <li>GPU hardware model</li>
-          <li>Complete RNG state across sampling</li>
-          <li>Full text of all sampled completions</li>
-          <li>Complete stopping specification</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="verification">
-      <div class="prose">
-        <h2><span class="secnum">9.</span>Verification and candidate quality</h2>
-        <p>Generated candidates go through behavioral checks and structural screens rather than formal program proofs.
-        </p>
-
-        <h3>Phase A and Phase B</h3>
-        <p>In <code>oracle_refactor.py</code> (and the legacy verifier path), Phase A tests the optimized solution
-          differentially against the brute-force reference on generated small inputs. Phase B runs the optimized
-          solution alone on larger inputs and compares observed timing and AST complexity heuristics against declared
-          constraints. Neither phase provides formal correctness guarantees, Phase B lacks a reference check at large
-          scale, and minimum large-case input sizes are not strictly enforced across every generator.</p>
-
-        <h3>Isolated execution boundary</h3>
-        <p>In V7, behavioral verification ran via standard multiprocessing and in-process <code>exec()</code> with AST
-          checks and Python socket monkey-patching. In V8, all untrusted execution paths in
-          <code>base_model_prober.py</code>, <code>oracle_refactor.py</code>, <code>legacy/verifier.py</code>, and
-          <code>legacy/audit_curriculum.py</code> were consolidated into <code>isolated_executor.py</code>.
-        </p>
-        <p>Test generators, optimized solutions, and brute-force references now execute in separate sandbox invocations,
-          with differential comparison performed by the trusted parent over bounded, tagged JSON IPC instead of
-          <code>pickle</code>. Each invocation uses a three-process split (non-dumpable supervisor, non-dumpable trusted
-          runner, and candidate) with per-run nonce authentication so the untrusted child never holds the supervisor
-          response descriptor and cannot set <code>passed</code>, <code>execution_time</code>, or
-          <code>memory_mb</code>.
-        </p>
-        <p>Two fail-closed backends are supported via <code>VGCL_SANDBOX_BACKEND</code> (<code>auto</code>,
-          <code>container</code>, or <code>linux_ns</code>), with process-only and in-process fallbacks removed:
-        </p>
-        <ul>
-          <li><strong>Container backend:</strong> Docker or Podman using a digest-pinned Python image
-            (<code>--pull=never</code>, <code>--network none</code>, <code>--read-only</code>,
-            <code>--cap-drop ALL</code>, <code>no-new-privileges</code>, <code>--ipc none</code>, UID/GID 65534,
-            memory/swap/CPU/PID/FD limits, zero host bind mounts, forced <code>rm -f</code> removal on timeout, OCI
-            default seccomp).
-          </li>
-          <li><strong>Linux namespace backend:</strong> unprivileged user, network, PID, and mount namespaces with a
-            read-only minimal root via <code>pivot_root</code>, private <code>/proc</code>, minimal <code>/dev</code>,
-            private <code>tmpfs</code> <code>/tmp</code>, <code>PR_SET_PDEATHSIG</code>, <code>PR_SET_DUMPABLE=0</code>,
-            <code>PR_SET_NO_NEW_PRIVS=1</code>, resource limits, and an architecture-specific seccomp-BPF filter
-            blocking network syscalls and nested namespace creation.
-          </li>
-        </ul>
-        <p>Residual isolation limits remain documented: both backends share the host kernel; candidates under the Linux
-          namespace backend map as UID 0 inside their user namespace (making theoretical
-          <code>/proc/&lt;pid&gt;/mem</code> inspection of the runner possible under <code>--map-root-user</code>, even
-          with <code>ptrace</code> and <code>process_vm_readv/writev</code> seccomp-blocked); container execution uses
-          OCI default seccomp rather than VGCL's custom BPF filter; and <code>per_case_times</code> inside Phase B
-          remains candidate-reported within runner-enforced total wall-clock limits.
-        </p>
-
-        <h3>Reference independence</h3>
-        <p>Reference implementations are generated in a separate prompt-isolated API call and screened against the
-          optimized solution, rejecting pairs whose structural similarity exceeds 0.85. Structural dissimilarity shows
-          the two functions differ syntactically, but does not rule out shared algorithmic misunderstandings or
-          correlated provider priors.</p>
-
-        <h3>Deduplication</h3>
-        <p>Candidates are compared using normalized ASTs, control-flow graphs, hashes, and 4-gram Jaccard similarity
-          with a 0.70 rejection threshold. Deduplication state lives in memory per invocation, meaning separate runs do
-          not deduplicate against one another. Targeted and uniform pipelines also run separate deduplication instances,
-          no deduplication runs against external evaluation benchmarks, and rejected duplicates stay in the per-run
-          index and continue to influence later similarity checks.</p>
-      </div>
-    </section>
-
-    <section id="treatment-control">
-      <div class="prose">
-        <h2><span class="secnum">10.</span>Treatment and uniform control</h2>
-        <p>The control arm is uniform over a closed schedule rather than over all possible programs: generation cycles
-          round-robin across six Monotonic Queue / Deque algorithmic subtypes (Types A through F).</p>
-        <p>Control and treatment share the same generator backend, repair logic, oracle checks, and ledger schema. They
-          differ in prompt framing, absence of failure-cluster targeting, subtype rotation schedule, seed ranges, and
-          eligibility metadata.</p>
-
-        <h3>Eligibility gates</h3>
-        <p>Uniform items require quality verification and receive control status <code>UNIFORM_CONTROL</code> with
-          target status <code>NOT_APPLICABLE</code>. Targeted primary items must clear thirteen conditions:</p>
-        <ul>
-          <li>Phase A verification passed</li>
-          <li>Phase B verification passed</li>
-          <li>Structural hash present</li>
-          <li>Structural similarity below 0.70 threshold</li>
-          <li>No manual reviewer override</li>
-          <li>Neither pass used a fallback generator</li>
-          <li>Primary generator produced both passes</li>
-          <li>Recorded generator policy matches expected policy</li>
-          <li>Canonical subtype label</li>
-          <li>Target validation status equals <code>VALIDATED</code></li>
-          <li>Non-empty probe-result SHA-256 hash</li>
-          <li>Parseable failure evidence payload</li>
-          <li>Generated subtype matches requested subtype</li>
-        </ul>
-        <p>Even with this gate in place, no completed final dataset demonstrates that realized treatment and control
-          pools are matched on empirical difficulty, token length, or subtype proportions. Isolating targeting as the
-          sole difference between arms remains a design intent rather than an observed property of finished cohorts.</p>
-      </div>
-    </section>
-
-    <section id="provenance">
-      <div class="prose">
-        <h2><span class="secnum">11.</span>Provenance, leakage, and dataset integrity</h2>
-
-        <h3>Fallbacks</h3>
-        <p>When API quotas or transient faults interrupt generation, requests can route to fallback models
-          (<code>gemini-3.1-flash-lite</code>, <code>gemini-3.5-flash-lite</code>, or <code>gemini-flash-latest</code>).
-          Because the optimized and reference passes invoke the API separately, a single item can mix models. Primary
-          eligibility rejects any item flagged with fallback usage. Historical archived runs contain fallback-mixed
-          items; because no final training cohort was assembled, purity of a finished experiment population is enforced
-          in code but unobserved on final data.</p>
-
-        <h3>Leakage</h3>
-        <p>Earlier calibration files overlapped with evaluation material. Current calibration data draws from MBPP
-          training data while keeping the older contaminated file archived separately. An ID-overlap guard blocks
-          matching identifiers between calibration and evaluation sets, though ID disjointness alone cannot detect
-          near-duplicate problem statements filed under distinct IDs.</p>
-
-        <h3>Ledger</h3>
-        <p>The SQLite ledger tracks candidate generation, verification, probing, and eligibility outcomes. It uses
-          <code>INSERT OR REPLACE</code> semantics, allows in-place row replacement rather than append-only writes,
-          lacks full foreign-key enforcement across tables, permits duplicate JSONL entries, does not hash full
-          candidate packages end-to-end, and omits complete prompt coverage.
-        </p>
-
-        <h3>Hashes</h3>
-        <p>SHA-256 hashes detect accidental corruption or drift across canonicalized fields. They verify content
-          matching against a recorded digest rather than providing cryptographic authentication of origin or authorship.
-        </p>
-      </div>
-    </section>
-
-    <section id="statistics">
-      <div class="prose">
-        <h2><span class="secnum">12.</span>Statistical analysis framework</h2>
-        <p>The module <code>statistical_analysis.py</code> contains planning utilities that take design parameters such
-          as an assumed intraclass correlation (<code>&rho; = 0.20</code>) and design effect to estimate sample sizes
-          before data collection. Those numbers are prior design inputs rather than empirical power or effect-size
-          measurements from an actual run.</p>
-        <div class="flag">
-          <p><strong>Implementation bug:</strong> <code>statistical_analysis.py</code> labels a normal-tail
-            approximation as a permutation-test p-value, without running permutations and without passing its calculated
-            Welch degrees of freedom into a Student-t distribution. Because no experiment cohort reached analysis, this
-            helper bug did not affect any published result, though it would need fixing before analyzing real trial
-            data.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="audits">
-      <div class="prose">
-        <h2><span class="secnum">13.</span>What the audits revealed</h2>
-        <p>Across versions V1 through V8, the repository changed mainly in response to failure modes uncovered by
-          auditing earlier runs:</p>
-        <ul>
-          <li>Early generation targeted algorithm categories by name, which produced valid exercises without verifying
-            whether the base model actually failed on them.</li>
-          <li>Difficulty scores originally depended on synthetic heuristics or pseudo-random assignment rather than
-            observed Qwen probes.</li>
-          <li>Requested failure targets were trusted as labels before probe behavior confirmed them, and generated
-            problems drifted away from requested subtypes.</li>
-          <li>Treatment and control cohorts differed on auxiliary prompt and fallback paths beyond targeting alone.</li>
-          <li>Earlier calibration splits shared overlap with evaluation material, and provenance hashes lacked
-            end-to-end linkage.</li>
-          <li>Security auditing in V8 found untrusted candidate execution inside the model process via
-            <code>exec()</code>, pickle IPC in oracle workers, mutable container assumptions, inverted seccomp-BPF jump
-            logic in an intermediate patch, forgeable worker response pipes, and <code>trust_remote_code=True</code> on
-            model loading.
-          </li>
-        </ul>
-        <p>V7 consolidated the methodological and gating repairs; V8 closed the execution-boundary findings without
-          modifying prompts, probing logic, or curriculum eligibility rules.</p>
-      </div>
-    </section>
-
-    <section id="frozen-state">
-      <div class="prose">
-        <h2><span class="secnum">14.</span>Final frozen state</h2>
-        <p>Two milestone tags define the archived state of <code>tazwaryayyyy/VGCL_Pipeline</code>:</p>
-        <ul>
-          <li><strong>V7 research methodology freeze (11 September 2026):</strong> tag
-            <code>phase0-experiment-freeze-v7</code>, commit <code>98398d6e49736d83fa3c39560d4d556a8a760419</code>,
-            followed by documentation commit <code>acbea49</code>.
-          </li>
-          <li><strong>V8 security hardening freeze (19 November 2026):</strong> tag
-            <code>phase0-experiment-freeze-v8</code>, commit <code>126ed4351ef2a7176b94004babaafb2ad7dad968</code>,
-            introducing centralized
-            fail-closed sandbox execution and model-loading restrictions.
-          </li>
-        </ul>
-        <p>Under V7 alone, <code>test_phase0_pipeline.py</code> passed all 77 <code>unittest</code> cases. Following the
-          V8 security update, the combined regression suite (<code>test_phase0_pipeline.py</code>,
-          <code>test_security_sandbox.py</code> with 94 security tests, and legacy suites configured in
-          <code>pytest.ini</code>, totaling 179 tests) passed in GitHub Actions
-          (<code>.github/workflows/security-tests.yml</code>) across Ubuntu 22.04 (Python 3.10, 3.11, and 3.12 with both
-          <code>linux_ns</code> and <code>container</code> backends and <code>VGCL_REQUIRE_SANDBOX=1</code>) and on
-          Windows Server for fail-closed policy enforcement without a container runtime. Local validation also passed
-          (170 passed, 9 Linux-only seccomp tests skipped on Windows 10 with Docker Desktop; 179 passed, 0 skipped on
-          Linux 6.x WSL2 with <code>linux_ns</code>). No live Kaggle probing run or full GPU training experiment was run
-          after V8 hardening.
-        </p>
-        <p>Passing software regression tests verifies deterministic code paths, serialization validation, and sandbox
-          boundaries. It does not substitute for empirical training runs or demonstrate model capability gains.</p>
-      </div>
-    </section>
-
-    <section id="limitations">
-      <div class="prose">
-        <h2><span class="secnum">15.</span>Limitations</h2>
-        <p>Known methodological and infrastructure limitations in the frozen repository:</p>
-      </div>
-      <div class="wide table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Area</th>
-              <th>Observed limitation</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Probing reproducibility</td>
-              <td>Model-weight hash, tokenizer hash, complete software stack, GPU model, full RNG state, full sampled
-                completions, and complete stopping spec are not recorded</td>
-            </tr>
-            <tr>
-              <td>Failure-cluster reachability</td>
-              <td><code>FC_02</code>, <code>FC_05</code>, and <code>FC_07</code> are under-exercised on small probes;
-                <code>FC_08</code> can be shadowed by small-scale fallback; <code>FC_01</code> can absorb unrelated
-                errors; <code>FC_03</code> conflates slowness with non-termination
-              </td>
-            </tr>
-            <tr>
-              <td>Target-validation trust</td>
-              <td><code>merge_probe_results.py</code> trusts incoming target-validation status rather than recomputing
-                it from raw probe logs</td>
-            </tr>
-            <tr>
-              <td>Behavioral verification</td>
-              <td>Phase B omits reference output comparison; minimum large-input sizes are loosely enforced; scaling
-                checks rely on AST heuristics rather than formal complexity proofs</td>
-            </tr>
-            <tr>
-              <td>Sandbox residual risks</td>
-              <td>Containers and namespaces share the host kernel; Linux namespace candidates map as UID 0 in the user
-                namespace; containers rely on OCI default seccomp; <code>per_case_times</code> are candidate-reported
-                within runner-enforced wall-clock deadlines; aarch64 BPF is simulator-verified only; live Kaggle probing
-                was not re-tested after V8 hardening</td>
-            </tr>
-            <tr>
-              <td>Reference independence</td>
-              <td>Structural screening (&le; 0.85) does not establish semantic independence or protect against shared
-                provider biases</td>
-            </tr>
-            <tr>
-              <td>Deduplication scope</td>
-              <td>Per-run in-memory state; separate engines for treatment and control; no evaluation-set deduplication;
-                rejected duplicates remain in the similarity index</td>
-            </tr>
-            <tr>
-              <td>Fallback purity</td>
-              <td>Exclusion gate exists in eligibility logic, but no finished cohort proves empirical purity</td>
-            </tr>
-            <tr>
-              <td>Leakage guard</td>
-              <td>ID-overlap checks only; cannot detect near-duplicate problems under distinct identifiers</td>
-            </tr>
-            <tr>
-              <td>Ledger semantics</td>
-              <td>Uses <code>INSERT OR REPLACE</code>, lacks foreign-key binding across tables, permits duplicate JSONL
-                rows, and omits full package hashes</td>
-            </tr>
-            <tr>
-              <td>Hashing scope</td>
-              <td>SHA-256 checks content integrity only, not cryptographic authorship</td>
-            </tr>
-            <tr>
-              <td>Statistical helper</td>
-              <td><code>statistical_analysis.py</code> mislabels a normal-tail calculation as a permutation-test p-value
-                and ignores Welch degrees of freedom</td>
-            </tr>
-            <tr>
-              <td>Cohort balance</td>
-              <td>No completed dataset establishes empirical matching on difficulty, length, or subtype ratios between
-                treatment and control</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="scientific-status">
-      <div class="prose">
-        <h2><span class="secnum">16.</span>Scientific status</h2>
-        <p>Because the training and evaluation comparison between targeted and uniform curricula was never run, the
-          repository does not support any claim about empirical performance:</p>
-        <ul>
-          <li>That VGCL improved or failed to improve model capability</li>
-          <li>That VGCL had zero effect</li>
-          <li>That failure targeting outperformed or underperformed uniform sampling</li>
-          <li>Any effect size, confidence interval, or p-value</li>
-          <li>Out-of-distribution generalization or mechanistic insight</li>
-        </ul>
-        <p>What remains in the repository is engineering and experimental groundwork: a documented local-and-remote
-          pipeline, failure modes caught across V1 through V8 audits, an isolated fail-closed execution layer, and a
-          complete protocol ready if a future trial is run.</p>
-      </div>
-    </section>
-
-    <section id="repository">
-      <div class="prose">
-        <h2><span class="secnum">17.</span>Repository and reproducibility</h2>
-        <p>The repository is frozen at <code>tazwaryayyyy/VGCL_Pipeline</code>, anchored at tag
-          <code>phase0-experiment-freeze-v7</code> (<code>98398d6e49736d83fa3c39560d4d556a8a760419</code>) for the
-          experimental design and tag <code>phase0-experiment-freeze-v8</code>
-          (<code>126ed4351ef2a7176b94004babaafb2ad7dad968</code>) for
-          the hardened execution layer.
-        </p>
-        <p>Software claims (gating rules, ledger schema, IPC codec, seccomp policy simulation, and sandbox boundaries)
-          can be reproduced locally via <code>pytest</code> on Linux (with unprivileged user namespaces or Docker/Podman
-          and the pinned Python digest image) or on Windows with Docker Desktop.</p>
-        <p>Kaggle probing runs remain only approximately reproducible because weight hashes, hardware identity, and full
-          RNG state were not logged in V7. No trained model weights or completed experimental datasets exist in the
-          repository.</p>
-      </div>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="prose">
-      <p>Documentation compiled from the V7 and V8 frozen repository records of <code>tazwaryayyyy/VGCL_Pipeline</code>.
-        Unresolved claims and missing measurements are stated directly.</p>
-      <p>Contact: <a href="mailto:tazwardevp@gmail.com">tazwardevp@gmail.com</a></p>
-    </div>
-  </footer>
-
+  <script>
+(() => {
+const D=document,R=D.documentElement,S=R.dataset,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
+const P=(b,v)=>b.setAttribute('aria-pressed',v),T=(e,c,f)=>e.classList.toggle(c,f),C=(s,fn)=>$$(s).forEach(fn),L=$('#copy-live');
+// Lens & theme
+const sync=()=>{C('[data-lens-val]',b=>P(b,b.dataset.lensVal==S.lens));C('[data-theme-val]',b=>P(b,b.dataset.themeVal==S.theme))};
+const setL=v=>{S.lens=v;sync()};
+C('[data-lens-val]',b=>b.onclick=()=>setL(b.dataset.lensVal));
+C('[data-theme-val]',b=>b.onclick=()=>{S.theme=b.dataset.themeVal;try{localStorage.setItem('vgcl-theme',S.theme)}catch{}sync()});
+D.onkeydown=e=>{if(/^b$/i.test(e.key)&&!(e.metaKey||e.ctrlKey||e.altKey)&&!/INPUT|TEXT|SEL/.test(e.target?.tagName))setL(S.lens=='audit'?'spec':'audit')};
+sync();
+// TOC & Copy
+const mob=$('.toc-mobile');C('.toc-mobile a',a=>a.onclick=()=>mob.open=0);
+C('[data-copy]',b=>b.onclick=async()=>{
+ const x=b.dataset.copy;
+ try{await navigator.clipboard.writeText(x)}
+ catch{let a=D.createElement('textarea');a.value=x;D.body.append(a);a.select();D.execCommand('copy');a.remove()}
+ b.textContent='COPIED';T(b,'is-copied',1);L.textContent='Copied '+x;
+ setTimeout(()=>{b.textContent='Copy';T(b,'is-copied',0)},1500);
+});
+const mt=$('#scroll-meter'),tl=$$('.toc-link'),onS=()=>{const m=R.scrollHeight-innerHeight;mt.textContent=(m>0?Math.min(1,Math.max(0,scrollY/m)):0).toFixed(2)};
+addEventListener('scroll',onS,{passive:true});onS();
+const io=window.IntersectionObserver&&new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&tl.forEach(a=>T(a,'is-active',a.hash=='#'+e.target.id))),{rootMargin:'-20% 0px -65% 0px'});
+io&&C('.doc-section',s=>io.observe(s));
+// Probe A
+const gi=$$('[data-gate]'),gs=$('#gate-status-stamp'),gm=$('#gate-summary'),dg=gm.innerHTML,syncP=id=>C('[data-preset]',b=>P(b,b.dataset.preset==id));
+const updG=()=>{
+ const f=[];
+ gi.forEach(c=>{const k=!c.checked;T(c.parentNode,'is-fail',k);k&&f.push(`[${c.dataset.gate.padStart(2,'0')}] ${c.dataset.label}`)});
+ gs.textContent=f[0]?'AUXILIARY_NON_PRIMARY':'PRIMARY_ELIGIBLE';
+ gs.className='stamp stamp-'+(f[0]?'quarantine':'verified');
+ gm.innerHTML=f[0]?`<span><b>Result:</b> <code>AUXILIARY_NON_PRIMARY</code> — failed ${f.length}: <code>${f.join('; ')}</code></span>`:dg;
+};
+gi.forEach(c=>c.onchange=()=>{syncP(null);updG()});
+const PR={valid:0,fallback:7,hash:11,compat:13};
+C('[data-preset]',b=>b.onclick=()=>{let id=b.dataset.preset;gi.forEach(c=>{c.checked=c.dataset.gate!=PR[id]});syncP(id);updG()});
+// Probe B
+const SUB={A:'Sliding-window extrema',B:'Bounded-transition DP',C:'Prefix-sum deque optimization',D:'Convex optimization deque',E:'Shortest-path deque variants',F:'Hybrid stack/deque structures'};
+const K=(category,condition,subtypes,limit='None recorded')=>({category,condition,subtypes,limit});
+const CLUSTERS={
+ FC_01:K('CORRECTNESS_FAILURE_MICRO','Wrong answer / boundary error on small inputs','ABDF','Can absorb unrelated small-scale exceptions'),
+ FC_02:K('SCALE_DETERMINISTIC / SCALE_DIVERGENCE','Passes small scale, quadratic time blowup at scale','BCD','Under-exercised on small-scale probes'),
+ FC_03:K('TERMINATION_FAILURE','Infinite loops, unbounded recursion, timeout','CEF','Slow code and infinite loops both hit wall-clock cap'),
+ FC_04:K('BOUNDS_VIOLATION','IndexError, KeyError, invalid pointer access','ADE'),
+ FC_05:K('RESOURCE_FAILURE','Memory or auxiliary space exhaustion','CDE','Rarely triggered on small probe inputs'),
+ FC_06:K('FORMAT_CONTRACT_FAILURE','Return type or output shape violation','AF'),
+ FC_07:K('STATE_INCONSISTENCY','In-place mutation or cross-call state corruption','BEF','Multi-call checks absent in standard small probes'),
+ FC_08:K('UNKNOWN_DETERMINISTIC_FAILURE','Unclassified deterministic divergence','ABCDEF','Can be shadowed by small-scale fallback')
+};
+const H=(k,s)=>CLUSTERS[k].subtypes.includes(s),md=$('#matrix-detail'),dm=md.innerHTML;
+let aS=null,aF=null;
+const renM=()=>{
+ C('[data-sub]',b=>P(b,b.dataset.sub==aS));C('[data-fc]',b=>P(b,b.dataset.fc==aF));
+ C('[data-col]',c=>T(c,'matrix-col-hi',!!(aS&&c.dataset.col==aS)));
+ C('[data-row]',r=>{const k=r.dataset.row;T(r,'matrix-row-dim',!((!aF||k==aF)&&(!aS||H(k,aS))))});
+ if(!aS&&!aF)md.innerHTML=dm;
+ else if(aF){const c=CLUSTERS[aF];md.innerHTML=`<b>${aF}</b> (<code>${c.category}</code>): ${c.condition}.<br><b>Compatible Subtypes:</b> <code>${aS?(H(aF,aS)?'COMPATIBLE':'INCOMPATIBLE'):[...c.subtypes].join(', ')}</code> · <b>Probing Limit:</b> ${c.limit}`}
+ else{const ks=Object.keys(CLUSTERS).filter(k=>H(k,aS));md.innerHTML=`<b>Type ${aS}: ${SUB[aS]}</b><br><b>Compatible Clusters (${ks.length}):</b> <code>${ks.join('</code>, <code>')}</code>.`}
+};
+C('[data-sub]',b=>b.onclick=()=>{aS=aS==b.dataset.sub?null:b.dataset.sub;renM()});
+C('[data-fc]',b=>b.onclick=()=>{aF=aF==b.dataset.fc?null:b.dataset.fc;renM()});
+$('#matrix-reset').onclick=()=>{aS=null;aF=null;renM()};
+})();
+  </script>
 </body>
-
 </html>
