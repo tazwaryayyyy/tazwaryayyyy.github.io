@@ -6,9 +6,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description"
     content="Small systems, simulation scripts, and technical notes by Tazwar Ahnaf Enan: Memoire AI, AI Water Break-Even, VGCL, and ATTILAN." />
-  <meta property="og:title" content="Tazwar Ahnaf Enan — Notes, Models &amp; Code Experiments" />
+  <link rel="canonical" href="https://tazwaryayyyy.github.io/" />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%23F4F1EA' stroke='%23161614' stroke-width='4'/%3E%3Cpath d='M16 20H40M28 20V46' stroke='%23161614' stroke-width='5' stroke-linecap='square'/%3E%3Ccircle cx='47' cy='20' r='5' fill='%23B93818'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tazwaryayyyy.github.io/" />
+  <meta property="og:title" content="Tazwar Ahnaf Enan — Selected Projects &amp; Technical Notes" />
   <meta property="og:description"
     content="Small systems, simulation scripts, and technical notes made out of curiosity, keeping unexecuted runs, placeholder priors, and failed checks visible." />
+  <meta property="og:image" content="https://tazwaryayyyy.github.io/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"
+    content="Tazwar Ahnaf Enan — Selected projects, technical notes, and verification limits" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://tazwaryayyyy.github.io/og-preview.png" />
   <title>Tazwar Ahnaf Enan </title>
   <script>
     try { var t = localStorage.getItem('vgcl-theme'); if (t == 'graphite' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.dataset.theme = 'graphite' } catch { }
@@ -260,27 +272,6 @@
       color: #FAF8F3;
     }
 
-    .cmd-trigger {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      background: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      padding: 5px 8px;
-      min-height: 30px;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .cmd-trigger:hover {
-      border-color: var(--accent-signal);
-      color: var(--accent-signal);
-    }
-
     @media (max-width: 959px) {
       .util-bar {
         padding: 7px 14px;
@@ -311,11 +302,6 @@
 
       .seg-btn {
         padding: 4px 6px;
-        font-size: 0.63rem;
-      }
-
-      .cmd-trigger {
-        padding: 4px 7px;
         font-size: 0.63rem;
       }
 
@@ -605,16 +591,6 @@
       padding-top: 16px;
     }
 
-    .doc-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.71rem;
-      font-weight: 600;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin: 0 0 10px;
-    }
-
     h1 {
       font-family: var(--font-serif);
       font-size: clamp(1.95rem, 1.45rem + 1.9vw, 2.75rem);
@@ -842,6 +818,17 @@
       font-family: var(--font-mono);
       font-size: 0.67rem;
       color: var(--ink-muted);
+      flex: 1 1 100%;
+    }
+
+    .plate-disclosure {
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 7px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
     }
 
     /* BANDS & HEADINGS */
@@ -851,8 +838,27 @@
       scroll-margin-top: calc(var(--bar-h) + 18px);
     }
 
-    .doc-section.band-prototype {
+    .band-prototype {
+      margin-top: 28px;
+      padding-top: 22px;
       border-top: 1px dashed var(--status-quarantine);
+    }
+
+    .sub-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+
+    .sub-head h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0;
     }
 
     .section-head {
@@ -882,39 +888,6 @@
       font-weight: 600;
       color: var(--accent-signal);
       letter-spacing: 0.04em;
-    }
-
-    /* FILTER BAR */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .filter-btn {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      background: var(--bg-elevated);
-      color: var(--ink-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.69rem;
-      font-weight: 600;
-      padding: 5px 10px;
-      min-height: 32px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--accent-signal);
-      color: var(--ink-primary);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      background: var(--ink-primary);
-      border-color: var(--ink-primary);
-      color: var(--bg-canvas);
     }
 
     /* LEDGER ROWS */
@@ -1052,46 +1025,13 @@
       white-space: nowrap;
     }
 
-    /* SPECIMEN DRAWERS */
+    /* MEMOIRE BETA PROBE DRAWER */
     .specimen-drawer {
       margin-top: 14px;
       border: 1px solid var(--border-strong);
       border-radius: 2px;
       background: var(--bg-elevated);
       padding: 14px;
-    }
-
-    .strip-flow {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-    }
-
-    .strip-node {
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      background: var(--bg-canvas);
-      padding: 8px 10px;
-    }
-
-    .strip-k {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--accent-signal);
-      margin-bottom: 3px;
-    }
-
-    .strip-v {
-      font-size: 0.84rem;
-      color: var(--ink-primary);
-    }
-
-    .specimen-drawer .strip-flow+.calc-grid {
-      margin-top: 12px;
     }
 
     /* MEMOIRE BETA CALCULATOR */
@@ -1192,12 +1132,12 @@
       color: var(--ink-primary);
     }
 
-    /* MONOGRAPHS (§03) */
-    .monograph-list {
+    /* RESEARCH NOTES (§03) */
+    .note-list {
       border-top: 1px solid var(--border-strong);
     }
 
-    .monograph-item {
+    .note-item {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 8px;
@@ -1206,14 +1146,14 @@
     }
 
     @media (min-width: 720px) {
-      .monograph-item {
-        grid-template-columns: 74px minmax(0, 1fr) auto;
+      .note-item {
+        grid-template-columns: 118px minmax(0, 1fr) auto;
         gap: 0 20px;
         align-items: start;
       }
     }
 
-    .monograph-open {
+    .note-open {
       display: inline-flex;
       align-items: center;
       min-height: 36px;
@@ -1229,13 +1169,13 @@
       justify-self: start;
     }
 
-    .monograph-open:hover {
+    .note-open:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
       text-decoration: none;
     }
 
-    /* WORKING HABITS, STACK & COLOPHON (§04) */
+    /* WORKING HABITS & OPERATIONAL STACK (§04) */
     .notes-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1326,34 +1266,6 @@
       color: var(--ink-primary);
       min-width: 0;
       overflow-wrap: anywhere;
-    }
-
-    .colophon-bar {
-      margin-top: 20px;
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      background: var(--bg-surface);
-      padding: 12px 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px 18px;
-    }
-
-    .colo-k {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .colo-v {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink-primary);
     }
 
     /* CONTACT & LINKS (§05) */
@@ -1469,102 +1381,6 @@
       text-decoration: none;
     }
 
-    /* COMMAND PALETTE MODAL */
-    .cmd-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: rgba(18, 18, 16, 0.56);
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding: 72px 14px 24px;
-    }
-
-    .cmd-dialog {
-      width: min(620px, 100%);
-      max-height: calc(100vh - 110px);
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      background: var(--bg-elevated);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25);
-    }
-
-    .cmd-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-bottom: 1px solid var(--border-hairline);
-      background: var(--bg-surface);
-    }
-
-    .cmd-input {
-      flex: 1 1 auto;
-      min-width: 0;
-      border: 1px solid var(--border-hairline);
-      border-radius: 2px;
-      background: var(--bg-canvas);
-      color: var(--ink-primary);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      padding: 7px 10px;
-    }
-
-    .cmd-close {
-      appearance: none;
-      border: 1px solid var(--border-strong);
-      border-radius: 2px;
-      background: var(--bg-canvas);
-      color: var(--ink-secondary);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 600;
-      padding: 6px 8px;
-      cursor: pointer;
-    }
-
-    .cmd-list {
-      list-style: none;
-      margin: 0;
-      padding: 6px;
-      overflow-y: auto;
-    }
-
-    .cmd-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 8px 10px;
-      border-radius: 2px;
-      cursor: pointer;
-      font-size: 0.88rem;
-      color: var(--ink-primary);
-    }
-
-    .cmd-item[aria-selected="true"],
-    .cmd-item:hover {
-      background: var(--bg-surface);
-      outline: 1px solid var(--accent-signal);
-    }
-
-    .cmd-item-tag {
-      font-family: var(--font-mono);
-      font-size: 0.66rem;
-      color: var(--ink-muted);
-      white-space: nowrap;
-    }
-
-    .cmd-empty {
-      padding: 16px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -1603,10 +1419,8 @@
       .toc-rail,
       .toc-mobile,
       .audit-banner,
-      .filter-bar,
       .drawer-btn,
       .copy-btn,
-      .cmd-backdrop,
       .gate-control,
       .preset-row,
       .footer-top {
@@ -1620,7 +1434,7 @@
       }
 
       .ledger-row,
-      .monograph-item,
+      .note-item,
       .note-panel {
         break-inside: avoid;
       }
@@ -1634,7 +1448,7 @@
 
   <header class="util-bar" role="banner">
     <div class="util-left">
-      <a class="home-crumb" href="#top">[ TAZWAR ENAN &middot; INDEX ]</a>
+      <a class="home-crumb" href="#top">[ TAZWAR ENAN ]</a>
     </div>
     <div class="util-controls">
       <div class="seg-group" role="group" aria-label="Inspection lens">
@@ -1649,18 +1463,6 @@
         <button type="button" class="seg-btn" data-theme-val="vellum" aria-pressed="true">VELLUM</button>
         <button type="button" class="seg-btn" data-theme-val="graphite" aria-pressed="false">GRAPHITE</button>
       </div>
-      <div class="seg-group" role="group" aria-label="Canvas motion">
-        <span class="seg-label">FX</span>
-        <button type="button" class="seg-btn" data-fx-val="60fps" aria-pressed="true">60FPS</button>
-        <button type="button" class="seg-btn" data-fx-val="static" aria-pressed="false">STATIC</button>
-      </div>
-      <div class="seg-group" role="group" aria-label="Mechanical audio tick">
-        <span class="seg-label">SFX</span>
-        <button type="button" class="seg-btn" data-sfx-val="off" aria-pressed="true">OFF</button>
-        <button type="button" class="seg-btn" data-sfx-val="on" aria-pressed="false">ON</button>
-      </div>
-      <button type="button" class="cmd-trigger" id="cmd-open"
-        aria-label="Open command ledger (Cmd or Ctrl + K)">[&#8984;K]</button>
     </div>
   </header>
 
@@ -1672,17 +1474,19 @@
       </div>
       <nav aria-label="Sections">
         <ol class="toc-list">
-          <li><a class="toc-link" href="#sec-00"><span class="toc-num">&sect;00</span><span>Overview</span></a></li>
-          <li><a class="toc-link" href="#sec-01"><span class="toc-num">&sect;01</span><span>Systems</span></a></li>
-          <li><a class="toc-link" href="#sec-02"><span class="toc-num">&sect;02</span><span>Prototype</span></a></li>
-          <li><a class="toc-link" href="#sec-03"><span class="toc-num">&sect;03</span><span>Monographs</span></a></li>
-          <li><a class="toc-link" href="#sec-04"><span class="toc-num">&sect;04</span><span>Notes</span></a></li>
-          <li><a class="toc-link" href="#sec-05"><span class="toc-num">&sect;05</span><span>Contact</span></a></li>
+          <li><a class="toc-link" href="#sec-intro"><span class="toc-num">&sect;01</span><span>Introduction</span></a>
+          </li>
+          <li><a class="toc-link" href="#sec-projects"><span class="toc-num">&sect;02</span><span>Selected
+                Projects</span></a></li>
+          <li><a class="toc-link" href="#sec-notes"><span class="toc-num">&sect;03</span><span>Research Notes</span></a>
+          </li>
+          <li><a class="toc-link" href="#sec-about"><span class="toc-num">&sect;04</span><span>About</span></a></li>
+          <li><a class="toc-link" href="#sec-contact"><span class="toc-num">&sect;05</span><span>Contact</span></a></li>
         </ol>
       </nav>
       <div class="toc-links-ext">
-        <a class="toc-ext-a" href="./vgcl-cognitive-curriculum.html">Paper: VGCL Freeze V9 &rarr;</a>
-        <a class="toc-ext-a" href="./ai-water-breakeven.html">Paper: Water v0.3.0 &rarr;</a>
+        <a class="toc-ext-a" href="./vgcl-cognitive-curriculum.html">Note 01: VGCL V9 &rarr;</a>
+        <a class="toc-ext-a" href="./ai-water-breakeven.html">Note 02: Water v0.3.0 &rarr;</a>
         <a class="toc-ext-a" href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">App:
           VGCL-Explorer &nearr;</a>
         <a class="toc-ext-a" href="https://ai-water-break-even.vercel.app/" target="_blank"
@@ -1700,25 +1504,23 @@
       </div>
 
       <details class="toc-mobile">
-        <summary>Index (&sect;00 &ndash; &sect;05)</summary>
+        <summary>Index (&sect;01 &ndash; &sect;05)</summary>
         <nav class="toc-mobile-nav" aria-label="Mobile section index">
-          <ol start="0">
-            <li><a href="#sec-00">Overview</a></li>
-            <li><a href="#sec-01">Core Systems &amp; Experiments</a></li>
-            <li><a href="#sec-02">Exploratory Prototype (ATTILAN)</a></li>
-            <li><a href="#sec-03">Exploratory Research Monographs</a></li>
-            <li><a href="#sec-04">Working Habits &amp; Operational Stack</a></li>
-            <li><a href="#sec-05">Contact &amp; Links</a></li>
+          <ol>
+            <li><a href="#sec-intro">Introduction</a></li>
+            <li><a href="#sec-projects">Selected Projects</a></li>
+            <li><a href="#sec-notes">Research Notes</a></li>
+            <li><a href="#sec-about">About</a></li>
+            <li><a href="#sec-contact">Contact</a></li>
           </ol>
         </nav>
       </details>
 
-      <!-- §00 OVERVIEW -->
-      <section class="bench-section doc-section" id="sec-00">
+      <!-- §01 INTRODUCTION -->
+      <section class="bench-section doc-section" id="sec-intro">
         <div class="bench-grid">
           <div class="identity-pane">
             <div>
-              <p class="doc-eyebrow">INDEX &middot; NOTES, MODELS &amp; CODE EXPERIMENTS</p>
               <h1>Tazwar Ahnaf Enan</h1>
               <p class="hero-bio">Small systems, simulation scripts, and technical notes made out of curiosity. I write
                 things to test how an idea holds up in code, and keep the unexecuted runs, placeholder priors, and
@@ -1729,7 +1531,7 @@
               </div>
             </div>
             <div class="hero-actions">
-              <a class="btn-primary" href="#sec-01">Explore Systems &darr;</a>
+              <a class="btn-primary" href="#sec-projects">Explore Projects &darr;</a>
               <button type="button" class="btn-secondary" id="hero-audit-btn" aria-pressed="false">Flip Audit Lens
                 [B]</button>
             </div>
@@ -1763,32 +1565,29 @@
                 <input type="range" id="gate-slider" min="0.00" max="1.00" step="0.01" value="0.70" />
                 <span class="gate-val" id="gate-val">0.70</span>
               </div>
+              <div class="seg-group" role="group" aria-label="Canvas motion">
+                <span class="seg-label">FX</span>
+                <button type="button" class="seg-btn" data-fx-val="60fps" aria-pressed="true">60FPS</button>
+                <button type="button" class="seg-btn" data-fx-val="static" aria-pressed="false">STATIC</button>
+              </div>
               <span class="plate-caption" id="plate-caption">01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between
                 0.70 FOLLOW &amp; 0.40 QUARANTINE (v0.2.0 P_base)</span>
             </div>
+            <div class="plate-disclosure">Illustrative visualization. Trajectories and counters are synthetic and do not
+              represent actual experiment runs or live system telemetry.</div>
           </div>
         </div>
       </section>
 
-      <!-- §01 CORE SYSTEMS & EXPERIMENTS -->
-      <section class="doc-section" id="sec-01">
+      <!-- §02 SELECTED PROJECTS -->
+      <section class="doc-section" id="sec-projects">
         <div class="section-head">
-          <h2><span class="sec-idx">&sect;01</span><span>Core Systems &amp; Experiments</span></h2>
-          <div class="filter-bar" role="group" aria-label="Filter core systems by domain">
-            <button type="button" class="filter-btn" data-sys-filter="all" aria-pressed="true">ALL (3)</button>
-            <button type="button" class="filter-btn" data-sys-filter="memory_engine" aria-pressed="false">MEMORY
-              ENGINE</button>
-            <button type="button" class="filter-btn" data-sys-filter="monte_carlo" aria-pressed="false">MONTE
-              CARLO</button>
-            <button type="button" class="filter-btn" data-sys-filter="verification"
-              aria-pressed="false">VERIFICATION</button>
-          </div>
+          <h2><span class="sec-idx">&sect;02</span><span>Selected Projects</span></h2>
         </div>
 
         <div class="ledger-stack" id="core-ledger">
           <!-- [01] Memoire AI -->
-          <article class="ledger-row" id="sys-01" data-tier="core" data-domain="memory_engine"
-            data-regime-hover="memoire">
+          <article class="ledger-row" id="sys-01" data-tier="core" data-regime-hover="memoire">
             <div class="row-idx">[01]</div>
             <div class="row-body">
               <div class="row-top">
@@ -1803,13 +1602,12 @@
                 PyPI, <code>crates.io</code>, and MCP Registry.</p>
               <div data-audit="memoire">
                 <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><code>v0.2.0</code> keeps
-                  <code>P_base</code> defaults (<code>gamma = 1.0</code>, <code>MEMOIRE_TRIAL_CAP = 1</code>);
-                  <strong>no default accuracy-improvement claim is made.</strong> <code>prereg-8d</code> missed
-                  <code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>, while simulated
-                  <code>P_disc_0.8</code> (<code>18/36</code> vs <code>3/36</code>, <code>p = 0.0156</code>) used
-                  replayed discount history over integer schema, unshipped with <code>outdated</code> auto-hide via
-                  trust-authority bias. Shared ONNX holds <code>146.1 MB</code> vs <code>52.3 MB</code> in
-                  <code>0.1.2</code>.</p>
+                  <code>P_base</code> defaults; <strong>no default accuracy claim is made.</strong>
+                  <code>prereg-8d</code> scored <code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>, while
+                  simulated <code>P_disc_0.8</code> (<code>18/36</code> vs <code>3/36</code>, <code>p = 0.0156</code>)
+                  used replayed discount history rather than 0.2.0&rsquo;s integer schema, and stays unshipped alongside
+                  outdated auto-hide due to trust-authority bias. Shared ONNX: <code>146.1 MB</code> vs
+                  <code>52.3 MB</code> in <code>0.1.2</code>.</p>
               </div>
               <div class="row-actions">
                 <button type="button" class="drawer-btn" data-drawer="drawer-memoire" aria-expanded="false"
@@ -1829,16 +1627,6 @@
                     &rarr; ACTIVE</button>
                   <button type="button" class="preset-btn" data-mem-preset="0,2,0" aria-pressed="false">Quarantine
                     (0,2,0) &rarr; QUARANTINED</button>
-                </div>
-                <div class="strip-flow" aria-label="Memoire v0.2.0 runtime summary">
-                  <div class="strip-node"><span class="strip-k">01 &middot; Coherence</span><span
-                      class="strip-v"><code>PRAGMA data_version</code> + <code>BEGIN IMMEDIATE</code></span></div>
-                  <div class="strip-node"><span class="strip-k">02 &middot; Shared ONNX</span><span
-                      class="strip-v"><code>+124.3 MB</code> vs <code>+1028.0 MB</code> (10 handles),
-                      <code>146.1 MB</code> resident</span></div>
-                  <div class="strip-node"><span class="strip-k">03 &middot; Recalls &amp; MCP</span><span
-                      class="strip-v"><code>4.18 ms</code> warm median &middot; <code>17</code> tools (<code>3</code>
-                      admin)</span></div>
                 </div>
                 <div class="calc-grid">
                   <label class="slider-box">
@@ -1871,12 +1659,11 @@
           </article>
 
           <!-- [02] AI Water Break-Even -->
-          <article class="ledger-row" id="sys-02" data-tier="core" data-domain="monte_carlo" data-regime-hover="water">
+          <article class="ledger-row" id="sys-02" data-tier="core" data-regime-hover="water">
             <div class="row-idx">[02]</div>
             <div class="row-body">
               <div class="row-top">
-                <h3 class="row-title">AI Water Break-Even Ecosystem (<code>ai-water-breakeven</code> + <code>sim</code>)
-                </h3>
+                <h3 class="row-title">AI Water Break-Even (<code>ai-water-breakeven</code> + <code>sim</code>)</h3>
                 <span class="stamp stamp-verified">EXECUTABLE_SIM</span>
               </div>
               <div class="row-meta">V0.3.0-FREEZE (00F829F) &middot; SIM V1.0.0 (51C78E2) &middot; MONTE CARLO</div>
@@ -1888,9 +1675,10 @@
                 solar-driven microbial food crop blue-water displacement (<code>1,080 km&sup3;/yr</code>). Year-50
                 overall break-even <code>32.28%</code> (<code>32.04%&ndash;32.52%</code>); CRN knockouts isolate
                 <code>desal_only</code> (<code>0.26%</code>) vs <code>solar_food_only</code> (<code>31.53%</code>),
-                while <code>s_solar_food = 1</code> (<code>34.88%</code>) reaches <code>92.06%</code>. Ported
-                identically to TypeScript + 5-stage chunked Web Worker (<code>xoshiro128**</code>) in
-                <code>ai-water-breakeven-sim</code> (<code>v1.0.0</code>, <code>51c78e2</code>).</p>
+                while <code>s_solar_food = 1</code> (<code>34.88%</code>) reaches <code>92.06%</code>. A separate
+                TypeScript implementation of the frozen Python model (5-stage chunked Web Worker using
+                <code>xoshiro128**</code>) lives in <code>ai-water-breakeven-sim</code> (<code>v1.0.0</code>,
+                <code>51c78e2</code>).</p>
               <div data-audit="water">
                 <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>9 of 20 active
                     parameters (11 of 29 total catalog rows) are unverified <code>PLACEHOLDER</code> priors.</strong>
@@ -1898,9 +1686,7 @@
                   blue water; unconditional break-even shares are sensitivity bounds, not real-world forecasts.</p>
               </div>
               <div class="row-actions">
-                <button type="button" class="drawer-btn" data-drawer="drawer-water" aria-expanded="false"
-                  aria-controls="drawer-water">Inspect Specimen</button>
-                <a class="action-link" href="./ai-water-breakeven.html">Read Monograph &rarr;</a>
+                <a class="action-link" href="./ai-water-breakeven.html">Read Technical Note &rarr;</a>
                 <a class="action-link" href="https://ai-water-break-even.vercel.app/" target="_blank"
                   rel="noopener noreferrer">Live Simulator &nearr;</a>
                 <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven" target="_blank"
@@ -1908,30 +1694,16 @@
                 <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven-sim" target="_blank"
                   rel="noopener noreferrer">GitHub: Sim &nearr;</a>
               </div>
-              <div class="specimen-drawer is-hidden" id="drawer-water">
-                <div class="strip-flow" aria-label="Water accounting balance split">
-                  <div class="strip-node"><span class="strip-k">Demand &minus;C(t)</span><span class="strip-v">Scope 1+2
-                      compute <code>0.38&ndash;0.60 km&sup3;/yr</code>, two-phase growth</span></div>
-                  <div class="strip-node"><span class="strip-k">+ Desal Credit</span><span
-                      class="strip-v"><code>D_desal = 35 km&sup3;/yr</code> &times; &theta;, <code>0.26%</code>
-                      standalone Yr-50</span></div>
-                  <div class="strip-node"><span class="strip-k">+ Solar Food</span><span
-                      class="strip-v"><code>1,080 km&sup3;/yr</code> baseline, <code>31.53%</code> Yr-50
-                      (<code>92.06%</code> if deployed)</span></div>
-                  <div class="strip-node"><span class="strip-k">Net N(t) Worker</span><span
-                      class="strip-v"><code>25,000</code> LHS draws &middot; 5-stage Web Worker
-                      (<code>xoshiro128**</code>)</span></div>
-                </div>
-              </div>
             </div>
           </article>
 
-          <!-- [03] VGCL -->
-          <article class="ledger-row" id="sys-03" data-tier="core" data-domain="verification" data-regime-hover="vgcl">
+          <!-- [03] VGCL Pipeline and Explorer -->
+          <article class="ledger-row" id="sys-03" data-tier="core" data-regime-hover="vgcl">
             <div class="row-idx">[03]</div>
             <div class="row-body">
               <div class="row-top">
-                <h3 class="row-title">VGCL Ecosystem (<code>VGCL_Pipeline</code> + <code>VGCL-Explorer</code>)</h3>
+                <h3 class="row-title">VGCL Pipeline and Explorer (<code>VGCL_Pipeline</code> +
+                  <code>VGCL-Explorer</code>)</h3>
                 <span class="stamp stamp-warning">PHASE 0 FROZEN</span>
               </div>
               <div class="row-meta">PHASE0-EXPERIMENT-FREEZE-V9 (F8E9BB1) &middot; 203 / 94 TESTS &middot; SANDBOX
@@ -1940,20 +1712,17 @@
                 generation, AST <code>&lt; 0.85</code> reference-independence, CFG 4-gram <code>&lt; 0.70</code>
                 deduplication, two-phase differential oracle, remote <code>Qwen/Qwen2.5-1.5B-Instruct</code>
                 mixed-decoding <code>1 greedy + 9 sampled</code> probing) isolating untrusted code inside
-                <code>isolated_executor.py</code> (<code>ContainerSandbox</code> or <code>LinuxNamespaceSandbox</code> +
-                seccomp-BPF). <code>phase0-experiment-freeze-v9</code> (<code>f8e9bb1</code>) patched
-                <code>merge_probe_results.py</code> reclassification and incomplete-beta
-                <code>statistical_analysis.py</code>; <code>203</code> collected tests (<code>94</code> sandbox tests).
-                Paired with <code>VGCL-Explorer</code> (<code>v1.0.0</code>).</p>
+                <code>ContainerSandbox</code> or <code>LinuxNamespaceSandbox</code> + seccomp-BPF.
+                <code>phase0-experiment-freeze-v9</code> (<code>f8e9bb1</code>) repaired merge reclassification and
+                incomplete-beta statistics; <code>203</code> collected tests (<code>94</code> sandbox tests). Paired
+                with <code>VGCL-Explorer</code> (<code>v1.0.0</code>).</p>
               <div data-audit="vgcl">
                 <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>Fine-tuning never
                     executed.</strong> Zero LoRA checkpoint or transfer claim exists; passing 203 tests verifies
                   pipeline and isolation invariants, not ML capability gains.</p>
               </div>
               <div class="row-actions">
-                <button type="button" class="drawer-btn" data-drawer="drawer-vgcl" aria-expanded="false"
-                  aria-controls="drawer-vgcl">Inspect Specimen</button>
-                <a class="action-link" href="./vgcl-cognitive-curriculum.html">Read Monograph &rarr;</a>
+                <a class="action-link" href="./vgcl-cognitive-curriculum.html">Read Technical Note &rarr;</a>
                 <a class="action-link" href="https://vgcl-explorer.vercel.app/" target="_blank"
                   rel="noopener noreferrer">VGCL-Explorer &nearr;</a>
                 <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank"
@@ -1961,80 +1730,63 @@
                 <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank"
                   rel="noopener noreferrer">GitHub: Explorer &nearr;</a>
               </div>
-              <div class="specimen-drawer is-hidden" id="drawer-vgcl">
-                <div class="strip-flow" aria-label="VGCL three-zone pipeline flow">
-                  <div class="strip-node"><span class="strip-k">01 &middot; Gen / Verify</span><span
-                      class="strip-v"><code>gemini-3.6-flash</code> &rarr; AST &lt; 0.85, CFG 4-gram &lt; 0.70, 2-phase
-                      oracle</span></div>
-                  <div class="strip-node"><span class="strip-k">02 &middot; Remote Probe</span><span
-                      class="strip-v"><code>Qwen2.5-1.5B-Instruct</code> mixed decoding (1 greedy + 9 sampled)</span>
-                  </div>
-                  <div class="strip-node"><span class="strip-k">03 &middot; Sandbox IPC</span><span
-                      class="strip-v"><code>ContainerSandbox</code> / Linux NS + seccomp-BPF, non-dumpable 3-proc</span>
-                  </div>
-                  <div class="strip-node"><span class="strip-k">04 &middot; Gate &amp; Freeze</span><span
-                      class="strip-v">13-gate <code>PRIMARY_ELIGIBLE</code> check &middot; <code>f8e9bb1</code> (203
-                      tests)</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="band-prototype" id="sub-experimental">
+          <div class="sub-head">
+            <h3>Experimental Engineering</h3>
+            <span class="stamp stamp-quarantine">PROTOTYPE &middot; NOT PRODUCTION-AUDITED</span>
+          </div>
+
+          <div class="ledger-stack">
+            <article class="ledger-row" id="sys-p01" data-tier="prototype" data-regime-hover="attilan">
+              <div class="row-idx">[P01]</div>
+              <div class="row-body">
+                <div class="row-top">
+                  <h3 class="row-title">ATTILAN (<code>attilan</code>)</h3>
+                  <span class="stamp stamp-quarantine">PROTOTYPE &middot; NOT PRODUCTION-AUDITED</span>
+                </div>
+                <div class="row-meta">V0.1.0-PROTOTYPE &middot; 7964FA2 &middot; FASTAPI / POSTGRES 17 / MINIO WORM
+                </div>
+                <p class="row-prose"><code>v0.1.0-prototype</code> (<code>7964fa2</code>) exploring local-first evidence
+                  ingestion and provenance: FastAPI behind Nginx TLS 1.3 gateway, PostgreSQL 17 + PostGIS +
+                  <code>pgcrypto</code> (RLS + <code>NOLOGIN</code>/<code>LOGIN</code> roles), MinIO Object Lock
+                  (<code>COMPLIANCE</code> <code>3650d</code>), <code>quarantine_intake</code> (<code>HTTP 503</code>
+                  fail-closed), 4-eyes <code>SAME_AS</code> entity linking
+                  (<code>authorized_by_key_1 != authorized_by_key_2</code>), and read-only
+                  <code>hash_broadcaster</code>.</p>
+                <div data-audit="attilan">
+                  <p class="audit-copy"><span class="audit-kicker">Mandatory Explicit Limits</span><strong>Not
+                      production-audited or legally certified.</strong> Trigger writes a sequential hash chain
+                    (<code>process_sequential_hash_chain_event()</code>) into legacy table
+                    <code>audit_merkle_ledger</code> (not Merkle trees). <code>SHA-256</code>/<code>BLAKE3</code>
+                    establishes byte identity only; <code>/api/export/certificate/{source_id}</code> returns
+                    <code>UNCERTIFIED_RAW_DIGEST_MANIFEST</code>; a single-host superuser controlling DB +
+                    <code>hash_broadcaster</code> can forge checkpoints without an independent remote witness.</p>
+                </div>
+                <div class="row-actions">
+                  <a class="action-link" href="https://github.com/tazwaryayyyy/attilan" target="_blank"
+                    rel="noopener noreferrer">GitHub: attilan &nearr;</a>
+                  <a class="action-link" href="https://youtu.be/F103dT0Bp0s" target="_blank"
+                    rel="noopener noreferrer">Video Demo &nearr;</a>
                 </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </section>
 
-      <!-- §02 EXPLORATORY PROTOTYPE -->
-      <section class="doc-section band-prototype" id="sec-02">
+      <!-- §03 RESEARCH NOTES -->
+      <section class="doc-section" id="sec-notes">
         <div class="section-head">
-          <h2><span class="sec-idx">&sect;02</span><span>Exploratory Prototype (Not Selected Research)</span></h2>
-          <span class="stamp stamp-quarantine">PROTOTYPE &middot; NOT PRODUCTION-AUDITED</span>
+          <h2><span class="sec-idx">&sect;03</span><span>Research Notes</span></h2>
         </div>
 
-        <div class="ledger-stack">
-          <article class="ledger-row" id="sys-p01" data-tier="prototype" data-domain="prototype"
-            data-regime-hover="attilan">
-            <div class="row-idx">[P01]</div>
-            <div class="row-body">
-              <div class="row-top">
-                <h3 class="row-title">ATTILAN (<code>attilan</code>)</h3>
-                <span class="stamp stamp-quarantine">PROTOTYPE &middot; NOT PRODUCTION-AUDITED</span>
-              </div>
-              <div class="row-meta">V0.1.0-PROTOTYPE &middot; 7964FA2 &middot; FASTAPI / POSTGRES 17 / MINIO WORM</div>
-              <p class="row-prose"><code>v0.1.0-prototype</code> (<code>7964fa2</code>) exploring local-first evidence
-                ingestion and provenance: FastAPI behind Nginx TLS 1.3 gateway, PostgreSQL 17 + PostGIS +
-                <code>pgcrypto</code> (RLS + <code>NOLOGIN</code>/<code>LOGIN</code> roles), MinIO Object Lock
-                (<code>COMPLIANCE</code> <code>3650d</code>), <code>quarantine_intake</code> (<code>HTTP 503</code>
-                fail-closed), 4-eyes <code>SAME_AS</code> entity linking
-                (<code>authorized_by_key_1 != authorized_by_key_2</code>), and read-only <code>hash_broadcaster</code>.
-              </p>
-              <div data-audit="attilan">
-                <p class="audit-copy"><span class="audit-kicker">Mandatory Explicit Limits</span><strong>Not
-                    production-audited or legally certified.</strong> Trigger writes a sequential hash chain
-                  (<code>process_sequential_hash_chain_event()</code>) into legacy table
-                  <code>audit_merkle_ledger</code> (not Merkle trees). <code>SHA-256</code>/<code>BLAKE3</code>
-                  establishes byte identity only; <code>/api/export/certificate/{source_id}</code> returns
-                  <code>UNCERTIFIED_RAW_DIGEST_MANIFEST</code>; a single-host superuser controlling DB +
-                  <code>hash_broadcaster</code> can forge checkpoints without an independent remote witness.</p>
-              </div>
-              <div class="row-actions">
-                <a class="action-link" href="https://github.com/tazwaryayyyy/attilan" target="_blank"
-                  rel="noopener noreferrer">GitHub: attilan &nearr;</a>
-                <a class="action-link" href="https://youtu.be/F103dT0Bp0s" target="_blank"
-                  rel="noopener noreferrer">Video Demo &nearr;</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- §03 EXPLORATORY RESEARCH MONOGRAPHS -->
-      <section class="doc-section" id="sec-03">
-        <div class="section-head">
-          <h2><span class="sec-idx">&sect;03</span><span>Exploratory Research Monographs</span></h2>
-        </div>
-
-        <div class="monograph-list">
-          <article class="monograph-item" data-tier="monograph" data-domain="verification">
-            <div class="row-idx">PAPER 01</div>
+        <div class="note-list">
+          <article class="note-item" data-tier="note">
+            <div class="row-idx">TECHNICAL NOTE 01</div>
             <div class="row-body">
               <h3 class="row-title"><a href="./vgcl-cognitive-curriculum.html">Verification-Guided Curriculum Learning
                   (VGCL): Frozen Phase 0 Documentation (V9)</a></h3>
@@ -2045,11 +1797,11 @@
                   static/sandbox checks only; no LoRA fine-tuning or transfer run executed.</p>
               </div>
             </div>
-            <a class="monograph-open" href="./vgcl-cognitive-curriculum.html">Open Paper &rarr;</a>
+            <a class="note-open" href="./vgcl-cognitive-curriculum.html">Read Technical Note &rarr;</a>
           </article>
 
-          <article class="monograph-item" data-tier="monograph" data-domain="monte_carlo">
-            <div class="row-idx">PAPER 02</div>
+          <article class="note-item" data-tier="note">
+            <div class="row-idx">TECHNICAL NOTE 02</div>
             <div class="row-body">
               <h3 class="row-title"><a href="./ai-water-breakeven.html">AI Water Break-Even: Monte Carlo Scenario and
                   Threshold Analysis (v0.3.0-freeze)</a></h3>
@@ -2061,15 +1813,15 @@
                   forecasts.</p>
               </div>
             </div>
-            <a class="monograph-open" href="./ai-water-breakeven.html">Open Paper &rarr;</a>
+            <a class="note-open" href="./ai-water-breakeven.html">Read Technical Note &rarr;</a>
           </article>
         </div>
       </section>
 
-      <!-- §04 WORKING HABITS & OPERATIONAL STACK -->
-      <section class="doc-section" id="sec-04">
+      <!-- §04 ABOUT -->
+      <section class="doc-section" id="sec-about">
         <div class="section-head">
-          <h2><span class="sec-idx">&sect;04</span><span>Working Habits &amp; Operational Stack</span></h2>
+          <h2><span class="sec-idx">&sect;04</span><span>About</span></h2>
         </div>
 
         <div class="notes-grid">
@@ -2110,21 +1862,12 @@
             </dl>
           </div>
         </div>
-
-        <div class="colophon-bar" aria-label="Live telemetry colophon">
-          <div><span class="colo-k">Canvas Engine</span><span class="colo-v" id="colo-fps">60 FPS (ACTIVE)</span></div>
-          <div><span class="colo-k">Viewport &amp; DPR</span><span class="colo-v" id="colo-vp">-- &times; -- @
-              --x</span></div>
-          <div><span class="colo-k">Typography</span><span class="colo-v">IBM Plex Sans &middot; Mono &middot;
-              Newsreader</span></div>
-          <div><span class="colo-k">Privacy</span><span class="colo-v">Zero cookies &middot; Client-only</span></div>
-        </div>
       </section>
 
-      <!-- §05 CONTACT & LINKS -->
-      <section class="doc-section" id="sec-05">
+      <!-- §05 CONTACT -->
+      <section class="doc-section" id="sec-contact">
         <div class="section-head">
-          <h2><span class="sec-idx">&sect;05</span><span>Contact &amp; Links</span></h2>
+          <h2><span class="sec-idx">&sect;05</span><span>Contact</span></h2>
         </div>
 
         <div class="dispatch-list">
@@ -2191,44 +1934,18 @@
     </main>
   </div>
 
-  <!-- COMMAND PALETTE MODAL -->
-  <div class="cmd-backdrop is-hidden" id="cmd-backdrop" role="dialog" aria-modal="true" aria-labelledby="cmd-input">
-    <div class="cmd-dialog">
-      <div class="cmd-head">
-        <input type="text" class="cmd-input" id="cmd-input"
-          placeholder="Jump to section, open paper, switch regime, or copy email..." autocomplete="off"
-          aria-label="Filter commands" />
-        <button type="button" class="cmd-close" id="cmd-close">ESC</button>
-      </div>
-      <ul class="cmd-list" id="cmd-list" role="listbox"></ul>
-      <div class="cmd-empty is-hidden" id="cmd-empty">No matching command.</div>
-    </div>
-  </div>
-
   <script>
     (() => {
       const D = document, R = D.documentElement, S = R.dataset, $ = s => D.querySelector(s), $$ = s => [...D.querySelectorAll(s)];
       const P = (e, v) => e.setAttribute('aria-pressed', String(v)), T = (e, c, f) => e.classList.toggle(c, f), C = (s, f) => $$(s).forEach(f);
-      const clk = (s, f, t = 1) => C(s, e => e.onclick = () => { if (t) tick(); f(e) }), clp = (v, a, b) => Math.max(a, Math.min(b, v)), V = (s, x) => $(s).textContent = x;
+      const clk = (s, f) => C(s, e => e.onclick = () => f(e)), clp = (v, a, b) => Math.max(a, Math.min(b, v)), V = (s, x) => $(s).textContent = x;
       const live = $('#live-announcer'), redM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      let sfxOn = 0, ac = null, fx = redM ? 'static' : '60fps';
+      let fx = redM ? 'static' : '60fps';
 
-      const tick = () => {
-        if (!sfxOn) return;
-        try {
-          const A = window.AudioContext || window.webkitAudioContext; if (!A) return;
-          ac = ac || new A(); if (ac.state == 'suspended') ac.resume();
-          const t = ac.currentTime, o = ac.createOscillator(), f = ac.createBiquadFilter(), g = ac.createGain();
-          o.type = 'triangle'; o.frequency.setValueAtTime(1150, t); f.type = 'bandpass'; f.frequency.setValueAtTime(1400, t);
-          g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(1e-4, t + 0.012);
-          o.connect(f); f.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 0.013);
-        } catch { }
-      };
       const sync = () => {
         C('[data-lens-val]', b => P(b, b.dataset.lensVal == S.lens));
         C('[data-theme-val]', b => P(b, b.dataset.themeVal == S.theme));
         C('[data-fx-val]', b => P(b, b.dataset.fxVal == fx));
-        C('[data-sfx-val]', b => P(b, (b.dataset.sfxVal == 'on') == sfxOn));
         P($('#hero-audit-btn'), S.lens == 'audit');
       };
       const setLens = v => { S.lens = v; sync(); drawOnce(); live.textContent = 'Lens: ' + v };
@@ -2238,19 +1955,17 @@
       clk('#hero-audit-btn', () => setLens(S.lens == 'audit' ? 'claims' : 'audit'));
       clk('[data-theme-val]', b => setTheme(b.dataset.themeVal));
       clk('[data-fx-val]', b => setFx(b.dataset.fxVal));
-      clk('[data-sfx-val]', b => { sfxOn = b.dataset.sfxVal == 'on'; sync(); tick() }, 0);
       sync();
 
-      const mt = $('#scroll-meter'), tl = $$('.toc-link'), vp = $('#colo-vp'), mob = $('.toc-mobile');
+      const mt = $('#scroll-meter'), tl = $$('.toc-link'), mob = $('.toc-mobile');
       C('.toc-mobile a', a => a.onclick = () => mob.open = 0);
       const onS = () => { const m = R.scrollHeight - innerHeight; mt.textContent = (m > 0 ? clp(scrollY / m, 0, 1) : 0).toFixed(2) };
-      const onR = () => { vp.textContent = `${innerWidth} \u00d7 ${innerHeight} @ ${(window.devicePixelRatio || 1).toFixed(1)}x`; rsz(); drawOnce() };
+      const onR = () => { rsz(); drawOnce() };
       addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onR, { passive: true });
       if (window.IntersectionObserver) {
         const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && tl.forEach(a => T(a, 'is-active', a.hash == '#' + e.target.id))), { rootMargin: '-18% 0px -65% 0px' });
         C('.doc-section', s => io.observe(s));
       }
-      clk('[data-sys-filter]', b => { const f = b.dataset.sysFilter; C('[data-sys-filter]', x => P(x, x == b)); C('#core-ledger .ledger-row', r => T(r, 'is-hidden', f != 'all' && r.dataset.domain != f)) });
       clk('[data-drawer]', b => { const dr = D.getElementById(b.dataset.drawer); b.setAttribute('aria-expanded', String(!dr.classList.toggle('is-hidden'))) });
 
       const mS = $('#mem-s'), mF = $('#mem-f'), mD = $('#mem-d');
@@ -2279,14 +1994,14 @@
         return { gr, sc, ph: rng() * Math.PI * 2, p: rng(), sp: 0.22 + rng() * 0.28, lag, slp, b0: (2 + Math.floor(rng() * 11)) / (4 + Math.floor(rng() * 17)) };
       });
 
-      const cv = $('#membrane-canvas'), cx = cv.getContext('2d'), gSl = $('#gate-slider'), gV = $('#gate-val'), cap = $('#plate-caption'), fpsEl = $('#colo-fps'), cP = $('#cnt-pass'), cG = $('#cnt-gate'), cR = $('#cnt-rej');
+      const cv = $('#membrane-canvas'), cx = cv.getContext('2d'), gSl = $('#gate-slider'), gV = $('#gate-val'), cap = $('#plate-caption'), cP = $('#cnt-pass'), cG = $('#cnt-gate'), cR = $('#cnt-rej');
       const META = {
         memoire: ['01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between 0.70 FOLLOW & 0.40 QUARANTINE (v0.2.0 P_base)', 'v0.2.0 P_base DEFAULTS · NO ACCURACY CLAIM (8d 11/32 vs 13/32)'],
         water: ['02 WATER: 50-year N(t) paths diverging across N = 0 (~32% > 0)', '9/20 ACTIVE PLACEHOLDER PRIORS · NON-FORECAST', '9/20 PLACEHOLDER PRIORS'],
         vgcl: ['03 VGCL: 1 greedy + 9 stochastic probes vs fail-closed gate (pass1 <= pass10)', 'PHASE 0 FROZEN · ZERO LORA TRAINING EXECUTED', 'ZERO LORA TRAINING RUN'],
         attilan: ['P01 ATTILAN: Sequential hash chain h0..h9 (click/drag node or scrub to tamper)', 'SINGLE-HOST SUPERUSER LIMIT · SEQUENTIAL CHAIN ONLY', 'SINGLE-HOST SUPERUSER LIMIT']
       };
-      let reg = 'memoire', tau = 0.70, hoverTau = null, W = 600, H = 256, dpr = 1, vis = 1, raf = 0, lt = 0, fAcc = 0, fCnt = 0, fps = 60, clkT0 = 0;
+      let reg = 'memoire', tau = 0.70, hoverTau = null, W = 600, H = 256, dpr = 1, vis = 1, raf = 0, lt = 0, clkT0 = 0;
       const pal = () => S.theme == 'graphite' ? ['#151513', '#2A2823', '#F0ECE1', '#9A9488', '#59B882', '#DF9A38', '#E86868', '#E66340'] : ['#F4F1EA', '#DDD7CA', '#161614', '#5E5A51', '#1B5E3A', '#8A4F08', '#8F2020', '#B93818'];
       const rsz = () => { const r = cv.parentElement.getBoundingClientRect(); W = Math.max(260, Math.round(r.width)); H = Math.max(200, Math.round(r.height)); dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr };
       const p3 = n => String(n).padStart(3, '0'), st = (c, w = 1, d = []) => { cx.strokeStyle = c; cx.lineWidth = w; cx.setLineDash(d) };
@@ -2362,13 +2077,12 @@
       const drawOnce = () => draw(0);
       const loop = now => {
         if (fx == 'static' || !vis || D.hidden) { raf = 0; return }
-        const dt = Math.min(0.05, lt ? (now - lt) / 1e3 : 0.016); lt = now; fCnt++; fAcc += dt;
-        if (fAcc >= 0.5) { fps = Math.round(fCnt / fAcc); fpsEl.textContent = fps + ' FPS (ACTIVE)'; fCnt = 0; fAcc = 0 }
+        const dt = Math.min(0.05, lt ? (now - lt) / 1e3 : 0.016); lt = now;
         draw(dt); raf = requestAnimationFrame(loop);
       };
       const upLoop = () => {
-        if (fx == 'static' || !vis || D.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0 } fpsEl.textContent = fx == 'static' ? 'STATIC (REDUCED)' : 'PAUSED (OFFSCREEN)'; drawOnce() }
-        else if (!raf) { lt = 0; fpsEl.textContent = fps + ' FPS (ACTIVE)'; raf = requestAnimationFrame(loop) }
+        if (fx == 'static' || !vis || D.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0 } drawOnce() }
+        else if (!raf) { lt = 0; raf = requestAnimationFrame(loop) }
       };
 
       const setReg = r => { if (reg == r) return; reg = r; C('[data-regime]', b => P(b, b.dataset.regime == r)); cap.textContent = META[r][0]; V('#gate-label', r == 'attilan' ? 'TAMPER NODE' : 'GATE THRESHOLD \u03c4'); drawOnce() };
@@ -2386,51 +2100,9 @@
       if (window.IntersectionObserver) new IntersectionObserver(es => { vis = es[0].isIntersecting; upLoop() }, { threshold: 0.05 }).observe(cv);
       D.addEventListener('visibilitychange', upLoop);
 
-      const bd = $('#cmd-backdrop'), cIn = $('#cmd-input'), cLs = $('#cmd-list'), cEm = $('#cmd-empty');
-      const go = h => location.hash = h, rg = r => { setReg(r); go('#sec-00') };
-      const ext = u => () => { const a = D.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.click() };
-      const CMDS = [
-        ...tl.map(a => ['Jump: ' + a.children[0].textContent + ' ' + a.children[1].textContent, 'SEC', () => go(a.hash)]),
-        ['Paper 01: VGCL V9', 'PAPER', () => location.href = './vgcl-cognitive-curriculum.html'],
-        ['Paper 02: Water v0.3.0', 'PAPER', () => location.href = './ai-water-breakeven.html'],
-        ['Open PyPI: memoire-mcp 0.2.0', 'PKG', ext('https://pypi.org/project/memoire-mcp/')],
-        ['Open Glama: memoire-ai MCP', 'MCP', ext('https://glama.ai/mcp/servers/tazwaryayyyy/memoire-ai')],
-        ['App: Water Simulator', 'APP', ext('https://ai-water-break-even.vercel.app/')],
-        ['App: VGCL-Explorer', 'APP', ext('https://vgcl-explorer.vercel.app/')],
-        ...['memoire', 'water', 'vgcl', 'attilan'].map((r, i) => ['Mode: ' + (i < 3 ? '0' + (i + 1) : 'P01') + ' ' + r.toUpperCase(), 'MODE', () => rg(r)]),
-        ['Lens: CLAIMS/AUDIT [B]', 'LENS', () => setLens(S.lens == 'audit' ? 'claims' : 'audit')],
-        ['Theme: VELLUM/GRAPHITE', 'THEME', () => setTheme(S.theme == 'graphite' ? 'vellum' : 'graphite')],
-        ...['tazwardevp@gmail.com', 'tazwarahnafenan@gmail.com'].map(m => ['Copy: ' + m, 'COPY', () => copyTxt(m)])
-      ];
-      let fCmds = CMDS, cIdx = 0, prevFocus = null;
-      const renCmd = () => {
-        const q = cIn.value.trim().toLowerCase();
-        fCmds = q ? CMDS.filter(c => (c[0] + ' ' + c[1]).toLowerCase().includes(q)) : CMDS;
-        cIdx = clp(cIdx, 0, Math.max(0, fCmds.length - 1));
-        cLs.textContent = ''; T(cEm, 'is-hidden', fCmds.length > 0);
-        fCmds.forEach((c, i) => {
-          const li = D.createElement('li'), lb = D.createElement('span'), tg = D.createElement('span');
-          li.className = 'cmd-item'; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', String(i == cIdx));
-          lb.textContent = c[0]; tg.className = 'cmd-item-tag'; tg.textContent = c[1];
-          li.append(lb, tg); li.onclick = () => { tick(); closeC(); c[2]() }; cLs.append(li);
-        });
-      };
-      const openC = () => { prevFocus = D.activeElement; T(bd, 'is-hidden', 0); cIn.value = ''; cIdx = 0; renCmd(); cIn.focus() };
-      const closeC = () => { T(bd, 'is-hidden', 1); prevFocus && prevFocus.focus && prevFocus.focus(); prevFocus = null };
-      clk('#cmd-open', openC); $('#cmd-close').onclick = closeC;
-      bd.onclick = e => { if (e.target == bd) closeC() }; cIn.oninput = () => { cIdx = 0; renCmd() };
-
       D.addEventListener('keydown', e => {
-        const op = !bd.classList.contains('is-hidden');
-        if ((e.metaKey || e.ctrlKey) && /^k$/i.test(e.key)) { e.preventDefault(); op ? closeC() : openC(); return }
-        if (op) {
-          if (e.key == 'Escape') { e.preventDefault(); closeC(); return }
-          if (e.key == 'ArrowDown' && fCmds.length) { e.preventDefault(); cIdx = (cIdx + 1) % fCmds.length; renCmd(); return }
-          if (e.key == 'ArrowUp' && fCmds.length) { e.preventDefault(); cIdx = (cIdx - 1 + fCmds.length) % fCmds.length; renCmd(); return }
-          if (e.key == 'Enter' && fCmds[cIdx]) { e.preventDefault(); const f = fCmds[cIdx][2]; closeC(); f(); return }
-        }
-        if (!op && /^b$/i.test(e.key) && !(e.metaKey || e.ctrlKey || e.altKey) && !/INPUT|TEXT|SEL/.test(e.target?.tagName)) {
-          tick(); setLens(S.lens == 'audit' ? 'claims' : 'audit');
+        if (/^b$/i.test(e.key) && !(e.metaKey || e.ctrlKey || e.altKey) && !/INPUT|TEXT|SEL/.test(e.target?.tagName)) {
+          setLens(S.lens == 'audit' ? 'claims' : 'audit');
         }
       });
 
