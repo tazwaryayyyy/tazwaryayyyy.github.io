@@ -1,35 +1,28 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="vellum" data-lens="claims">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description"
-    content="Small systems, simulation scripts, and technical notes by Tazwar Ahnaf Enan: Memoire AI, AI Water Break-Even, VGCL, and ATTILAN." />
+  <meta name="description" content="Small systems, simulation scripts, and technical notes by Tazwar Ahnaf Enan: Memoire AI, AI Water Break-Even, VGCL, and ATTILAN." />
   <link rel="canonical" href="https://tazwaryayyyy.github.io/" />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%23F4F1EA' stroke='%23161614' stroke-width='4'/%3E%3Cpath d='M16 20H40M28 20V46' stroke='%23161614' stroke-width='5' stroke-linecap='square'/%3E%3Ccircle cx='47' cy='20' r='5' fill='%23B93818'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='4' fill='%23F4F1EA' stroke='%23161614' stroke-width='4'/%3E%3Cpath d='M16 20H40M28 20V46' stroke='%23161614' stroke-width='5' stroke-linecap='square'/%3E%3Ccircle cx='47' cy='20' r='5' fill='%23B93818'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tazwaryayyyy.github.io/" />
   <meta property="og:title" content="Tazwar Ahnaf Enan — Selected Projects &amp; Technical Notes" />
-  <meta property="og:description"
-    content="Small systems, simulation scripts, and technical notes made out of curiosity, keeping unexecuted runs, placeholder priors, and failed checks visible." />
+  <meta property="og:description" content="Small systems, simulation scripts, and technical notes made out of curiosity, keeping unexecuted runs, placeholder priors, and failed checks visible." />
   <meta property="og:image" content="https://tazwaryayyyy.github.io/og-preview.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt"
-    content="Tazwar Ahnaf Enan — Selected projects, technical notes, and verification limits" />
+  <meta property="og:image:alt" content="Tazwar Ahnaf Enan — Selected projects, technical notes, and verification limits" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://tazwaryayyyy.github.io/og-preview.png" />
-  <title>Tazwar Ahnaf Enan </title>
+  <title>Tazwar Ahnaf Enan</title>
   <script>
-    try { var t = localStorage.getItem('vgcl-theme'); if (t == 'graphite' || (!t && matchMedia('(prefers-color-scheme:dark)').matches)) document.documentElement.dataset.theme = 'graphite' } catch { }
+try{var t=localStorage.getItem('vgcl-theme');if(t=='graphite'||(!t&&matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.dataset.theme='graphite'}catch{}
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
-    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-canvas: #F4F1EA;
@@ -73,18 +66,12 @@
       --status-quarantine-bg: #331C1C;
     }
 
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; }
     html {
       scroll-behavior: smooth;
       background: var(--bg-canvas);
       color: var(--ink-primary);
     }
-
     body {
       margin: 0;
       background: var(--bg-canvas);
@@ -107,11 +94,7 @@
       font-size: 0.8rem;
       z-index: 600;
     }
-
-    .skip-link:focus {
-      left: 12px;
-      top: 12px;
-    }
+    .skip-link:focus { left: 12px; top: 12px; }
 
     a {
       color: var(--ink-primary);
@@ -119,28 +102,20 @@
       text-decoration-color: var(--border-strong);
       text-underline-offset: 3px;
     }
-
     a:hover {
       color: var(--accent-signal);
       text-decoration-color: var(--accent-signal);
     }
-
-    a:focus-visible,
-    button:focus-visible,
-    summary:focus-visible,
-    input:focus-visible {
+    a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
       outline: 2px solid var(--accent-signal);
       outline-offset: 2px;
     }
 
-    code,
-    kbd,
-    .mono {
+    code, kbd, .mono {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-feature-settings: "zero" 1;
     }
-
     code {
       background: var(--bg-code);
       color: var(--ink-primary);
@@ -149,7 +124,6 @@
       font-size: 0.84em;
       overflow-wrap: anywhere;
     }
-
     .sr-only {
       position: absolute;
       width: 1px;
@@ -161,10 +135,7 @@
       white-space: nowrap;
       border: 0;
     }
-
-    .is-hidden {
-      display: none !important;
-    }
+    .is-hidden { display: none !important; }
 
     /* TOP UTILITY BAR */
     .util-bar {
@@ -180,14 +151,12 @@
       gap: 10px 14px;
       padding: 0 20px;
     }
-
     .util-left {
       display: flex;
       align-items: center;
       min-width: 0;
       flex: 1 1 auto;
     }
-
     .home-crumb {
       display: inline-flex;
       align-items: center;
@@ -204,20 +173,17 @@
       text-decoration: none;
       white-space: nowrap;
     }
-
     .home-crumb:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
       text-decoration: none;
     }
-
     .util-controls {
       display: flex;
       align-items: center;
       gap: 7px;
       flex-shrink: 0;
     }
-
     .seg-group {
       display: inline-flex;
       align-items: center;
@@ -226,7 +192,6 @@
       background: var(--bg-canvas);
       flex-shrink: 0;
     }
-
     .seg-label {
       font-family: var(--font-mono);
       font-size: 0.65rem;
@@ -238,7 +203,6 @@
       user-select: none;
       white-space: nowrap;
     }
-
     .seg-btn {
       appearance: none;
       border: 0;
@@ -253,61 +217,30 @@
       white-space: nowrap;
       min-height: 28px;
     }
-
-    .seg-btn+.seg-btn {
-      border-left: 1px solid var(--border-hairline);
-    }
-
-    .seg-btn:hover {
-      color: var(--ink-primary);
-    }
-
+    .seg-btn + .seg-btn { border-left: 1px solid var(--border-hairline); }
+    .seg-btn:hover { color: var(--ink-primary); }
     .seg-btn[aria-pressed="true"] {
       background: var(--ink-primary);
       color: var(--bg-canvas);
     }
-
     html[data-lens="audit"] .seg-btn[data-lens-val="audit"][aria-pressed="true"] {
       background: var(--accent-signal);
       color: #FAF8F3;
     }
-
     @media (max-width: 959px) {
       .util-bar {
         padding: 7px 14px;
         flex-wrap: wrap;
         gap: 7px;
       }
-
-      .util-left {
-        width: 100%;
-      }
-
-      .util-controls {
-        width: 100%;
-        flex-wrap: wrap;
-        justify-content: flex-start;
-        gap: 6px;
-      }
+      .util-left { width: 100%; }
+      .util-controls { width: 100%; flex-wrap: wrap; justify-content: flex-start; gap: 6px; }
     }
-
     @media (max-width: 519px) {
-      .seg-label {
-        display: none;
-      }
-
-      .util-bar {
-        padding: 6px 10px;
-      }
-
-      .seg-btn {
-        padding: 4px 6px;
-        font-size: 0.63rem;
-      }
-
-      .home-crumb {
-        font-size: 0.68rem;
-      }
+      .seg-label { display: none; }
+      .util-bar { padding: 6px 10px; }
+      .seg-btn { padding: 4px 6px; font-size: 0.63rem; }
+      .home-crumb { font-size: 0.68rem; }
     }
 
     /* SHELL: ASYMMETRIC DRAFTING SHEET */
@@ -319,7 +252,6 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
-
     @media (min-width: 1024px) {
       .sheet {
         grid-template-columns: 240px minmax(0, 1fr);
@@ -330,10 +262,7 @@
     }
 
     /* LEFT COORDINATE RAIL */
-    .toc-rail {
-      display: none;
-    }
-
+    .toc-rail { display: none; }
     @media (min-width: 1024px) {
       .toc-rail {
         display: block;
@@ -343,7 +272,6 @@
         padding-right: 18px;
       }
     }
-
     .toc-head {
       display: flex;
       justify-content: space-between;
@@ -352,7 +280,6 @@
       padding-bottom: 8px;
       margin-bottom: 10px;
     }
-
     .toc-title {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -361,7 +288,6 @@
       text-transform: uppercase;
       color: var(--ink-muted);
     }
-
     .scroll-meter {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -370,13 +296,7 @@
       font-variant-numeric: tabular-nums;
       font-feature-settings: "zero" 1;
     }
-
-    .toc-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
+    .toc-list { list-style: none; margin: 0; padding: 0; }
     .toc-link {
       display: flex;
       align-items: baseline;
@@ -388,26 +308,19 @@
       text-decoration: none;
       border-left: 2px solid transparent;
     }
-
-    .toc-link:hover {
-      color: var(--ink-primary);
-      background: var(--bg-surface);
-    }
-
+    .toc-link:hover { color: var(--ink-primary); background: var(--bg-surface); }
     .toc-link.is-active {
       color: var(--ink-primary);
       font-weight: 600;
       border-left-color: var(--accent-signal);
       background: var(--bg-surface);
     }
-
     .toc-num {
       font-family: var(--font-mono);
       font-size: 0.71rem;
       color: var(--ink-muted);
       flex-shrink: 0;
     }
-
     .toc-links-ext {
       margin-top: 16px;
       padding-top: 12px;
@@ -416,7 +329,6 @@
       flex-direction: column;
       gap: 6px;
     }
-
     .toc-ext-a {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -425,10 +337,7 @@
       padding: 3px 0;
       border-bottom: 1px dotted var(--border-hairline);
     }
-
-    .toc-ext-a:hover {
-      color: var(--accent-signal);
-    }
+    .toc-ext-a:hover { color: var(--accent-signal); }
 
     /* MOBILE TOC */
     .toc-mobile {
@@ -437,7 +346,6 @@
       border-radius: 2px;
       margin-bottom: 18px;
     }
-
     .toc-mobile summary {
       cursor: pointer;
       padding: 10px 14px;
@@ -452,45 +360,15 @@
       justify-content: space-between;
       align-items: center;
     }
+    .toc-mobile summary::-webkit-details-marker { display: none; }
+    .toc-mobile summary::after { content: "[+]"; font-family: var(--font-mono); color: var(--ink-muted); }
+    .toc-mobile[open] summary::after { content: "[-]"; }
+    .toc-mobile-nav { border-top: 1px solid var(--border-hairline); padding: 8px 14px 12px; }
+    .toc-mobile-nav ol { margin: 0; padding-left: 18px; font-size: 0.88rem; }
+    .toc-mobile-nav li { margin-bottom: 5px; }
+    @media (min-width: 1024px) { .toc-mobile { display: none; } }
 
-    .toc-mobile summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .toc-mobile summary::after {
-      content: "[+]";
-      font-family: var(--font-mono);
-      color: var(--ink-muted);
-    }
-
-    .toc-mobile[open] summary::after {
-      content: "[-]";
-    }
-
-    .toc-mobile-nav {
-      border-top: 1px solid var(--border-hairline);
-      padding: 8px 14px 12px;
-    }
-
-    .toc-mobile-nav ol {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 0.88rem;
-    }
-
-    .toc-mobile-nav li {
-      margin-bottom: 5px;
-    }
-
-    @media (min-width: 1024px) {
-      .toc-mobile {
-        display: none;
-      }
-    }
-
-    main {
-      min-width: 0;
-    }
+    main { min-width: 0; }
 
     /* AUDIT LENS GLOBAL BANNER & ZERO-SHIFT CALLOUTS */
     .audit-banner {
@@ -505,9 +383,7 @@
       font-size: 0.75rem;
       line-height: 1.45;
     }
-
-    .audit-banner code,
-    .audit-banner kbd {
+    .audit-banner code, .audit-banner kbd {
       background: rgba(250, 248, 243, 0.18);
       color: #FAF8F3;
       border: 1px solid rgba(250, 248, 243, 0.35);
@@ -515,10 +391,7 @@
       padding: 0 5px;
       font-size: 0.9em;
     }
-
-    html[data-lens="audit"] .audit-banner {
-      display: block;
-    }
+    html[data-lens="audit"] .audit-banner { display: block; }
 
     [data-audit] {
       border-left: 3px solid transparent;
@@ -526,7 +399,6 @@
       margin-top: 10px;
       transition: border-color 0.16s ease, background-color 0.16s ease;
     }
-
     .audit-kicker {
       font-family: var(--font-mono);
       font-size: 0.68rem;
@@ -536,13 +408,11 @@
       color: var(--ink-muted);
       margin-right: 6px;
     }
-
     .audit-copy {
       font-size: 0.91rem;
       color: var(--ink-secondary);
       margin: 0;
     }
-
     html[data-lens="audit"] [data-audit] {
       border-left-color: var(--accent-signal);
       background: color-mix(in srgb, var(--accent-signal) 8%, transparent);
@@ -551,14 +421,8 @@
       padding-right: 10px;
       border-radius: 2px;
     }
-
-    html[data-lens="audit"] .audit-kicker {
-      color: var(--accent-signal);
-    }
-
-    html[data-lens="audit"] .audit-copy {
-      color: var(--ink-primary);
-    }
+    html[data-lens="audit"] .audit-kicker { color: var(--accent-signal); }
+    html[data-lens="audit"] .audit-copy { color: var(--ink-primary); }
 
     /* §00 OVERVIEW / HERO */
     .doc-section.bench-section {
@@ -567,21 +431,18 @@
       padding-bottom: 30px;
       scroll-margin-top: calc(var(--bar-h) + 18px);
     }
-
     .bench-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       align-items: stretch;
     }
-
     @media (min-width: 1120px) {
       .bench-grid {
         grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
         gap: 28px;
       }
     }
-
     .identity-pane {
       display: flex;
       flex-direction: column;
@@ -590,7 +451,6 @@
       border-top: 2px solid var(--ink-primary);
       padding-top: 16px;
     }
-
     h1 {
       font-family: var(--font-serif);
       font-size: clamp(1.95rem, 1.45rem + 1.9vw, 2.75rem);
@@ -600,14 +460,12 @@
       margin: 0 0 14px;
       text-wrap: balance;
     }
-
     .hero-bio {
       font-size: 0.98rem;
       color: var(--ink-secondary);
       margin: 0 0 16px;
       max-width: 48ch;
     }
-
     .status-line {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -619,20 +477,14 @@
       padding: 8px 11px;
       margin-bottom: 18px;
     }
-
-    .status-line strong {
-      color: var(--status-warning);
-    }
-
+    .status-line strong { color: var(--status-warning); }
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
     }
-
-    .btn-primary,
-    .btn-secondary {
+    .btn-primary, .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -648,31 +500,26 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
     .btn-primary {
       background: var(--ink-primary);
       color: var(--bg-canvas);
       border: 1px solid var(--ink-primary);
     }
-
     .btn-primary:hover {
       background: var(--accent-signal);
       border-color: var(--accent-signal);
       color: #FAF8F3;
       text-decoration: none;
     }
-
     .btn-secondary {
       background: var(--bg-elevated);
       color: var(--ink-primary);
       border: 1px solid var(--border-strong);
     }
-
     .btn-secondary:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
     }
-
     html[data-lens="audit"] .btn-secondary#hero-audit-btn {
       background: var(--accent-signal);
       border-color: var(--accent-signal);
@@ -688,7 +535,6 @@
       display: flex;
       flex-direction: column;
     }
-
     .plate-head {
       display: flex;
       flex-wrap: wrap;
@@ -699,13 +545,11 @@
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-hairline);
     }
-
     .regime-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 4px;
     }
-
     .regime-btn {
       appearance: none;
       border: 1px solid var(--border-hairline);
@@ -720,18 +564,12 @@
       white-space: nowrap;
       min-height: 28px;
     }
-
-    .regime-btn:hover {
-      border-color: var(--accent-signal);
-      color: var(--ink-primary);
-    }
-
+    .regime-btn:hover { border-color: var(--accent-signal); color: var(--ink-primary); }
     .regime-btn[aria-pressed="true"] {
       background: var(--ink-primary);
       border-color: var(--ink-primary);
       color: var(--bg-canvas);
     }
-
     .plate-counters {
       display: flex;
       flex-wrap: wrap;
@@ -740,21 +578,9 @@
       font-size: 0.68rem;
       font-variant-numeric: tabular-nums;
     }
-
-    .cnt-pass {
-      color: var(--status-verified);
-      font-weight: 600;
-    }
-
-    .cnt-gate {
-      color: var(--status-warning);
-      font-weight: 600;
-    }
-
-    .cnt-rej {
-      color: var(--status-quarantine);
-      font-weight: 600;
-    }
+    .cnt-pass { color: var(--status-verified); font-weight: 600; }
+    .cnt-gate { color: var(--status-warning); font-weight: 600; }
+    .cnt-rej { color: var(--status-quarantine); font-weight: 600; }
 
     .canvas-stage {
       position: relative;
@@ -763,7 +589,6 @@
       background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-hairline);
     }
-
     #membrane-canvas {
       display: block;
       width: 100%;
@@ -771,7 +596,6 @@
       touch-action: pan-y;
       cursor: crosshair;
     }
-
     .plate-foot {
       padding: 9px 12px;
       display: flex;
@@ -781,7 +605,6 @@
       gap: 10px 16px;
       background: var(--bg-elevated);
     }
-
     .gate-control {
       display: flex;
       align-items: center;
@@ -789,7 +612,6 @@
       flex: 1 1 240px;
       min-width: 0;
     }
-
     .gate-control label {
       font-family: var(--font-mono);
       font-size: 0.69rem;
@@ -797,14 +619,12 @@
       color: var(--ink-secondary);
       white-space: nowrap;
     }
-
     .gate-control input[type="range"] {
       flex: 1 1 auto;
       min-width: 90px;
       accent-color: var(--accent-signal);
       cursor: pointer;
     }
-
     .gate-val {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -813,14 +633,12 @@
       min-width: 4ch;
       text-align: right;
     }
-
     .plate-caption {
       font-family: var(--font-mono);
       font-size: 0.67rem;
       color: var(--ink-muted);
       flex: 1 1 100%;
     }
-
     .plate-disclosure {
       border-top: 1px solid var(--border-hairline);
       background: var(--bg-surface);
@@ -837,13 +655,11 @@
       border-top: 1px solid var(--border-hairline);
       scroll-margin-top: calc(var(--bar-h) + 18px);
     }
-
     .band-prototype {
       margin-top: 28px;
       padding-top: 22px;
       border-top: 1px dashed var(--status-quarantine);
     }
-
     .sub-head {
       display: flex;
       flex-wrap: wrap;
@@ -852,7 +668,6 @@
       gap: 10px 18px;
       margin-bottom: 16px;
     }
-
     .sub-head h3 {
       font-family: var(--font-serif);
       font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.32rem);
@@ -860,7 +675,6 @@
       line-height: 1.25;
       margin: 0;
     }
-
     .section-head {
       display: flex;
       flex-wrap: wrap;
@@ -869,7 +683,6 @@
       gap: 10px 18px;
       margin-bottom: 18px;
     }
-
     h2 {
       font-family: var(--font-serif);
       font-size: clamp(1.3rem, 1.12rem + 0.8vw, 1.7rem);
@@ -881,7 +694,6 @@
       align-items: baseline;
       gap: 10px;
     }
-
     .sec-idx {
       font-family: var(--font-mono);
       font-size: 0.82rem;
@@ -894,7 +706,6 @@
     .ledger-stack {
       border-top: 1px solid var(--border-strong);
     }
-
     .ledger-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -902,14 +713,12 @@
       padding: 22px 0;
       border-bottom: 1px solid var(--border-hairline);
     }
-
     @media (min-width: 720px) {
       .ledger-row {
         grid-template-columns: 74px minmax(0, 1fr);
         gap: 0 22px;
       }
     }
-
     .row-idx {
       font-family: var(--font-mono);
       font-size: 0.78rem;
@@ -918,11 +727,7 @@
       padding-top: 4px;
       user-select: none;
     }
-
-    .row-body {
-      min-width: 0;
-    }
-
+    .row-body { min-width: 0; }
     .row-top {
       display: flex;
       flex-wrap: wrap;
@@ -931,7 +736,6 @@
       gap: 8px 14px;
       margin-bottom: 6px;
     }
-
     h3.row-title {
       font-family: var(--font-serif);
       font-size: clamp(1.12rem, 1.02rem + 0.45vw, 1.32rem);
@@ -939,7 +743,6 @@
       line-height: 1.25;
       margin: 0;
     }
-
     .row-meta {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -949,7 +752,6 @@
       color: var(--ink-muted);
       margin-bottom: 10px;
     }
-
     .stamp {
       display: inline-block;
       font-family: var(--font-mono);
@@ -962,28 +764,15 @@
       border: 1px solid currentColor;
       white-space: nowrap;
     }
-
-    .stamp-quarantine {
-      color: var(--status-quarantine);
-      background: var(--status-quarantine-bg);
-    }
-
-    .stamp-verified {
-      color: var(--status-verified);
-      background: var(--status-verified-bg);
-    }
-
-    .stamp-warning {
-      color: var(--status-warning);
-      background: var(--status-warning-bg);
-    }
+    .stamp-quarantine { color: var(--status-quarantine); background: var(--status-quarantine-bg); }
+    .stamp-verified { color: var(--status-verified); background: var(--status-verified-bg); }
+    .stamp-warning { color: var(--status-warning); background: var(--status-warning-bg); }
 
     .row-prose {
       margin: 0 0 10px;
       max-width: 72ch;
       color: var(--ink-primary);
     }
-
     .row-actions {
       display: flex;
       flex-wrap: wrap;
@@ -991,7 +780,6 @@
       gap: 10px 16px;
       margin-top: 12px;
     }
-
     .drawer-btn {
       appearance: none;
       border: 1px solid var(--border-strong);
@@ -1006,18 +794,12 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .drawer-btn:hover {
-      border-color: var(--accent-signal);
-      color: var(--accent-signal);
-    }
-
+    .drawer-btn:hover { border-color: var(--accent-signal); color: var(--accent-signal); }
     .drawer-btn[aria-expanded="true"] {
       background: var(--ink-primary);
       border-color: var(--ink-primary);
       color: var(--bg-canvas);
     }
-
     .action-link {
       font-family: var(--font-mono);
       font-size: 0.73rem;
@@ -1041,7 +823,6 @@
       gap: 6px;
       margin-bottom: 10px;
     }
-
     .preset-btn {
       appearance: none;
       border: 1px solid var(--border-strong);
@@ -1055,38 +836,27 @@
       min-height: 28px;
       cursor: pointer;
     }
-
-    .preset-btn:hover {
-      border-color: var(--accent-signal);
-      color: var(--ink-primary);
-    }
-
+    .preset-btn:hover { border-color: var(--accent-signal); color: var(--ink-primary); }
     .preset-btn[aria-pressed="true"] {
       background: var(--ink-primary);
       border-color: var(--ink-primary);
       color: var(--bg-canvas);
     }
-
     .calc-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 10px 14px;
       margin-bottom: 12px;
     }
-
     @media (min-width: 680px) {
-      .calc-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .calc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-
     .slider-box {
       border: 1px solid var(--border-hairline);
       border-radius: 2px;
       background: var(--bg-canvas);
       padding: 8px 10px;
     }
-
     .slider-top {
       display: flex;
       justify-content: space-between;
@@ -1095,26 +865,22 @@
       font-size: 0.72rem;
       margin-bottom: 4px;
     }
-
     .slider-box input[type="range"] {
       width: 100%;
       accent-color: var(--accent-signal);
       cursor: pointer;
     }
-
     .kpi-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 8px;
     }
-
     .kpi-card {
       border: 1px solid var(--border-hairline);
       border-radius: 2px;
       background: var(--bg-canvas);
       padding: 8px 10px;
     }
-
     .kpi-k {
       display: block;
       font-family: var(--font-mono);
@@ -1123,7 +889,6 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
     }
-
     .kpi-v {
       font-family: var(--font-mono);
       font-size: 0.9rem;
@@ -1133,10 +898,7 @@
     }
 
     /* RESEARCH NOTES (§03) */
-    .note-list {
-      border-top: 1px solid var(--border-strong);
-    }
-
+    .note-list { border-top: 1px solid var(--border-strong); }
     .note-item {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1144,7 +906,6 @@
       padding: 18px 0;
       border-bottom: 1px solid var(--border-hairline);
     }
-
     @media (min-width: 720px) {
       .note-item {
         grid-template-columns: 118px minmax(0, 1fr) auto;
@@ -1152,7 +913,6 @@
         align-items: start;
       }
     }
-
     .note-open {
       display: inline-flex;
       align-items: center;
@@ -1168,7 +928,6 @@
       white-space: nowrap;
       justify-self: start;
     }
-
     .note-open:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
@@ -1181,21 +940,18 @@
       grid-template-columns: minmax(0, 1fr);
       gap: 24px;
     }
-
     @media (min-width: 820px) {
       .notes-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 28px;
       }
     }
-
     .note-panel {
       border: 1px solid var(--border-hairline);
       border-radius: 2px;
       background: var(--bg-elevated);
       padding: 16px;
     }
-
     .note-panel h3 {
       font-family: var(--font-mono);
       font-size: 0.74rem;
@@ -1207,13 +963,7 @@
       padding-bottom: 8px;
       border-bottom: 1px solid var(--border-hairline);
     }
-
-    .rule-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
+    .rule-list { list-style: none; margin: 0; padding: 0; }
     .rule-list li {
       display: grid;
       grid-template-columns: 28px minmax(0, 1fr);
@@ -1222,23 +972,10 @@
       border-bottom: 1px dotted var(--border-hairline);
       font-size: 0.92rem;
     }
+    .rule-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .rule-n { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: var(--accent-signal); }
 
-    .rule-list li:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
-    .rule-n {
-      font-family: var(--font-mono);
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--accent-signal);
-    }
-
-    .kv-list {
-      margin: 0;
-    }
-
+    .kv-list { margin: 0; }
     .kv-row {
       display: grid;
       grid-template-columns: 120px minmax(0, 1fr);
@@ -1247,12 +984,7 @@
       border-bottom: 1px dotted var(--border-hairline);
       font-size: 0.9rem;
     }
-
-    .kv-row:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
-    }
-
+    .kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .kv-row dt {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1260,19 +992,10 @@
       color: var(--ink-muted);
       padding-top: 2px;
     }
-
-    .kv-row dd {
-      margin: 0;
-      color: var(--ink-primary);
-      min-width: 0;
-      overflow-wrap: anywhere;
-    }
+    .kv-row dd { margin: 0; color: var(--ink-primary); min-width: 0; overflow-wrap: anywhere; }
 
     /* CONTACT & LINKS (§05) */
-    .dispatch-list {
-      border-top: 1px solid var(--border-strong);
-    }
-
+    .dispatch-list { border-top: 1px solid var(--border-strong); }
     .dispatch-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1281,14 +1004,12 @@
       border-bottom: 1px solid var(--border-hairline);
       align-items: center;
     }
-
     @media (min-width: 680px) {
       .dispatch-row {
         grid-template-columns: 200px minmax(0, 1fr) auto;
         gap: 14px;
       }
     }
-
     .disp-ch {
       font-family: var(--font-mono);
       font-size: 0.72rem;
@@ -1296,23 +1017,19 @@
       letter-spacing: 0.05em;
       color: var(--ink-muted);
     }
-
     .disp-val {
       font-family: var(--font-mono);
       font-size: 0.84rem;
       color: var(--ink-primary);
       overflow-wrap: anywhere;
     }
-
     .disp-actions {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
     }
-
-    .copy-btn,
-    .open-btn {
+    .copy-btn, .open-btn {
       appearance: none;
       display: inline-flex;
       align-items: center;
@@ -1331,14 +1048,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-
-    .copy-btn:hover,
-    .open-btn:hover {
+    .copy-btn:hover, .open-btn:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
       text-decoration: none;
     }
-
     .copy-btn.is-copied {
       background: var(--status-verified-bg);
       border-color: var(--status-verified);
@@ -1359,7 +1073,6 @@
       font-size: 0.75rem;
       color: var(--ink-secondary);
     }
-
     .footer-top {
       display: inline-flex;
       align-items: center;
@@ -1374,7 +1087,6 @@
       font-weight: 600;
       text-decoration: none;
     }
-
     .footer-top:hover {
       border-color: var(--accent-signal);
       color: var(--accent-signal);
@@ -1382,66 +1094,22 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition: none !important;
-        animation: none !important;
-      }
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
     }
 
     @media print {
-
-      :root,
-      html[data-theme="graphite"] {
-        --bg-canvas: #ffffff;
-        --bg-surface: #f5f5f3;
-        --bg-elevated: #ffffff;
-        --bg-code: #f0efec;
-        --border-hairline: #cccccc;
-        --border-strong: #666666;
-        --ink-primary: #111111;
-        --ink-secondary: #333333;
-        --ink-muted: #555555;
+      :root, html[data-theme="graphite"] {
+        --bg-canvas: #ffffff; --bg-surface: #f5f5f3; --bg-elevated: #ffffff; --bg-code: #f0efec;
+        --border-hairline: #cccccc; --border-strong: #666666; --ink-primary: #111111; --ink-secondary: #333333; --ink-muted: #555555;
       }
-
-      body {
-        font-size: 10pt;
-        background: #ffffff;
-        color: #111111;
-      }
-
-      .util-bar,
-      .toc-rail,
-      .toc-mobile,
-      .audit-banner,
-      .drawer-btn,
-      .copy-btn,
-      .gate-control,
-      .preset-row,
-      .footer-top {
-        display: none !important;
-      }
-
-      .sheet {
-        display: block;
-        padding: 0;
-        max-width: none;
-      }
-
-      .ledger-row,
-      .note-item,
-      .note-panel {
-        break-inside: avoid;
-      }
+      body { font-size: 10pt; background: #ffffff; color: #111111; }
+      .util-bar, .toc-rail, .toc-mobile, .audit-banner, .drawer-btn, .copy-btn, .gate-control, .preset-row, .footer-top { display: none !important; }
+      .sheet { display: block; padding: 0; max-width: none; }
+      .ledger-row, .note-item, .note-panel { break-inside: avoid; }
     }
   </style>
 </head>
-
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div id="live-announcer" class="sr-only" aria-live="polite"></div>
@@ -1453,10 +1121,8 @@
     <div class="util-controls">
       <div class="seg-group" role="group" aria-label="Inspection lens">
         <span class="seg-label">LENS</span>
-        <button type="button" class="seg-btn" data-lens-val="claims" aria-pressed="true"
-          title="Primary claims view">CLAIMS</button>
-        <button type="button" class="seg-btn" data-lens-val="audit" aria-pressed="false"
-          title="Highlight unexecuted runs, placeholders, and structural limits (Hotkey: B)">AUDIT</button>
+        <button type="button" class="seg-btn" data-lens-val="claims" aria-pressed="true" title="Primary claims view">CLAIMS</button>
+        <button type="button" class="seg-btn" data-lens-val="audit" aria-pressed="false" title="Highlight unexecuted runs, placeholders, and structural limits (Hotkey: B)">AUDIT</button>
       </div>
       <div class="seg-group" role="group" aria-label="Color theme">
         <span class="seg-label">THEME</span>
@@ -1474,12 +1140,9 @@
       </div>
       <nav aria-label="Sections">
         <ol class="toc-list">
-          <li><a class="toc-link" href="#sec-intro"><span class="toc-num">&sect;01</span><span>Introduction</span></a>
-          </li>
-          <li><a class="toc-link" href="#sec-projects"><span class="toc-num">&sect;02</span><span>Selected
-                Projects</span></a></li>
-          <li><a class="toc-link" href="#sec-notes"><span class="toc-num">&sect;03</span><span>Research Notes</span></a>
-          </li>
+          <li><a class="toc-link" href="#sec-intro"><span class="toc-num">&sect;01</span><span>Introduction</span></a></li>
+          <li><a class="toc-link" href="#sec-projects"><span class="toc-num">&sect;02</span><span>Selected Projects</span></a></li>
+          <li><a class="toc-link" href="#sec-notes"><span class="toc-num">&sect;03</span><span>Research Notes</span></a></li>
           <li><a class="toc-link" href="#sec-about"><span class="toc-num">&sect;04</span><span>About</span></a></li>
           <li><a class="toc-link" href="#sec-contact"><span class="toc-num">&sect;05</span><span>Contact</span></a></li>
         </ol>
@@ -1487,20 +1150,14 @@
       <div class="toc-links-ext">
         <a class="toc-ext-a" href="./vgcl-cognitive-curriculum.html">Note 01: VGCL V9 &rarr;</a>
         <a class="toc-ext-a" href="./ai-water-breakeven.html">Note 02: Water v0.3.0 &rarr;</a>
-        <a class="toc-ext-a" href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">App:
-          VGCL-Explorer &nearr;</a>
-        <a class="toc-ext-a" href="https://ai-water-break-even.vercel.app/" target="_blank"
-          rel="noopener noreferrer">App: Water Simulator &nearr;</a>
+        <a class="toc-ext-a" href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">App: VGCL-Explorer &nearr;</a>
+        <a class="toc-ext-a" href="https://ai-water-break-even.vercel.app/" target="_blank" rel="noopener noreferrer">App: Water Simulator &nearr;</a>
       </div>
     </aside>
 
     <main id="main-content">
       <div class="audit-banner" role="status" aria-live="polite">
-        <strong>AUDIT LENS ACTIVE</strong> &mdash; Showing no default accuracy claim in <code>Memoire AI v0.2.0</code>
-        (<code>prereg-8d</code> <code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>; simulated Step 12
-        <code>P_disc_0.8</code> not shipped), <code>9/20</code> active <code>PLACEHOLDER</code> priors in
-        <code>Water</code>, unexecuted LoRA training in <code>VGCL</code>, and single-host sequential chain limits in
-        <code>ATTILAN</code>. Press <kbd>B</kbd> or select <strong>CLAIMS</strong> to exit.
+        <strong>AUDIT LENS ACTIVE</strong> &mdash; Showing no default accuracy claim in <code>Memoire AI v0.2.1</code> (<code>prereg-8d</code> <code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>; simulated Step 12 <code>P_disc_0.8</code> not shipped), <code>9/20</code> active <code>PLACEHOLDER</code> priors in <code>Water</code>, unexecuted LoRA training in <code>VGCL</code>, and single-host sequential chain limits in <code>ATTILAN</code>. Press <kbd>B</kbd> or select <strong>CLAIMS</strong> to exit.
       </div>
 
       <details class="toc-mobile">
@@ -1522,32 +1179,24 @@
           <div class="identity-pane">
             <div>
               <h1>Tazwar Ahnaf Enan</h1>
-              <p class="hero-bio">Small systems, simulation scripts, and technical notes made out of curiosity. I write
-                things to test how an idea holds up in code, and keep the unexecuted runs, placeholder priors, and
-                failed checks visible alongside whatever works.</p>
+              <p class="hero-bio">Small systems, simulation scripts, and technical notes made out of curiosity. I write things to test how an idea holds up in code, and keep the unexecuted runs, placeholder priors, and failed checks visible alongside whatever works.</p>
               <div class="status-line">
-                <strong>CURRENT:</strong> memoire-ai v0.2.0 (alpha) &middot; <strong>FROZEN:</strong> Water
-                v0.3.0-freeze &amp; VGCL V9
+                <strong>CURRENT:</strong> memoire-ai v0.2.1 (alpha) &middot; <strong>FROZEN:</strong> Water v0.3.0-freeze &amp; VGCL V9
               </div>
             </div>
             <div class="hero-actions">
               <a class="btn-primary" href="#sec-projects">Explore Projects &darr;</a>
-              <button type="button" class="btn-secondary" id="hero-audit-btn" aria-pressed="false">Flip Audit Lens
-                [B]</button>
+              <button type="button" class="btn-secondary" id="hero-audit-btn" aria-pressed="false">Flip Audit Lens [B]</button>
             </div>
           </div>
 
           <div class="membrane-plate" aria-label="Interactive Containment Membrane simulation">
             <div class="plate-head">
               <div class="regime-tabs" role="group" aria-label="Simulation domain regime">
-                <button type="button" class="regime-btn" data-regime="memoire" aria-pressed="true">01 &middot;
-                  MEMOIRE</button>
-                <button type="button" class="regime-btn" data-regime="water" aria-pressed="false">02 &middot;
-                  WATER</button>
-                <button type="button" class="regime-btn" data-regime="vgcl" aria-pressed="false">03 &middot;
-                  VGCL</button>
-                <button type="button" class="regime-btn" data-regime="attilan" aria-pressed="false">P01 &middot;
-                  ATTILAN</button>
+                <button type="button" class="regime-btn" data-regime="memoire" aria-pressed="true">01 &middot; MEMOIRE</button>
+                <button type="button" class="regime-btn" data-regime="water" aria-pressed="false">02 &middot; WATER</button>
+                <button type="button" class="regime-btn" data-regime="vgcl" aria-pressed="false">03 &middot; VGCL</button>
+                <button type="button" class="regime-btn" data-regime="attilan" aria-pressed="false">P01 &middot; ATTILAN</button>
               </div>
               <div class="plate-counters" aria-live="off">
                 <span class="cnt-pass" id="cnt-pass">PASS 000</span>
@@ -1556,8 +1205,7 @@
               </div>
             </div>
             <div class="canvas-stage">
-              <canvas id="membrane-canvas" role="img"
-                aria-label="Containment Membrane vector field showing trajectories against the policy threshold gate"></canvas>
+              <canvas id="membrane-canvas" role="img" aria-label="Containment Membrane vector field showing trajectories against the policy threshold gate"></canvas>
             </div>
             <div class="plate-foot">
               <div class="gate-control">
@@ -1570,11 +1218,9 @@
                 <button type="button" class="seg-btn" data-fx-val="60fps" aria-pressed="true">60FPS</button>
                 <button type="button" class="seg-btn" data-fx-val="static" aria-pressed="false">STATIC</button>
               </div>
-              <span class="plate-caption" id="plate-caption">01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between
-                0.70 FOLLOW &amp; 0.40 QUARANTINE (v0.2.0 P_base)</span>
+              <span class="plate-caption" id="plate-caption">01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between 0.70 FOLLOW &amp; 0.40 QUARANTINE (v0.2.1 P_base)</span>
             </div>
-            <div class="plate-disclosure">Illustrative visualization. Trajectories and counters are synthetic and do not
-              represent actual experiment runs or live system telemetry.</div>
+            <div class="plate-disclosure">Illustrative visualization. Trajectories and counters are synthetic and do not represent actual experiment runs or live system telemetry.</div>
           </div>
         </div>
       </section>
@@ -1594,49 +1240,30 @@
                 <h3 class="row-title">Memoire AI (<code>memoire-ai</code>)</h3>
                 <span class="stamp stamp-warning">ALPHA_ENGINE</span>
               </div>
-              <div class="row-meta">V0.2.0 (ALPHA) &middot; RUST / SQLITE / 17-TOOL MCP &middot; LOCAL-FIRST</div>
-              <p class="row-prose">Local-first Rust memory engine and 17-tool MCP server using SQLite, local CPU ONNX
-                (<code>all-MiniLM-L6-v2</code>), <code>BLAKE3</code> dedup, and Python bindings. <code>v0.2.0</code>
-                adds SQLite cross-process coherence and one shared ONNX embedder per process, cutting 10-handle memory
-                <code>8.3&times;</code> (<code>+124.3 MB</code>) and warm recall to <code>4.18 ms</code>. Published on
-                PyPI, <code>crates.io</code>, and MCP Registry.</p>
+              <div class="row-meta">V0.2.1 (ALPHA) &middot; RUST / SQLITE / 17-TOOL MCP &middot; LOCAL-FIRST</div>
+              <p class="row-prose">Local-first Rust memory engine and 17-tool MCP server using SQLite, local CPU ONNX (<code>all-MiniLM-L6-v2</code>), <code>BLAKE3</code> dedup, and Python bindings. <code>v0.2.1</code> fixes mixed prose/code-fence chunking and keeps quarantined rows safe from maintenance, building on <code>0.2.0</code>&rsquo;s SQLite coherence and shared ONNX (<code>8.3&times;</code> lower multi-handle memory at <code>+124.3 MB</code>, <code>4.18 ms</code> warm recall). Published on PyPI, <code>crates.io</code>, and MCP Registry.</p>
               <div data-audit="memoire">
-                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><code>v0.2.0</code> keeps
-                  <code>P_base</code> defaults; <strong>no default accuracy claim is made.</strong>
-                  <code>prereg-8d</code> scored <code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>, while
-                  simulated <code>P_disc_0.8</code> (<code>18/36</code> vs <code>3/36</code>, <code>p = 0.0156</code>)
-                  used replayed discount history rather than 0.2.0&rsquo;s integer schema, and stays unshipped alongside
-                  outdated auto-hide due to trust-authority bias. Shared ONNX: <code>146.1 MB</code> vs
-                  <code>52.3 MB</code> in <code>0.1.2</code>.</p>
+                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><code>v0.2.1</code> keeps <code>P_base</code> defaults; <strong>no default accuracy claim is made.</strong> <code>prereg-8d</code> missed (<code>11/32</code> vs <code>13/32</code>, <code>p = 0.75</code>), while simulated <code>P_disc_0.8</code> (<code>18/36</code> vs <code>3/36</code>, <code>p = 0.0156</code>) used replayed discount history rather than integer schema and stays unshipped alongside <code>outdated</code> auto-hide due to trust-authority bias. Opt-in <code>QualityGate</code> is uncalibrated, published MCP packages are untested end-to-end in live clients (<code>warmup</code> check only), and shared ONNX holds <code>146.1 MB</code> vs <code>52.3 MB</code> in <code>0.1.2</code>.</p>
               </div>
               <div class="row-actions">
-                <button type="button" class="drawer-btn" data-drawer="drawer-memoire" aria-expanded="false"
-                  aria-controls="drawer-memoire">Open Beta Trust Probe</button>
-                <a class="action-link" href="https://github.com/tazwaryayyyy/memoire-ai" target="_blank"
-                  rel="noopener noreferrer">GitHub: memoire-ai &nearr;</a>
-                <a class="action-link" href="https://pypi.org/project/memoire-mcp/" target="_blank"
-                  rel="noopener noreferrer">PyPI: memoire-mcp &nearr;</a>
-                <a class="action-link" href="https://glama.ai/mcp/servers/tazwaryayyyy/memoire-ai" target="_blank"
-                  rel="noopener noreferrer">Glama: MCP Server &nearr;</a>
+                <button type="button" class="drawer-btn" data-drawer="drawer-memoire" aria-expanded="false" aria-controls="drawer-memoire">Open Beta Trust Probe</button>
+                <a class="action-link" href="https://github.com/tazwaryayyyy/memoire-ai" target="_blank" rel="noopener noreferrer">GitHub: memoire-ai &nearr;</a>
+                <a class="action-link" href="https://pypi.org/project/memoire-mcp/" target="_blank" rel="noopener noreferrer">PyPI: memoire-mcp &nearr;</a>
+                <a class="action-link" href="https://glama.ai/mcp/servers/tazwaryayyyy/memoire-ai" target="_blank" rel="noopener noreferrer">Glama: MCP Server &nearr;</a>
               </div>
               <div class="specimen-drawer is-hidden" id="drawer-memoire">
                 <div class="preset-row" role="group" aria-label="Integer state boundary presets">
-                  <button type="button" class="preset-btn" data-mem-preset="0,0,0" aria-pressed="true">New (0,0,0)
-                    &rarr; TRIAL</button>
-                  <button type="button" class="preset-btn" data-mem-preset="3,0,0" aria-pressed="false">Promote (3,0,0)
-                    &rarr; ACTIVE</button>
-                  <button type="button" class="preset-btn" data-mem-preset="0,2,0" aria-pressed="false">Quarantine
-                    (0,2,0) &rarr; QUARANTINED</button>
+                  <button type="button" class="preset-btn" data-mem-preset="0,0,0" aria-pressed="true">New (0,0,0) &rarr; TRIAL</button>
+                  <button type="button" class="preset-btn" data-mem-preset="3,0,0" aria-pressed="false">Promote (3,0,0) &rarr; ACTIVE</button>
+                  <button type="button" class="preset-btn" data-mem-preset="0,2,0" aria-pressed="false">Quarantine (0,2,0) &rarr; QUARANTINED</button>
                 </div>
                 <div class="calc-grid">
                   <label class="slider-box">
-                    <span class="slider-top"><span>Successes <code>s</code></span><strong
-                        id="mem-s-val">0</strong></span>
+                    <span class="slider-top"><span>Successes <code>s</code></span><strong id="mem-s-val">0</strong></span>
                     <input type="range" id="mem-s" min="0" max="12" step="1" value="0" />
                   </label>
                   <label class="slider-box">
-                    <span class="slider-top"><span>Failures <code>f</code></span><strong
-                        id="mem-f-val">0</strong></span>
+                    <span class="slider-top"><span>Failures <code>f</code></span><strong id="mem-f-val">0</strong></span>
                     <input type="range" id="mem-f" min="0" max="12" step="1" value="0" />
                   </label>
                   <label class="slider-box">
@@ -1645,14 +1272,10 @@
                   </label>
                 </div>
                 <div class="kpi-strip" aria-live="polite">
-                  <div class="kpi-card"><span class="kpi-k">trust_base</span><span class="kpi-v"
-                      id="mem-base">0.5000</span></div>
-                  <div class="kpi-card"><span class="kpi-k">Decayed trust</span><span class="kpi-v"
-                      id="mem-trust">0.5000</span></div>
-                  <div class="kpi-card"><span class="kpi-k">Lifecycle State</span><span class="kpi-v"
-                      id="mem-state">TRIAL</span></div>
-                  <div class="kpi-card"><span class="kpi-k">MemoryPolicy</span><span class="kpi-v"
-                      id="mem-policy">HINT</span></div>
+                  <div class="kpi-card"><span class="kpi-k">trust_base</span><span class="kpi-v" id="mem-base">0.5000</span></div>
+                  <div class="kpi-card"><span class="kpi-k">Decayed trust</span><span class="kpi-v" id="mem-trust">0.5000</span></div>
+                  <div class="kpi-card"><span class="kpi-k">Lifecycle State</span><span class="kpi-v" id="mem-state">TRIAL</span></div>
+                  <div class="kpi-card"><span class="kpi-k">MemoryPolicy</span><span class="kpi-v" id="mem-policy">HINT</span></div>
                 </div>
               </div>
             </div>
@@ -1667,32 +1290,15 @@
                 <span class="stamp stamp-verified">EXECUTABLE_SIM</span>
               </div>
               <div class="row-meta">V0.3.0-FREEZE (00F829F) &middot; SIM V1.0.0 (51C78E2) &middot; MONTE CARLO</div>
-              <p class="row-prose">50-year global freshwater balance (<code>2027</code> baseline <code>t = 0</code>;
-                <code>2028&ndash;2077</code>; <code>N = 25,000</code> across <code>K = 25</code> LHS replicates,
-                Student-<em>t</em> <code>df = 24</code> CIs, <code>65</code> tests) under <code>v0.3.0-freeze</code>
-                (<code>00f829f</code>) comparing Scope 1+2 AI consumption (<code>0.38&ndash;0.60 km&sup3;/yr</code>)
-                against coastal desalination supply (<code>35 km&sup3;/yr</code>, <code>B</code> confidence) and
-                solar-driven microbial food crop blue-water displacement (<code>1,080 km&sup3;/yr</code>). Year-50
-                overall break-even <code>32.28%</code> (<code>32.04%&ndash;32.52%</code>); CRN knockouts isolate
-                <code>desal_only</code> (<code>0.26%</code>) vs <code>solar_food_only</code> (<code>31.53%</code>),
-                while <code>s_solar_food = 1</code> (<code>34.88%</code>) reaches <code>92.06%</code>. A separate
-                TypeScript implementation of the frozen Python model (5-stage chunked Web Worker using
-                <code>xoshiro128**</code>) lives in <code>ai-water-breakeven-sim</code> (<code>v1.0.0</code>,
-                <code>51c78e2</code>).</p>
+              <p class="row-prose">50-year global freshwater balance (<code>2027</code> baseline <code>t = 0</code>; <code>2028&ndash;2077</code>; <code>N = 25,000</code> across <code>K = 25</code> LHS replicates, Student-<em>t</em> <code>df = 24</code> CIs, <code>65</code> tests) under <code>v0.3.0-freeze</code> (<code>00f829f</code>) comparing Scope 1+2 AI consumption (<code>0.38&ndash;0.60 km&sup3;/yr</code>) against coastal desalination supply (<code>35 km&sup3;/yr</code>, <code>B</code> confidence) and solar-driven microbial food crop blue-water displacement (<code>1,080 km&sup3;/yr</code>). Year-50 overall break-even <code>32.28%</code> (<code>32.04%&ndash;32.52%</code>); CRN knockouts isolate <code>desal_only</code> (<code>0.26%</code>) vs <code>solar_food_only</code> (<code>31.53%</code>), while <code>s_solar_food = 1</code> (<code>34.88%</code>) reaches <code>92.06%</code>. A separate TypeScript implementation of the frozen Python model (5-stage chunked Web Worker using <code>xoshiro128**</code>) lives in <code>ai-water-breakeven-sim</code> (<code>v1.0.0</code>, <code>51c78e2</code>).</p>
               <div data-audit="water">
-                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>9 of 20 active
-                    parameters (11 of 29 total catalog rows) are unverified <code>PLACEHOLDER</code> priors.</strong>
-                  <code>illustrative_blue_water_displacement_share</code> models cropland area cuts rather than measured
-                  blue water; unconditional break-even shares are sensitivity bounds, not real-world forecasts.</p>
+                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>9 of 20 active parameters (11 of 29 total catalog rows) are unverified <code>PLACEHOLDER</code> priors.</strong> <code>illustrative_blue_water_displacement_share</code> models cropland area cuts rather than measured blue water; unconditional break-even shares are sensitivity bounds, not real-world forecasts.</p>
               </div>
               <div class="row-actions">
                 <a class="action-link" href="./ai-water-breakeven.html">Read Technical Note &rarr;</a>
-                <a class="action-link" href="https://ai-water-break-even.vercel.app/" target="_blank"
-                  rel="noopener noreferrer">Live Simulator &nearr;</a>
-                <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven" target="_blank"
-                  rel="noopener noreferrer">GitHub: Model &nearr;</a>
-                <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven-sim" target="_blank"
-                  rel="noopener noreferrer">GitHub: Sim &nearr;</a>
+                <a class="action-link" href="https://ai-water-break-even.vercel.app/" target="_blank" rel="noopener noreferrer">Live Simulator &nearr;</a>
+                <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven" target="_blank" rel="noopener noreferrer">GitHub: Model &nearr;</a>
+                <a class="action-link" href="https://github.com/tazwaryayyyy/ai-water-breakeven-sim" target="_blank" rel="noopener noreferrer">GitHub: Sim &nearr;</a>
               </div>
             </div>
           </article>
@@ -1702,33 +1308,19 @@
             <div class="row-idx">[03]</div>
             <div class="row-body">
               <div class="row-top">
-                <h3 class="row-title">VGCL Pipeline and Explorer (<code>VGCL_Pipeline</code> +
-                  <code>VGCL-Explorer</code>)</h3>
+                <h3 class="row-title">VGCL Pipeline and Explorer (<code>VGCL_Pipeline</code> + <code>VGCL-Explorer</code>)</h3>
                 <span class="stamp stamp-warning">PHASE 0 FROZEN</span>
               </div>
-              <div class="row-meta">PHASE0-EXPERIMENT-FREEZE-V9 (F8E9BB1) &middot; 203 / 94 TESTS &middot; SANDBOX
-                SECURITY</div>
-              <p class="row-prose">Three-zone Phase 0 verification and probing pipeline (<code>gemini-3.6-flash</code>
-                generation, AST <code>&lt; 0.85</code> reference-independence, CFG 4-gram <code>&lt; 0.70</code>
-                deduplication, two-phase differential oracle, remote <code>Qwen/Qwen2.5-1.5B-Instruct</code>
-                mixed-decoding <code>1 greedy + 9 sampled</code> probing) isolating untrusted code inside
-                <code>ContainerSandbox</code> or <code>LinuxNamespaceSandbox</code> + seccomp-BPF.
-                <code>phase0-experiment-freeze-v9</code> (<code>f8e9bb1</code>) repaired merge reclassification and
-                incomplete-beta statistics; <code>203</code> collected tests (<code>94</code> sandbox tests). Paired
-                with <code>VGCL-Explorer</code> (<code>v1.0.0</code>).</p>
+              <div class="row-meta">PHASE0-EXPERIMENT-FREEZE-V9 (F8E9BB1) &middot; 203 / 94 TESTS &middot; SANDBOX SECURITY</div>
+              <p class="row-prose">Three-zone Phase 0 verification and probing pipeline (<code>gemini-3.6-flash</code> generation, AST <code>&lt; 0.85</code> reference-independence, CFG 4-gram <code>&lt; 0.70</code> deduplication, two-phase differential oracle, remote <code>Qwen/Qwen2.5-1.5B-Instruct</code> mixed-decoding <code>1 greedy + 9 sampled</code> probing) isolating untrusted code inside <code>ContainerSandbox</code> or <code>LinuxNamespaceSandbox</code> + seccomp-BPF. <code>phase0-experiment-freeze-v9</code> (<code>f8e9bb1</code>) repaired merge reclassification and incomplete-beta statistics; <code>203</code> collected tests (<code>94</code> sandbox tests). Paired with <code>VGCL-Explorer</code> (<code>v1.0.0</code>).</p>
               <div data-audit="vgcl">
-                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>Fine-tuning never
-                    executed.</strong> Zero LoRA checkpoint or transfer claim exists; passing 203 tests verifies
-                  pipeline and isolation invariants, not ML capability gains.</p>
+                <p class="audit-copy"><span class="audit-kicker">Audit Disclosure</span><strong>Fine-tuning never executed.</strong> Zero LoRA checkpoint or transfer claim exists; passing 203 tests verifies pipeline and isolation invariants, not ML capability gains.</p>
               </div>
               <div class="row-actions">
                 <a class="action-link" href="./vgcl-cognitive-curriculum.html">Read Technical Note &rarr;</a>
-                <a class="action-link" href="https://vgcl-explorer.vercel.app/" target="_blank"
-                  rel="noopener noreferrer">VGCL-Explorer &nearr;</a>
-                <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank"
-                  rel="noopener noreferrer">GitHub: VGCL_Pipeline &nearr;</a>
-                <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank"
-                  rel="noopener noreferrer">GitHub: Explorer &nearr;</a>
+                <a class="action-link" href="https://vgcl-explorer.vercel.app/" target="_blank" rel="noopener noreferrer">VGCL-Explorer &nearr;</a>
+                <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL_Pipeline" target="_blank" rel="noopener noreferrer">GitHub: VGCL_Pipeline &nearr;</a>
+                <a class="action-link" href="https://github.com/tazwaryayyyy/VGCL-Explorer" target="_blank" rel="noopener noreferrer">GitHub: Explorer &nearr;</a>
               </div>
             </div>
           </article>
@@ -1748,29 +1340,14 @@
                   <h3 class="row-title">ATTILAN (<code>attilan</code>)</h3>
                   <span class="stamp stamp-quarantine">PROTOTYPE &middot; NOT PRODUCTION-AUDITED</span>
                 </div>
-                <div class="row-meta">V0.1.0-PROTOTYPE &middot; 7964FA2 &middot; FASTAPI / POSTGRES 17 / MINIO WORM
-                </div>
-                <p class="row-prose"><code>v0.1.0-prototype</code> (<code>7964fa2</code>) exploring local-first evidence
-                  ingestion and provenance: FastAPI behind Nginx TLS 1.3 gateway, PostgreSQL 17 + PostGIS +
-                  <code>pgcrypto</code> (RLS + <code>NOLOGIN</code>/<code>LOGIN</code> roles), MinIO Object Lock
-                  (<code>COMPLIANCE</code> <code>3650d</code>), <code>quarantine_intake</code> (<code>HTTP 503</code>
-                  fail-closed), 4-eyes <code>SAME_AS</code> entity linking
-                  (<code>authorized_by_key_1 != authorized_by_key_2</code>), and read-only
-                  <code>hash_broadcaster</code>.</p>
+                <div class="row-meta">V0.1.0-PROTOTYPE &middot; 7964FA2 &middot; FASTAPI / POSTGRES 17 / MINIO WORM</div>
+                <p class="row-prose"><code>v0.1.0-prototype</code> (<code>7964fa2</code>) exploring local-first evidence ingestion and provenance: FastAPI behind Nginx TLS 1.3 gateway, PostgreSQL 17 + PostGIS + <code>pgcrypto</code> (RLS + <code>NOLOGIN</code>/<code>LOGIN</code> roles), MinIO Object Lock (<code>COMPLIANCE</code> <code>3650d</code>), <code>quarantine_intake</code> (<code>HTTP 503</code> fail-closed), 4-eyes <code>SAME_AS</code> entity linking (<code>authorized_by_key_1 != authorized_by_key_2</code>), and read-only <code>hash_broadcaster</code>.</p>
                 <div data-audit="attilan">
-                  <p class="audit-copy"><span class="audit-kicker">Mandatory Explicit Limits</span><strong>Not
-                      production-audited or legally certified.</strong> Trigger writes a sequential hash chain
-                    (<code>process_sequential_hash_chain_event()</code>) into legacy table
-                    <code>audit_merkle_ledger</code> (not Merkle trees). <code>SHA-256</code>/<code>BLAKE3</code>
-                    establishes byte identity only; <code>/api/export/certificate/{source_id}</code> returns
-                    <code>UNCERTIFIED_RAW_DIGEST_MANIFEST</code>; a single-host superuser controlling DB +
-                    <code>hash_broadcaster</code> can forge checkpoints without an independent remote witness.</p>
+                  <p class="audit-copy"><span class="audit-kicker">Mandatory Explicit Limits</span><strong>Not production-audited or legally certified.</strong> Trigger writes a sequential hash chain (<code>process_sequential_hash_chain_event()</code>) into legacy table <code>audit_merkle_ledger</code> (not Merkle trees). <code>SHA-256</code>/<code>BLAKE3</code> establishes byte identity only; <code>/api/export/certificate/{source_id}</code> returns <code>UNCERTIFIED_RAW_DIGEST_MANIFEST</code>; a single-host superuser controlling DB + <code>hash_broadcaster</code> can forge checkpoints without an independent remote witness.</p>
                 </div>
                 <div class="row-actions">
-                  <a class="action-link" href="https://github.com/tazwaryayyyy/attilan" target="_blank"
-                    rel="noopener noreferrer">GitHub: attilan &nearr;</a>
-                  <a class="action-link" href="https://youtu.be/F103dT0Bp0s" target="_blank"
-                    rel="noopener noreferrer">Video Demo &nearr;</a>
+                  <a class="action-link" href="https://github.com/tazwaryayyyy/attilan" target="_blank" rel="noopener noreferrer">GitHub: attilan &nearr;</a>
+                  <a class="action-link" href="https://youtu.be/F103dT0Bp0s" target="_blank" rel="noopener noreferrer">Video Demo &nearr;</a>
                 </div>
               </div>
             </article>
@@ -1788,13 +1365,10 @@
           <article class="note-item" data-tier="note">
             <div class="row-idx">TECHNICAL NOTE 01</div>
             <div class="row-body">
-              <h3 class="row-title"><a href="./vgcl-cognitive-curriculum.html">Verification-Guided Curriculum Learning
-                  (VGCL): Frozen Phase 0 Documentation (V9)</a></h3>
-              <div class="row-meta">VGCL_PIPELINE &middot; COMMIT F8E9BB1 &middot; 203 COLLECTED / 94 SANDBOX TESTS
-              </div>
+              <h3 class="row-title"><a href="./vgcl-cognitive-curriculum.html">Verification-Guided Curriculum Learning (VGCL): Frozen Phase 0 Documentation (V9)</a></h3>
+              <div class="row-meta">VGCL_PIPELINE &middot; COMMIT F8E9BB1 &middot; 203 COLLECTED / 94 SANDBOX TESTS</div>
               <div data-audit="paper-vgcl">
-                <p class="audit-copy"><span class="audit-kicker">Scope Limit</span>Phase 0 protocol specification and
-                  static/sandbox checks only; no LoRA fine-tuning or transfer run executed.</p>
+                <p class="audit-copy"><span class="audit-kicker">Scope Limit</span>Phase 0 protocol specification and static/sandbox checks only; no LoRA fine-tuning or transfer run executed.</p>
               </div>
             </div>
             <a class="note-open" href="./vgcl-cognitive-curriculum.html">Read Technical Note &rarr;</a>
@@ -1803,14 +1377,10 @@
           <article class="note-item" data-tier="note">
             <div class="row-idx">TECHNICAL NOTE 02</div>
             <div class="row-body">
-              <h3 class="row-title"><a href="./ai-water-breakeven.html">AI Water Break-Even: Monte Carlo Scenario and
-                  Threshold Analysis (v0.3.0-freeze)</a></h3>
-              <div class="row-meta">AI-WATER-BREAKEVEN &middot; COMMIT 00F829F &middot; N=25,000 (K=25 LHS, df=24)
-                &middot; 65 TESTS</div>
+              <h3 class="row-title"><a href="./ai-water-breakeven.html">AI Water Break-Even: Monte Carlo Scenario and Threshold Analysis (v0.3.0-freeze)</a></h3>
+              <div class="row-meta">AI-WATER-BREAKEVEN &middot; COMMIT 00F829F &middot; N=25,000 (K=25 LHS, df=24) &middot; 65 TESTS</div>
               <div data-audit="paper-water">
-                <p class="audit-copy"><span class="audit-kicker">Scope Limit</span>9 of 20 active parameters (11 of 29
-                  catalog rows) are unverified <code>PLACEHOLDER</code> priors; scenario sensitivity bounds, not
-                  forecasts.</p>
+                <p class="audit-copy"><span class="audit-kicker">Scope Limit</span>9 of 20 active parameters (11 of 29 catalog rows) are unverified <code>PLACEHOLDER</code> priors; scenario sensitivity bounds, not forecasts.</p>
               </div>
             </div>
             <a class="note-open" href="./ai-water-breakeven.html">Read Technical Note &rarr;</a>
@@ -1828,37 +1398,19 @@
           <div class="note-panel">
             <h3>Working Habits (3 Rules)</h3>
             <ol class="rule-list">
-              <li><span class="rule-n">01</span><span><strong>Fail closed by default:</strong> return
-                  <code>SandboxUnavailableError</code> or <code>HTTP 503</code> rather than silently degrading isolation
-                  or intake gates.</span></li>
-              <li><span class="rule-n">02</span><span><strong>Separate code checks from empirical proof:</strong>
-                  passing 203 unit tests verifies software boundaries, never unproven ML or climate transfer.</span>
-              </li>
-              <li><span class="rule-n">03</span><span><strong>Keep limits visible alongside claims:</strong> unexecuted
-                  training stages, placeholder priors, and failed Step 8d checks stay in plain sight.</span></li>
+              <li><span class="rule-n">01</span><span><strong>Fail closed by default:</strong> return <code>SandboxUnavailableError</code> or <code>HTTP 503</code> rather than silently degrading isolation or intake gates.</span></li>
+              <li><span class="rule-n">02</span><span><strong>Separate code checks from empirical proof:</strong> passing 203 unit tests verifies software boundaries, never unproven ML or climate transfer.</span></li>
+              <li><span class="rule-n">03</span><span><strong>Keep limits visible alongside claims:</strong> unexecuted training stages, placeholder priors, and failed Step 8d checks stay in plain sight.</span></li>
             </ol>
           </div>
 
           <div class="note-panel">
             <h3>Operational Stack (Grouped by Use)</h3>
             <dl class="kv-list">
-              <div class="kv-row">
-                <dt>Python</dt>
-                <dd>Monte Carlo models, FastAPI services, Linux/container sandbox isolation</dd>
-              </div>
-              <div class="kv-row">
-                <dt>Rust</dt>
-                <dd><code>PyO3</code> bindings, <code>rusqlite</code>, local ONNX / <code>fastembed</code> inference, C
-                  FFI</dd>
-              </div>
-              <div class="kv-row">
-                <dt>TypeScript</dt>
-                <dd>React companion explorers, chunked Web Workers, <code>xoshiro128**</code>, JSON Schema</dd>
-              </div>
-              <div class="kv-row">
-                <dt>Data &amp; Isolation</dt>
-                <dd>PostgreSQL 17 / RLS, SQLite, Linux namespaces / seccomp-BPF, MinIO WORM</dd>
-              </div>
+              <div class="kv-row"><dt>Python</dt><dd>Monte Carlo models, FastAPI services, Linux/container sandbox isolation</dd></div>
+              <div class="kv-row"><dt>Rust</dt><dd><code>PyO3</code> bindings, <code>rusqlite</code>, local ONNX / <code>fastembed</code> inference, C FFI</dd></div>
+              <div class="kv-row"><dt>TypeScript</dt><dd>React companion explorers, chunked Web Workers, <code>xoshiro128**</code>, JSON Schema</dd></div>
+              <div class="kv-row"><dt>Data &amp; Isolation</dt><dd>PostgreSQL 17 / RLS, SQLite, Linux namespaces / seccomp-BPF, MinIO WORM</dd></div>
             </dl>
           </div>
         </div>
@@ -1875,8 +1427,7 @@
             <span class="disp-ch">01 &middot; GITHUB</span>
             <span class="disp-val">tazwaryayyyy</span>
             <div class="disp-actions">
-              <a class="open-btn" href="https://github.com/tazwaryayyyy" target="_blank" rel="noopener noreferrer">OPEN
-                &nearr;</a>
+              <a class="open-btn" href="https://github.com/tazwaryayyyy" target="_blank" rel="noopener noreferrer">OPEN &nearr;</a>
               <button type="button" class="copy-btn" data-copy="https://github.com/tazwaryayyyy">COPY</button>
             </div>
           </div>
@@ -1884,18 +1435,15 @@
             <span class="disp-ch">02 &middot; LINKEDIN</span>
             <span class="disp-val">tazwar-ahnaf-1872b8362</span>
             <div class="disp-actions">
-              <a class="open-btn" href="https://www.linkedin.com/in/tazwar-ahnaf-1872b8362/" target="_blank"
-                rel="noopener noreferrer">OPEN &nearr;</a>
-              <button type="button" class="copy-btn"
-                data-copy="https://www.linkedin.com/in/tazwar-ahnaf-1872b8362/">COPY</button>
+              <a class="open-btn" href="https://www.linkedin.com/in/tazwar-ahnaf-1872b8362/" target="_blank" rel="noopener noreferrer">OPEN &nearr;</a>
+              <button type="button" class="copy-btn" data-copy="https://www.linkedin.com/in/tazwar-ahnaf-1872b8362/">COPY</button>
             </div>
           </div>
           <div class="dispatch-row">
             <span class="disp-ch">03 &middot; X</span>
             <span class="disp-val">@TazwarEnan</span>
             <div class="disp-actions">
-              <a class="open-btn" href="https://x.com/TazwarEnan" target="_blank" rel="noopener noreferrer">OPEN
-                &nearr;</a>
+              <a class="open-btn" href="https://x.com/TazwarEnan" target="_blank" rel="noopener noreferrer">OPEN &nearr;</a>
               <button type="button" class="copy-btn" data-copy="https://x.com/TazwarEnan">COPY</button>
             </div>
           </div>
@@ -1919,8 +1467,7 @@
             <span class="disp-ch">06 &middot; YOUTUBE</span>
             <span class="disp-val">@tazwardevp09</span>
             <div class="disp-actions">
-              <a class="open-btn" href="https://www.youtube.com/@tazwardevp09" target="_blank"
-                rel="noopener noreferrer">OPEN &nearr;</a>
+              <a class="open-btn" href="https://www.youtube.com/@tazwardevp09" target="_blank" rel="noopener noreferrer">OPEN &nearr;</a>
               <button type="button" class="copy-btn" data-copy="https://www.youtube.com/@tazwardevp09">COPY</button>
             </div>
           </div>
@@ -1935,180 +1482,179 @@
   </div>
 
   <script>
-    (() => {
-      const D = document, R = D.documentElement, S = R.dataset, $ = s => D.querySelector(s), $$ = s => [...D.querySelectorAll(s)];
-      const P = (e, v) => e.setAttribute('aria-pressed', String(v)), T = (e, c, f) => e.classList.toggle(c, f), C = (s, f) => $$(s).forEach(f);
-      const clk = (s, f) => C(s, e => e.onclick = () => f(e)), clp = (v, a, b) => Math.max(a, Math.min(b, v)), V = (s, x) => $(s).textContent = x;
-      const live = $('#live-announcer'), redM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      let fx = redM ? 'static' : '60fps';
+(() => {
+const D=document,R=D.documentElement,S=R.dataset,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
+const P=(e,v)=>e.setAttribute('aria-pressed',String(v)),T=(e,c,f)=>e.classList.toggle(c,f),C=(s,f)=>$$(s).forEach(f);
+const clk=(s,f)=>C(s,e=>e.onclick=()=>f(e)),clp=(v,a,b)=>Math.max(a,Math.min(b,v)),V=(s,x)=>$(s).textContent=x;
+const live=$('#live-announcer'),redM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let fx=redM?'static':'60fps';
 
-      const sync = () => {
-        C('[data-lens-val]', b => P(b, b.dataset.lensVal == S.lens));
-        C('[data-theme-val]', b => P(b, b.dataset.themeVal == S.theme));
-        C('[data-fx-val]', b => P(b, b.dataset.fxVal == fx));
-        P($('#hero-audit-btn'), S.lens == 'audit');
-      };
-      const setLens = v => { S.lens = v; sync(); drawOnce(); live.textContent = 'Lens: ' + v };
-      const setTheme = v => { S.theme = v; try { localStorage.setItem('vgcl-theme', v) } catch { }; sync(); drawOnce() };
-      const setFx = v => { fx = (redM && v == '60fps') ? 'static' : v; sync(); upLoop() };
-      clk('[data-lens-val]', b => setLens(b.dataset.lensVal));
-      clk('#hero-audit-btn', () => setLens(S.lens == 'audit' ? 'claims' : 'audit'));
-      clk('[data-theme-val]', b => setTheme(b.dataset.themeVal));
-      clk('[data-fx-val]', b => setFx(b.dataset.fxVal));
-      sync();
+const sync=()=>{
+  C('[data-lens-val]',b=>P(b,b.dataset.lensVal==S.lens));
+  C('[data-theme-val]',b=>P(b,b.dataset.themeVal==S.theme));
+  C('[data-fx-val]',b=>P(b,b.dataset.fxVal==fx));
+  P($('#hero-audit-btn'),S.lens=='audit');
+};
+const setLens=v=>{S.lens=v;sync();drawOnce();live.textContent='Lens: '+v};
+const setTheme=v=>{S.theme=v;try{localStorage.setItem('vgcl-theme',v)}catch{};sync();drawOnce()};
+const setFx=v=>{fx=(redM&&v=='60fps')?'static':v;sync();upLoop()};
+clk('[data-lens-val]',b=>setLens(b.dataset.lensVal));
+clk('#hero-audit-btn',()=>setLens(S.lens=='audit'?'claims':'audit'));
+clk('[data-theme-val]',b=>setTheme(b.dataset.themeVal));
+clk('[data-fx-val]',b=>setFx(b.dataset.fxVal));
+sync();
 
-      const mt = $('#scroll-meter'), tl = $$('.toc-link'), mob = $('.toc-mobile');
-      C('.toc-mobile a', a => a.onclick = () => mob.open = 0);
-      const onS = () => { const m = R.scrollHeight - innerHeight; mt.textContent = (m > 0 ? clp(scrollY / m, 0, 1) : 0).toFixed(2) };
-      const onR = () => { rsz(); drawOnce() };
-      addEventListener('scroll', onS, { passive: true }); addEventListener('resize', onR, { passive: true });
-      if (window.IntersectionObserver) {
-        const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && tl.forEach(a => T(a, 'is-active', a.hash == '#' + e.target.id))), { rootMargin: '-18% 0px -65% 0px' });
-        C('.doc-section', s => io.observe(s));
-      }
-      clk('[data-drawer]', b => { const dr = D.getElementById(b.dataset.drawer); b.setAttribute('aria-expanded', String(!dr.classList.toggle('is-hidden'))) });
+const mt=$('#scroll-meter'),tl=$$('.toc-link'),mob=$('.toc-mobile');
+C('.toc-mobile a',a=>a.onclick=()=>mob.open=0);
+const onS=()=>{const m=R.scrollHeight-innerHeight;mt.textContent=(m>0?clp(scrollY/m,0,1):0).toFixed(2)};
+const onR=()=>{rsz();drawOnce()};
+addEventListener('scroll',onS,{passive:true});addEventListener('resize',onR,{passive:true});
+if(window.IntersectionObserver){
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&tl.forEach(a=>T(a,'is-active',a.hash=='#'+e.target.id))),{rootMargin:'-18% 0px -65% 0px'});
+  C('.doc-section',s=>io.observe(s));
+}
+clk('[data-drawer]',b=>{const dr=D.getElementById(b.dataset.drawer);b.setAttribute('aria-expanded',String(!dr.classList.toggle('is-hidden')))});
 
-      const mS = $('#mem-s'), mF = $('#mem-f'), mD = $('#mem-d');
-      const runMem = () => {
-        const s = +mS.value, f = +mF.value, d = +mD.value, b = (2 + s) / (4 + s + f), tr = 0.5 + (b - 0.5) * Math.exp(-0.01 * d);
-        V('#mem-s-val', s); V('#mem-f-val', f); V('#mem-d-val', d); V('#mem-base', b.toFixed(4)); V('#mem-trust', tr.toFixed(4));
-        V('#mem-state', (3 * s >= 8 + 7 * f) ? 'ACTIVE' : (2 * f > 3 * s + 2) ? 'QUARANTINED' : 'TRIAL');
-        V('#mem-policy', tr >= 0.70 ? 'FOLLOW' : tr >= 0.40 ? 'HINT' : 'IGNORE');
-        const cur = `${s},${f},${d}`; C('[data-mem-preset]', p => P(p, p.dataset.memPreset == cur));
-      };
-      clk('[data-mem-preset]', p => { const [s, f, d] = p.dataset.memPreset.split(','); mS.value = s; mF.value = f; mD.value = d; runMem() });
-      [mS, mF, mD].forEach(e => e.oninput = runMem); runMem();
+const mS=$('#mem-s'),mF=$('#mem-f'),mD=$('#mem-d');
+const runMem=()=>{
+  const s=+mS.value,f=+mF.value,d=+mD.value,b=(2+s)/(4+s+f),tr=0.5+(b-0.5)*Math.exp(-0.01*d);
+  V('#mem-s-val',s);V('#mem-f-val',f);V('#mem-d-val',d);V('#mem-base',b.toFixed(4));V('#mem-trust',tr.toFixed(4));
+  V('#mem-state',(3*s>=8+7*f)?'ACTIVE':(2*f>3*s+2)?'QUARANTINED':'TRIAL');
+  V('#mem-policy',tr>=0.70?'FOLLOW':tr>=0.40?'HINT':'IGNORE');
+  const cur=`${s},${f},${d}`;C('[data-mem-preset]',p=>P(p,p.dataset.memPreset==cur));
+};
+clk('[data-mem-preset]',p=>{const[s,f,d]=p.dataset.memPreset.split(',');mS.value=s;mF.value=f;mD.value=d;runMem()});
+[mS,mF,mD].forEach(e=>e.oninput=runMem);runMem();
 
-      const copyTxt = async (x, btn) => {
-        try { await navigator.clipboard.writeText(x) } catch { const a = D.createElement('textarea'); a.value = x; D.body.append(a); a.select(); D.execCommand('copy'); a.remove() }
-        live.textContent = 'Copied ' + x;
-        if (btn) { btn.textContent = 'COPIED'; T(btn, 'is-copied', 1); setTimeout(() => { btn.textContent = 'COPY'; T(btn, 'is-copied', 0) }, 1500) }
-      };
-      clk('[data-copy]', b => copyTxt(b.dataset.copy, b));
+const copyTxt=async(x,btn)=>{
+  try{await navigator.clipboard.writeText(x)}catch{const a=D.createElement('textarea');a.value=x;D.body.append(a);a.select();D.execCommand('copy');a.remove()}
+  live.textContent='Copied '+x;
+  if(btn){btn.textContent='COPIED';T(btn,'is-copied',1);setTimeout(()=>{btn.textContent='COPY';T(btn,'is-copied',0)},1500)}
+};
+clk('[data-copy]',b=>copyTxt(b.dataset.copy,b));
 
-      const mkRng = () => { let a = 0x9E3779B9, b = 0x243F6A88, c = 0xB7E15162, d = 0xDEADBEEF, rot = (x, k) => (x << k) | (x >>> (32 - k)); return () => { const r = Math.imul(rot(Math.imul(b, 5), 7), 9) >>> 0, t = b << 9; c ^= a; d ^= b; b ^= c; a ^= d; c ^= t; d = rot(d, 11); return r / 4294967296 } };
-      const rng = mkRng(), N = 160;
-      const trs = Array.from({ length: N }, (_, i) => {
-        const gr = i % 10 == 0, sc = clp((gr ? 0.52 : 0.36) + (rng() - 0.35) * 0.72, 0.04, 0.98);
-        const pos = i / N < 0.323, lag = 0.25 + rng() * 0.36, slp = pos ? (0.35 + rng() * 0.55) : -(0.2 + rng() * 0.48);
-        return { gr, sc, ph: rng() * Math.PI * 2, p: rng(), sp: 0.22 + rng() * 0.28, lag, slp, b0: (2 + Math.floor(rng() * 11)) / (4 + Math.floor(rng() * 17)) };
-      });
+const mkRng=()=>{let a=0x9E3779B9,b=0x243F6A88,c=0xB7E15162,d=0xDEADBEEF,rot=(x,k)=>(x<<k)|(x>>>(32-k));return()=>{const r=Math.imul(rot(Math.imul(b,5),7),9)>>>0,t=b<<9;c^=a;d^=b;b^=c;a^=d;c^=t;d=rot(d,11);return r/4294967296}};
+const rng=mkRng(),N=160;
+const trs=Array.from({length:N},(_,i)=>{
+  const gr=i%10==0,sc=clp((gr?0.52:0.36)+(rng()-0.35)*0.72,0.04,0.98);
+  const pos=i/N<0.323,lag=0.25+rng()*0.36,slp=pos?(0.35+rng()*0.55):-(0.2+rng()*0.48);
+  return{gr,sc,ph:rng()*Math.PI*2,p:rng(),sp:0.22+rng()*0.28,lag,slp,b0:(2+Math.floor(rng()*11))/(4+Math.floor(rng()*17))};
+});
 
-      const cv = $('#membrane-canvas'), cx = cv.getContext('2d'), gSl = $('#gate-slider'), gV = $('#gate-val'), cap = $('#plate-caption'), cP = $('#cnt-pass'), cG = $('#cnt-gate'), cR = $('#cnt-rej');
-      const META = {
-        memoire: ['01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between 0.70 FOLLOW & 0.40 QUARANTINE (v0.2.0 P_base)', 'v0.2.0 P_base DEFAULTS · NO ACCURACY CLAIM (8d 11/32 vs 13/32)'],
-        water: ['02 WATER: 50-year N(t) paths diverging across N = 0 (~32% > 0)', '9/20 ACTIVE PLACEHOLDER PRIORS · NON-FORECAST', '9/20 PLACEHOLDER PRIORS'],
-        vgcl: ['03 VGCL: 1 greedy + 9 stochastic probes vs fail-closed gate (pass1 <= pass10)', 'PHASE 0 FROZEN · ZERO LORA TRAINING EXECUTED', 'ZERO LORA TRAINING RUN'],
-        attilan: ['P01 ATTILAN: Sequential hash chain h0..h9 (click/drag node or scrub to tamper)', 'SINGLE-HOST SUPERUSER LIMIT · SEQUENTIAL CHAIN ONLY', 'SINGLE-HOST SUPERUSER LIMIT']
-      };
-      let reg = 'memoire', tau = 0.70, hoverTau = null, W = 600, H = 256, dpr = 1, vis = 1, raf = 0, lt = 0, clkT0 = 0;
-      const pal = () => S.theme == 'graphite' ? ['#151513', '#2A2823', '#F0ECE1', '#9A9488', '#59B882', '#DF9A38', '#E86868', '#E66340'] : ['#F4F1EA', '#DDD7CA', '#161614', '#5E5A51', '#1B5E3A', '#8A4F08', '#8F2020', '#B93818'];
-      const rsz = () => { const r = cv.parentElement.getBoundingClientRect(); W = Math.max(260, Math.round(r.width)); H = Math.max(200, Math.round(r.height)); dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = W * dpr; cv.height = H * dpr };
-      const p3 = n => String(n).padStart(3, '0'), st = (c, w = 1, d = []) => { cx.strokeStyle = c; cx.lineWidth = w; cx.setLineDash(d) };
-      const ln = (x1, y1, x2, y2) => { cx.beginPath(); cx.moveTo(x1, y1); cx.lineTo(x2, y2); cx.stroke() };
-      const tx = (s, x, y, a = 'left', mw) => { cx.textAlign = a; mw ? cx.fillText(s, x, y, mw) : cx.fillText(s, x, y) };
-      const wn = (t, u) => u < t.lag ? -0.18 * u : -0.18 * t.lag + t.slp * (u - t.lag);
-      const sq = (x, y, s, c, a) => { cx.fillStyle = c; cx.globalAlpha = a; cx.fillRect(x - s / 2, y - s / 2, s, s) };
+const cv=$('#membrane-canvas'),cx=cv.getContext('2d'),gSl=$('#gate-slider'),gV=$('#gate-val'),cap=$('#plate-caption'),cP=$('#cnt-pass'),cG=$('#cnt-gate'),cR=$('#cnt-rej');
+const META={
+  memoire:['01 MEMOIRE: Beta trust (2+s)/(4+s+f)*exp(-0.01t) between 0.70 FOLLOW & 0.40 QUARANTINE (v0.2.1 P_base)','v0.2.1 P_base DEFAULTS · NO ACCURACY CLAIM (8d 11/32 vs 13/32)','v0.2.1 P_base · NO ACCURACY CLAIM'],
+  water:['02 WATER: 50-year N(t) paths diverging across N = 0 (~32% > 0)','9/20 ACTIVE PLACEHOLDER PRIORS · NON-FORECAST','9/20 PLACEHOLDER PRIORS'],
+  vgcl:['03 VGCL: 1 greedy + 9 stochastic probes vs fail-closed gate (pass1 <= pass10)','PHASE 0 FROZEN · ZERO LORA TRAINING EXECUTED','ZERO LORA TRAINING RUN'],
+  attilan:['P01 ATTILAN: Sequential hash chain h0..h9 (click/drag node or scrub to tamper)','SINGLE-HOST SUPERUSER LIMIT · SEQUENTIAL CHAIN ONLY','SINGLE-HOST SUPERUSER LIMIT']
+};
+let reg='memoire',tau=0.70,hoverTau=null,W=600,H=256,dpr=1,vis=1,raf=0,lt=0,clkT0=0;
+const pal=()=>S.theme=='graphite'?['#151513','#2A2823','#F0ECE1','#9A9488','#59B882','#DF9A38','#E86868','#E66340']:['#F4F1EA','#DDD7CA','#161614','#5E5A51','#1B5E3A','#8A4F08','#8F2020','#B93818'];
+const rsz=()=>{const r=cv.parentElement.getBoundingClientRect();W=Math.max(260,Math.round(r.width));H=Math.max(200,Math.round(r.height));dpr=Math.min(window.devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr};
+const p3=n=>String(n).padStart(3,'0'),st=(c,w=1,d=[])=>{cx.strokeStyle=c;cx.lineWidth=w;cx.setLineDash(d)};
+const ln=(x1,y1,x2,y2)=>{cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke()};
+const tx=(s,x,y,a='left',mw)=>{cx.textAlign=a;mw?cx.fillText(s,x,y,mw):cx.fillText(s,x,y)};
+const wn=(t,u)=>u<t.lag?-0.18*u:-0.18*t.lag+t.slp*(u-t.lag);
+const sq=(x,y,s,c,a)=>{cx.fillStyle=c;cx.globalAlpha=a;cx.fillRect(x-s/2,y-s/2,s,s)};
 
-      const draw = dt => {
-        clkT0 += dt;
-        const [bg, gr, ik, mtC, ps, wnC, rj, sg] = pal(), pL = 22, pT = 26, pW = W - 44, pH = H - 48, gx = pL + tau * pW;
-        cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.fillStyle = bg; cx.fillRect(0, 0, W, H);
-        st(gr); for (let i = 1; i <= 4; i++) { ln(pL + pW * i / 5, pT, pL + pW * i / 5, pT + pH); ln(pL, pT + pH * i / 5, pL + pW, pT + pH * i / 5) }
-        let nP = 0, nG = 0, nR = 0; cx.font = '600 10px "IBM Plex Mono",monospace';
+const draw=dt=>{
+  clkT0+=dt;
+  const [bg,gr,ik,mtC,ps,wnC,rj,sg]=pal(),pL=22,pT=26,pW=W-44,pH=H-48,gx=pL+tau*pW;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  st(gr);for(let i=1;i<=4;i++){ln(pL+pW*i/5,pT,pL+pW*i/5,pT+pH);ln(pL,pT+pH*i/5,pL+pW,pT+pH*i/5)}
+  let nP=0,nG=0,nR=0;cx.font='600 10px "IBM Plex Mono",monospace';
 
-        if (reg == 'memoire') {
-          const yF = pT + 0.3 * pH, yM = pT + 0.5 * pH, yQ = pT + 0.6 * pH;
-          cx.fillStyle = mtC; tx('NEW (t=0)', pL, 15); tx('DECAYED -> 0.50', pL + pW, 15, 'right');
-          st(ps, 1, [4, 3]); ln(pL, yF, pL + pW, yF); st(gr, 1, [4, 3]); ln(pL, yM, pL + pW, yM); st(rj, 1, [4, 3]); ln(pL, yQ, pL + pW, yQ); cx.setLineDash([]);
-          tx('0.70 FOLLOW', pL + 4, yF - 5); tx('0.50 PRIOR', pL + 4, yM - 4); tx('0.40 QUARANTINE', pL + 4, yQ + 12);
-          for (const t of trs) {
-            if (dt > 0) t.p = (t.p + dt * 0.25) % 1;
-            const v = 0.5 + (t.b0 - 0.5) * Math.exp(-2.2 * t.p) + 0.045 * Math.sin(clkT0 * 2.2 + t.ph);
-            sq(pL + t.p * pW, clp(pT + (1 - v) * pH, pT, pT + pH), 3, v >= tau ? (nP++, ps) : v >= 0.40 ? (nG++, wnC) : (nR++, rj), 0.74);
-          }
-        } else if (reg == 'water') {
-          const zy = pT + pH * 0.56;
-          st(ik, 1, [4, 3]); ln(pL, zy, pL + pW, zy); cx.setLineDash([]);
-          cx.fillStyle = mtC; tx('2027 (t=0)', pL, 15); tx('N(t) = 0 EQUILIBRIUM', pL + 4, zy - 5); tx('2077 (t=50)', pL + pW, 15, 'right');
-          for (const t of trs) {
-            if (dt > 0) t.p = (t.p + dt * 0.24) % 1;
-            const eN = t.lag < tau ? t.slp * (tau - t.lag) : -0.15 * tau, fN = t.lag < 1 ? t.slp * (1 - t.lag) : -0.2, c = fN >= 0 ? (nP++, ps) : eN >= -0.04 ? (nG++, wnC) : (nR++, rj);
-            st(c, 1.1); cx.globalAlpha = 0.52; cx.beginPath(); cx.moveTo(pL, zy);
-            for (let s = 1; s <= 12; s++) { const u = s / 12; cx.lineTo(pL + u * pW, clp(zy - wn(t, u) * pH * 0.95, pT, pT + pH)) }
-            cx.stroke(); sq(pL + t.p * pW, clp(zy - wn(t, t.p) * pH * 0.95, pT, pT + pH), 3, c, 0.95);
-          }
-        } else if (reg == 'vgcl') {
-          cx.fillStyle = mtC; tx('STOCHASTIC / PRIOR SPACE', pL, 15); tx('FAIL-CLOSED OUTPUT', pL + pW, 15, 'right');
-          for (const t of trs) {
-            if (dt > 0) t.p = (t.p + dt * t.sp) % 1;
-            const x = pL + t.p * pW, ok = t.sc >= tau, py = pT + (1 - t.sc) * pH + Math.sin(clkT0 * 3 + t.ph) * (t.gr ? 3 : 8);
-            let y = py, c = wnC;
-            if (x < gx) { nG++; c = t.gr ? ik : wnC } else if (ok) { nP++; y = pT + (1 - t.sc) * pH * 0.65 + 10; c = ps } else { nR++; y = Math.min(pT + pH - 4, py + ((x - gx) / Math.max(30, pW)) * 95); c = rj }
-            st(c, t.gr ? 2 : 1.1); cx.globalAlpha = t.gr ? 0.92 : 0.62; ln(Math.max(pL, x - 18), x < gx ? py : (ok ? y : py), x, y);
-            sq(x, y, t.gr ? 3.5 : 2.2, c, cx.globalAlpha);
-          }
-        } else {
-          const K = 10, tk = clp(Math.round(tau * (K - 1)), 1, K - 1), cy = pT + pH * 0.52, step = pW / (K - 1);
-          cx.fillStyle = mtC; tx(pW < 360 ? 'HASH CHAIN h0..h9 (CLICK NODE)' : 'SEQUENTIAL HASH CHAIN (h0 -> h9) · CLICK NODE TO TAMPER', pL, 15);
-          for (let i = 0; i < K; i++) {
-            const nx = pL + i * step, ok = i < tk, tm = i == tk, c = ok ? (nP++, ps) : tm ? (nG++, wnC) : (nR++, rj);
-            if (i > 0) { st(i <= tk ? (tm ? wnC : ps) : rj, 2); ln(nx - step, cy, nx, cy) }
-            cx.fillStyle = bg; st(c, 2.2); cx.beginPath(); cx.arc(nx, cy, tm ? 9 : 7, 0, Math.PI * 2); cx.fill(); cx.stroke();
-            cx.fillStyle = c; tx('h' + i, nx, cy + 23, 'center'); tx(ok ? 'OK' : (tm ? 'MOD' : 'INV'), nx, cy - 15, 'center');
-          }
-        }
-        cx.globalAlpha = 1; cx.textAlign = 'left';
-        if (reg != 'attilan') {
-          st(sg, 1.8); ln(gx, pT - 4, gx, pT + pH + 4);
-          cx.fillStyle = sg; tx('\u03c4=' + tau.toFixed(2), clp(gx + 5, pL + 4, pL + pW - 44), pT + 10);
-          if (hoverTau !== null) { const hx = pL + hoverTau * pW; st(mtC, 1, [3, 3]); ln(hx, pT - 2, hx, pT + pH + 2); cx.setLineDash([]) }
-        }
-        if (S.lens == 'audit') {
-          cx.save(); cx.beginPath(); cx.rect(pL, pT + pH - 22, pW, 20); cx.clip();
-          cx.fillStyle = '#9D2F14'; cx.fillRect(pL, pT + pH - 22, pW, 20);
-          const m = META[reg];
-          cx.fillStyle = '#FAF8F3'; tx('AUDIT: ' + (pW < 380 && m[2] ? m[2] : m[1]), pL + 7, pT + pH - 9, 'left', pW - 14);
-          cx.restore();
-        }
-        cP.textContent = 'PASS ' + p3(nP); cG.textContent = 'GATED ' + p3(nG); cR.textContent = 'REJECTED ' + p3(nR);
-      };
+  if(reg=='memoire'){
+    const yF=pT+0.3*pH,yM=pT+0.5*pH,yQ=pT+0.6*pH;
+    cx.fillStyle=mtC;tx('NEW (t=0)',pL,15);tx('DECAYED -> 0.50',pL+pW,15,'right');
+    st(ps,1,[4,3]);ln(pL,yF,pL+pW,yF);st(gr,1,[4,3]);ln(pL,yM,pL+pW,yM);st(rj,1,[4,3]);ln(pL,yQ,pL+pW,yQ);cx.setLineDash([]);
+    tx('0.70 FOLLOW',pL+4,yF-5);tx('0.50 PRIOR',pL+4,yM-4);tx('0.40 QUARANTINE',pL+4,yQ+12);
+    for(const t of trs){
+      if(dt>0)t.p=(t.p+dt*0.25)%1;
+      const v=0.5+(t.b0-0.5)*Math.exp(-2.2*t.p)+0.045*Math.sin(clkT0*2.2+t.ph);
+      sq(pL+t.p*pW,clp(pT+(1-v)*pH,pT,pT+pH),3,v>=tau?(nP++,ps):v>=0.40?(nG++,wnC):(nR++,rj),0.74);
+    }
+  }else if(reg=='water'){
+    const zy=pT+pH*0.56;
+    st(ik,1,[4,3]);ln(pL,zy,pL+pW,zy);cx.setLineDash([]);
+    cx.fillStyle=mtC;tx('2027 (t=0)',pL,15);tx('N(t) = 0 EQUILIBRIUM',pL+4,zy-5);tx('2077 (t=50)',pL+pW,15,'right');
+    for(const t of trs){
+      if(dt>0)t.p=(t.p+dt*0.24)%1;
+      const eN=t.lag<tau?t.slp*(tau-t.lag):-0.15*tau,fN=t.lag<1?t.slp*(1-t.lag):-0.2,c=fN>=0?(nP++,ps):eN>=-0.04?(nG++,wnC):(nR++,rj);
+      st(c,1.1);cx.globalAlpha=0.52;cx.beginPath();cx.moveTo(pL,zy);
+      for(let s=1;s<=12;s++){const u=s/12;cx.lineTo(pL+u*pW,clp(zy-wn(t,u)*pH*0.95,pT,pT+pH))}
+      cx.stroke();sq(pL+t.p*pW,clp(zy-wn(t,t.p)*pH*0.95,pT,pT+pH),3,c,0.95);
+    }
+  }else if(reg=='vgcl'){
+    cx.fillStyle=mtC;tx('STOCHASTIC / PRIOR SPACE',pL,15);tx('FAIL-CLOSED OUTPUT',pL+pW,15,'right');
+    for(const t of trs){
+      if(dt>0)t.p=(t.p+dt*t.sp)%1;
+      const x=pL+t.p*pW,ok=t.sc>=tau,py=pT+(1-t.sc)*pH+Math.sin(clkT0*3+t.ph)*(t.gr?3:8);
+      let y=py,c=wnC;
+      if(x<gx){nG++;c=t.gr?ik:wnC}else if(ok){nP++;y=pT+(1-t.sc)*pH*0.65+10;c=ps}else{nR++;y=Math.min(pT+pH-4,py+((x-gx)/Math.max(30,pW))*95);c=rj}
+      st(c,t.gr?2:1.1);cx.globalAlpha=t.gr?0.92:0.62;ln(Math.max(pL,x-18),x<gx?py:(ok?y:py),x,y);
+      sq(x,y,t.gr?3.5:2.2,c,cx.globalAlpha);
+    }
+  }else{
+    const K=10,tk=clp(Math.round(tau*(K-1)),1,K-1),cy=pT+pH*0.52,step=pW/(K-1);
+    cx.fillStyle=mtC;tx(pW<360?'HASH CHAIN h0..h9 (CLICK NODE)':'SEQUENTIAL HASH CHAIN (h0 -> h9) · CLICK NODE TO TAMPER',pL,15);
+    for(let i=0;i<K;i++){
+      const nx=pL+i*step,ok=i<tk,tm=i==tk,c=ok?(nP++,ps):tm?(nG++,wnC):(nR++,rj);
+      if(i>0){st(i<=tk?(tm?wnC:ps):rj,2);ln(nx-step,cy,nx,cy)}
+      cx.fillStyle=bg;st(c,2.2);cx.beginPath();cx.arc(nx,cy,tm?9:7,0,Math.PI*2);cx.fill();cx.stroke();
+      cx.fillStyle=c;tx('h'+i,nx,cy+23,'center');tx(ok?'OK':(tm?'MOD':'INV'),nx,cy-15,'center');
+    }
+  }
+  cx.globalAlpha=1;cx.textAlign='left';
+  if(reg!='attilan'){
+    st(sg,1.8);ln(gx,pT-4,gx,pT+pH+4);
+    cx.fillStyle=sg;tx('\u03c4='+tau.toFixed(2),clp(gx+5,pL+4,pL+pW-44),pT+10);
+    if(hoverTau!==null){const hx=pL+hoverTau*pW;st(mtC,1,[3,3]);ln(hx,pT-2,hx,pT+pH+2);cx.setLineDash([])}
+  }
+  if(S.lens=='audit'){
+    cx.save();cx.beginPath();cx.rect(pL,pT+pH-22,pW,20);cx.clip();
+    cx.fillStyle='#9D2F14';cx.fillRect(pL,pT+pH-22,pW,20);
+    const m=META[reg];
+    cx.fillStyle='#FAF8F3';tx('AUDIT: '+(pW<380&&m[2]?m[2]:m[1]),pL+7,pT+pH-9,'left',pW-14);
+    cx.restore();
+  }
+  cP.textContent='PASS '+p3(nP);cG.textContent='GATED '+p3(nG);cR.textContent='REJECTED '+p3(nR);
+};
 
-      const drawOnce = () => draw(0);
-      const loop = now => {
-        if (fx == 'static' || !vis || D.hidden) { raf = 0; return }
-        const dt = Math.min(0.05, lt ? (now - lt) / 1e3 : 0.016); lt = now;
-        draw(dt); raf = requestAnimationFrame(loop);
-      };
-      const upLoop = () => {
-        if (fx == 'static' || !vis || D.hidden) { if (raf) { cancelAnimationFrame(raf); raf = 0 } drawOnce() }
-        else if (!raf) { lt = 0; raf = requestAnimationFrame(loop) }
-      };
+const drawOnce=()=>draw(0);
+const loop=now=>{
+  if(fx=='static'||!vis||D.hidden){raf=0;return}
+  const dt=Math.min(0.05,lt?(now-lt)/1e3:0.016);lt=now;
+  draw(dt);raf=requestAnimationFrame(loop);
+};
+const upLoop=()=>{
+  if(fx=='static'||!vis||D.hidden){if(raf){cancelAnimationFrame(raf);raf=0}drawOnce()}
+  else if(!raf){lt=0;raf=requestAnimationFrame(loop)}
+};
 
-      const setReg = r => { if (reg == r) return; reg = r; C('[data-regime]', b => P(b, b.dataset.regime == r)); cap.textContent = META[r][0]; V('#gate-label', r == 'attilan' ? 'TAMPER NODE' : 'GATE THRESHOLD \u03c4'); drawOnce() };
-      clk('[data-regime]', b => setReg(b.dataset.regime));
-      C('[data-regime-hover]', r => { r.addEventListener('mouseenter', () => setReg(r.dataset.regimeHover)); r.addEventListener('focusin', () => setReg(r.dataset.regimeHover)) });
+const setReg=r=>{if(reg==r)return;reg=r;C('[data-regime]',b=>P(b,b.dataset.regime==r));cap.textContent=META[r][0];V('#gate-label',r=='attilan'?'TAMPER NODE':'GATE THRESHOLD \u03c4');drawOnce()};
+clk('[data-regime]',b=>setReg(b.dataset.regime));
+C('[data-regime-hover]',r=>{r.addEventListener('mouseenter',()=>setReg(r.dataset.regimeHover));r.addEventListener('focusin',()=>setReg(r.dataset.regimeHover))});
 
-      const setTau = v => { tau = clp(Math.round(v * 100) / 100, 0, 1); gSl.value = tau.toFixed(2); gV.textContent = tau.toFixed(2); drawOnce() };
-      gSl.oninput = () => setTau(+gSl.value);
-      let pDown = 0;
-      const normU = e => { const r = cv.getBoundingClientRect(); return clp((e.clientX - r.left - 22) / Math.max(100, r.width - 44), 0, 1) };
-      cv.addEventListener('pointerdown', e => { pDown = 1; hoverTau = null; setTau(normU(e)) });
-      cv.addEventListener('pointermove', e => { const u = normU(e); if (pDown) setTau(u); else if (e.pointerType == 'mouse') { hoverTau = u; drawOnce() } });
-      cv.addEventListener('pointerleave', () => { if (!pDown && hoverTau !== null) { hoverTau = null; drawOnce() } });
-      addEventListener('pointerup', () => pDown = 0);
-      if (window.IntersectionObserver) new IntersectionObserver(es => { vis = es[0].isIntersecting; upLoop() }, { threshold: 0.05 }).observe(cv);
-      D.addEventListener('visibilitychange', upLoop);
+const setTau=v=>{tau=clp(Math.round(v*100)/100,0,1);gSl.value=tau.toFixed(2);gV.textContent=tau.toFixed(2);drawOnce()};
+gSl.oninput=()=>setTau(+gSl.value);
+let pDown=0;
+const normU=e=>{const r=cv.getBoundingClientRect();return clp((e.clientX-r.left-22)/Math.max(100,r.width-44),0,1)};
+cv.addEventListener('pointerdown',e=>{pDown=1;hoverTau=null;setTau(normU(e))});
+cv.addEventListener('pointermove',e=>{const u=normU(e);if(pDown)setTau(u);else if(e.pointerType=='mouse'){hoverTau=u;drawOnce()}});
+cv.addEventListener('pointerleave',()=>{if(!pDown&&hoverTau!==null){hoverTau=null;drawOnce()}});
+addEventListener('pointerup',()=>pDown=0);
+if(window.IntersectionObserver)new IntersectionObserver(es=>{vis=es[0].isIntersecting;upLoop()},{threshold:0.05}).observe(cv);
+D.addEventListener('visibilitychange',upLoop);
 
-      D.addEventListener('keydown', e => {
-        if (/^b$/i.test(e.key) && !(e.metaKey || e.ctrlKey || e.altKey) && !/INPUT|TEXT|SEL/.test(e.target?.tagName)) {
-          setLens(S.lens == 'audit' ? 'claims' : 'audit');
-        }
-      });
+D.addEventListener('keydown',e=>{
+  if(/^b$/i.test(e.key)&&!(e.metaKey||e.ctrlKey||e.altKey)&&!/INPUT|TEXT|SEL/.test(e.target?.tagName)){
+    setLens(S.lens=='audit'?'claims':'audit');
+  }
+});
 
-      onS(); onR(); upLoop();
-    })();
+onS();onR();upLoop();
+})();
   </script>
 </body>
-
 </html>
